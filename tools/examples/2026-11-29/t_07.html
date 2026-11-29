@@ -1,0 +1,21 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="term.css"><style>.body{font-size:19px;line-height:1.62}</style></head><body><div id="card">
+<div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:10px">reading-notes — guard.py에 입력 JSON을 직접 넣어 보기</span></div>
+<div class="body"><span class="g"># 막아야 하는 경우 세 가지</span>
+<span class="p">$</span> python .claude/hooks/guard.py &lt; hook-tests/1_ui.json; echo "exit=$?"
+<span class="y">막음: components/ui/는 직접 고치지 않습니다. components/common/에 새로 만드세요.</span>
+<span class="c">exit=2</span>
+<span class="p">$</span> python .claude/hooks/guard.py &lt; hook-tests/2_middleware.json; echo "exit=$?"
+<span class="y">막음: middleware.ts는 만들지 않습니다. proxy.ts를 쓰세요.</span>
+<span class="c">exit=2</span>
+<span class="p">$</span> python .claude/hooks/guard.py &lt; hook-tests/3_aschild.json; echo "exit=$?"
+<span class="y">막음: Button에 asChild는 없습니다. render 속성을 쓰세요.</span>
+<span class="c">exit=2</span>
+
+<span class="g"># 통과해야 하는 경우</span>
+<span class="p">$</span> python .claude/hooks/guard.py &lt; hook-tests/4_ok.json; echo "exit=$?"
+<span class="p">exit=0</span>
+
+<span class="g"># 입력이 깨져 있을 때: 통과시키지 않고 막는다</span>
+<span class="p">$</span> python .claude/hooks/guard.py &lt; hook-tests/5_broken.txt; echo "exit=$?"
+<span class="y">guard.py가 입력을 읽지 못했습니다 (JSONDecodeError)</span>
+<span class="c">exit=2</span></div></div></body></html>

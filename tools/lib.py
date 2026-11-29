@@ -6,6 +6,8 @@ def _inline(s):
     # 2026-11-08 수정: 여러 줄(줄바꿈 \n 포함)에 걸친 **굵게**도 처리한다 (re.S). 이전에는 줄마다 따로 처리해 ** 가 글자로 남았다
     import re
     s=E(s,quote=False)
+    # 2026-11-29: 글자 그대로의 별표 두 개(예: Edit(/src/**))는 원고에 {**}로 적는다. 굵게 표시(**)와 섞이지 않게 숫자 문자 참조로 바꾼다
+    s=s.replace('{**}','&#42;&#42;')
     s=re.sub(r'\*\*==(.+?)==\*\*',r'<b><span style="background-color:#fff3a3">\1</span></b>',s,flags=re.S)
     s=re.sub(r'\*\*(.+?)\*\*',r'<b>\1</b>',s,flags=re.S)
     s=re.sub(r'==(.+?)==',r'<span style="background-color:#fff3a3">\1</span>',s,flags=re.S)
@@ -29,6 +31,7 @@ def CODE(text,colors=()):
         n=len(ln)-len(ln.lstrip(' '))
         s=E(ln.lstrip(' '),quote=False)
         for kw,c in colors: s=s.replace(E(kw,quote=False),f'<span style="color:{c}">{E(kw,quote=False)}</span>')
+        s=s.replace('**','&#42;&#42;')  # 2026-11-29: 코드 속 ** 는 굵게 표시가 아니므로 문자 참조로 바꿔 둔다 (점검 스크립트의 ** 잔존 검사와 구분)
         # 2026-11-22: 줄 안쪽의 연속 공백(정렬용)도 &nbsp;로 바꿔 보존한다. 이전에는 HTML이 공백을 하나로 합쳐 코드가 실제와 달라 보였다
         import re as _re2
         s=_re2.sub(r' {2,}',lambda m:'&nbsp;'*len(m.group(0)),s)

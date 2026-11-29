@@ -1,0 +1,33 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#0b1510;--fg:#e6fcf5;--ac:#51cf66}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.col{border-radius:22px;padding:24px 24px 22px;background:#12241a;border:3px solid #2b5a3f}
+.col.hot{border-color:var(--ac);background:#14301f}
+.hd{font-size:26px;font-weight:900;color:#fff;margin-bottom:4px}
+.sb{font-size:17px;color:#8ce99a;margin-bottom:16px}
+.s{display:flex;align-items:center;gap:14px;border-radius:14px;background:#0b1510;border:2px solid #2b5a3f;padding:11px 16px;font-size:20px;color:#e6fcf5;margin-bottom:10px}
+.s i{font-style:normal;flex:0 0 36px;height:36px;border-radius:50%;background:#2b5a3f;color:#fff;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center}
+.s.rep{border-color:#ff8787;border-style:dashed}.s.rep i{background:#c92a2a}
+.s.auto{border-color:var(--ac);background:#1c4a2c}.s.auto i{background:var(--ac);color:#0b1510}
+.s small{display:block;font-size:14px;color:#8ce99a;margin-top:1px}
+.s.rep small{color:#ffa8a8}
+.ft{margin-top:22px;font-size:19px;color:#b2f2bb;text-align:center;line-height:1.55;word-break:keep-all}
+.ft b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">HTML을 고칠 때마다 반복하던 일</div><h1>새로고침은 Live Server가 대신 한다</h1>
+<div class="g">
+<div class="col"><div class="hd">파일을 그냥 열었을 때</div><div class="sb">index.html을 더블클릭해서 본다</div>
+<div class="s"><i>1</i><div>코드를 고친다</div></div>
+<div class="s"><i>2</i><div>저장한다 <span class="mono" style="font-size:17px;color:#8ce99a">Ctrl+S</span></div></div>
+<div class="s rep"><i>3</i><div>브라우저 창으로 넘어간다<small>고칠 때마다 반복</small></div></div>
+<div class="s rep"><i>4</i><div>새로고침을 누른다 <span class="mono" style="font-size:17px;color:#ffa8a8">F5</span><small>고칠 때마다 반복</small></div></div>
+<div class="s"><i>5</i><div>바뀐 화면을 확인한다</div></div>
+</div>
+<div class="col hot"><div class="hd">Live Server를 켰을 때</div><div class="sb">Go Live를 한 번 눌러 둔다</div>
+<div class="s"><i>1</i><div>코드를 고친다</div></div>
+<div class="s"><i>2</i><div>저장한다 <span class="mono" style="font-size:17px;color:#8ce99a">Ctrl+S</span></div></div>
+<div class="s auto"><i>3</i><div>브라우저가 스스로 새로고침된다<small style="color:#d3f9d8">Live Server가 저장을 감지해 알려 준다</small></div></div>
+<div class="s"><i>4</i><div>바뀐 화면을 확인한다</div></div>
+</div>
+</div>
+<div class="ft"><b>Live Server</b>는 내 PC 안에 작은 웹 서버를 띄우고,<br>파일이 바뀌면 열려 있는 브라우저에 "다시 읽어라"라고 알려 주는 VS Code 확장이다</div>
+</div></body></html>

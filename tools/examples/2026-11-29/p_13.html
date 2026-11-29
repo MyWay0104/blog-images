@@ -1,0 +1,18 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#0b1510;--fg:#e6fcf5;--ac:#51cf66}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.c{border-radius:20px;padding:18px 20px;background:#12241a;border:3px solid #2b5a3f;min-width:0}
+.c.hot{border-color:var(--ac)}
+.c .t{font-size:22px;font-weight:900;color:#fff;margin-bottom:8px;word-break:keep-all}
+.c .d{font-size:16px;color:#e6fcf5;line-height:1.5;word-break:keep-all}
+.c .d b{color:#8ce99a}
+.c .q{font-size:14px;color:#51cf66;margin-top:8px;line-height:1.4;word-break:keep-all}
+</style></head><body><div id="card">
+<div class="k">VS Code Live Server를 처음 쓸 때 기억할 네 가지</div><h1>설치하고, 폴더 열고, Go Live</h1>
+<div class="g">
+<div class="c"><div class="t">게시자를 확인하고 설치한다</div><div class="d">확장 보기(<b>Ctrl+Shift+X</b>)에서 Live Server를 찾는다. 이름이 비슷한 확장이 많으니 게시자 <b>Ritwick Dey</b>를 확인한다.</div><div class="q">식별자: ritwickdey.LiveServer</div></div>
+<div class="c hot"><div class="t">폴더를 열고 Go Live를 누른다</div><div class="d">파일 하나가 아니라 <b>폴더</b>를 연 뒤 오른쪽 아래 <b>Go Live</b>를 누르면 브라우저가 열린다. 상태 표시줄은 Port : 5500으로 바뀐다.</div><div class="q">단축키: Alt+L, Alt+O (끄기는 Alt+L, Alt+C)</div></div>
+<div class="c hot"><div class="t">저장해야 바뀐다</div><div class="d">고친 내용은 <b>Ctrl+S로 저장</b>한 순간 브라우저에 반영된다. 서버가 변경을 감지해 reload 신호를 보내는 방식이다.</div><div class="q">VS Code의 File &gt; Auto Save를 켜면 저장도 자동이 된다</div></div>
+<div class="c"><div class="t">주소가 http://로 시작한다</div><div class="d">파일을 더블클릭하면 <b>file://</b>, Live Server로 열면 <b>http://127.0.0.1:5500</b>이다. 다른 파일을 불러오는 페이지는 서버로 열어야 제대로 돈다.</div><div class="q">근거: MDN의 The problem with using file URLs</div></div>
+</div>
+<div style="margin-top:16px;font-size:18px;color:#51cf66;text-align:center;word-break:keep-all">HTML·CSS·JavaScript만 있는 정적 페이지용 — React나 Next.js처럼 개발 서버가 따로 있는 프로젝트는 그쪽 서버를 쓴다</div>
+</div></body></html>

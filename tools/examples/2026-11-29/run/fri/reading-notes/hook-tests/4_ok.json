@@ -1,0 +1,9 @@
+{
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Edit",
+  "tool_input": {
+    "file_path": "C:\\work\\reading-notes\\app\\page.tsx",
+    "old_string": "<Button>홈으로</Button>",
+    "new_string": "<Button render={<Link href=\"/\" />}>홈으로</Button>"
+  }
+}

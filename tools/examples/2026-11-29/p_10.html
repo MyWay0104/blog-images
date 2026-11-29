@@ -1,0 +1,40 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#0b1510;--fg:#e6fcf5;--ac:#51cf66}
+.row{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr 34px 1fr;align-items:stretch}
+.b{border-radius:16px;background:#12241a;border:3px solid #2b5a3f;padding:14px 14px;text-align:center;word-break:keep-all}
+.b .n{font-size:15px;font-weight:900;color:var(--ac);margin-bottom:4px}
+.b .t{font-size:19px;font-weight:900;color:#fff;line-height:1.35}
+.b .d{font-size:14.5px;color:#b2f2bb;margin-top:6px;line-height:1.45}
+.b.hot{border-color:var(--ac);background:#1c4a2c}
+.ar{display:flex;align-items:center;justify-content:center;color:var(--ac);font-size:26px;font-weight:900}
+.sec{font-size:21px;font-weight:900;color:#fff;margin:30px 0 10px}
+.sec span{font-size:15px;font-weight:500;color:#8ce99a;margin-left:10px}
+.code{border-radius:14px;background:#12241a;border:2px solid #2b5a3f;padding:16px 22px;font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace;font-size:17px;line-height:1.7;color:#8fa69a;white-space:pre}
+.code .w{color:#e6fcf5}.code .g{color:#8ce99a}.code .y{color:#ffe066}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.n2{border-radius:14px;border:2px dashed #2b5a3f;padding:12px 16px;font-size:16.5px;color:#d3f9d8;line-height:1.55;word-break:keep-all}
+.n2 b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">저장한 순간부터 화면이 바뀌기까지</div><h1>브라우저에 "다시 읽어라"를 보낸다</h1>
+<div class="row">
+<div class="b"><div class="n">1</div><div class="t">VS Code에서<br>저장</div><div class="d">Ctrl+S로 파일이<br>디스크에 쓰인다</div></div><div class="ar">→</div>
+<div class="b"><div class="n">2</div><div class="t">Live Server가<br>변경을 감지</div><div class="d">폴더의 파일을<br>지켜보고 있다</div></div><div class="ar">→</div>
+<div class="b hot"><div class="n">3</div><div class="t">브라우저에<br>신호 전송</div><div class="d">WebSocket으로<br>reload 한 단어</div></div><div class="ar">→</div>
+<div class="b"><div class="n">4</div><div class="t">브라우저가<br>새로고침</div><div class="d">끼워 넣은 스크립트가<br>페이지를 다시 읽는다</div></div>
+</div>
+<div class="sec">브라우저가 받은 index.html<span>서버가 보내면서 &lt;/body&gt; 앞에 스크립트를 끼워 넣는다</span></div>
+<div class="code">    &lt;li&gt;파이썬 입문서&lt;/li&gt;
+  &lt;/ul&gt;
+<span class="g">&lt;!-- Code injected by live-server --&gt;</span>
+<span class="w">&lt;script&gt;</span>
+<span class="w">  var socket = new WebSocket(address);</span>
+<span class="w">  socket.onmessage = function (msg) {</span>
+<span class="y">    if (msg.data == 'reload') window.location.reload();</span>
+<span class="y">    else if (msg.data == 'refreshcss') refreshCSS();</span>
+<span class="w">  };</span>
+<span class="w">&lt;/script&gt;</span>
+&lt;/body&gt;</div>
+<div class="g2">
+<div class="n2"><b>CSS 파일만 바뀌면 refreshcss</b><br>페이지 전체를 다시 읽지 않고 스타일시트만 새로 받는다</div>
+<div class="n2"><b>끼워 넣을 자리가 필요하다</b><br>&lt;/body&gt;, &lt;/head&gt;, &lt;/svg&gt; 중 하나가 없으면 자동 새로고침이 되지 않는다</div>
+</div>
+</div></body></html>

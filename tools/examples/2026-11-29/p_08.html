@@ -1,0 +1,26 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#0b1510;--fg:#e6fcf5;--ac:#51cf66}
+.g{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center}
+.br{border-radius:12px;overflow:hidden;border:2px solid #2b5a3f;background:#fff}
+.tab{height:34px;background:#dee1e6;display:flex;align-items:flex-end;padding:0 10px}
+.tab div{background:#fff;border-radius:8px 8px 0 0;padding:5px 14px;font-size:13px;color:#333;font-family:'Noto Sans CJK KR'}
+.ad{height:40px;background:#fff;border-bottom:1px solid #dadce0;display:flex;align-items:center;padding:0 12px;gap:10px}
+.ad .r{width:16px;height:16px;border:2.5px solid #5f6368;border-radius:50%;border-right-color:transparent}
+.ad .u{flex:1;background:#f1f3f4;border-radius:16px;padding:5px 14px;font-size:14.5px;color:#202124;font-family:'DejaVu Sans Mono',monospace}
+.br img{display:block;width:100%}
+.ar{text-align:center;color:var(--ac);font-size:40px;font-weight:900}
+.cp{font-size:20px;font-weight:900;color:#fff;margin-bottom:10px}
+.cp span{font-size:15px;font-weight:500;color:#8ce99a;margin-left:8px}
+.code{margin-top:22px;border-radius:14px;background:#12241a;border:2px solid #2b5a3f;padding:14px 20px;font-family:'DejaVu Sans Mono',monospace;font-size:17px;line-height:1.7;color:#c3d6ca}
+.code .m{color:#ff8787}.code .p{color:#8ce99a}
+.note{margin-top:16px;font-size:18px;color:#b2f2bb;text-align:center;word-break:keep-all;line-height:1.5}
+.note b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">잘 됐는지 확인하기</div><h1>저장만 했는데 브라우저가 바뀐다</h1>
+<div class="g">
+<div><div class="cp">저장 전<span>Go Live로 열린 첫 화면</span></div><div class="br"><div class="tab"><div>독서 노트</div></div><div class="ad"><div class="r"></div><div class="u">127.0.0.1:5500/index.html</div></div><img src="render_before.png"></div></div>
+<div class="ar">→</div>
+<div><div class="cp">Ctrl+S 후<span>F5를 누르지 않았다</span></div><div class="br"><div class="tab"><div>독서 노트</div></div><div class="ad"><div class="r"></div><div class="u">127.0.0.1:5500/index.html</div></div><img src="render_after.png"></div></div>
+</div>
+<div class="code"><span class="m">-   &lt;h1&gt;이번 달 읽은 책&lt;/h1&gt;</span><br><span class="p">+   &lt;h1&gt;11월에 읽은 책 3권&lt;/h1&gt;</span><br><span class="p">+     &lt;li&gt;여행 산문집&lt;/li&gt;</span></div>
+<div class="note">VS Code에서 <b>두 줄을 고치고 저장</b>하면, 열려 있던 브라우저 탭이 스스로 다시 읽는다</div>
+</div></body></html>

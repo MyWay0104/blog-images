@@ -1,0 +1,18 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#0a1220;--fg:#e7f5ff;--ac:#4dabf7}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.c{border-radius:20px;padding:18px 20px;background:#101d33;border:3px solid #1f3b66;min-width:0}
+.c.hot{border-color:var(--ac)}
+.c .t{font-size:22px;font-weight:900;color:#fff;margin-bottom:8px;word-break:keep-all}
+.c .d{font-size:16px;color:#e7f5ff;line-height:1.5;word-break:keep-all}
+.c .d b{color:#74c0fc}
+.c .q{font-size:14px;color:#4dabf7;margin-top:8px;line-height:1.4;word-break:keep-all}
+</style></head><body><div id="card">
+<div class="k">pip install 이름과 import 이름이 헷갈릴 때 기억할 네 가지</div><h1>이름은 두 개, 정하는 사람도 따로</h1>
+<div class="g">
+<div class="c hot"><div class="t">설치 이름과 import 이름은 별개다</div><div class="d"><b>pip install</b>에 쓰는 것은 배포 패키지 이름, <b>import</b>에 쓰는 것은 그 안에 든 폴더(모듈) 이름이다. 대개 같지만 약속일 뿐이다.</div><div class="q">pip install pillow → import PIL</div></div>
+<div class="c"><div class="t">하이픈은 import에 쓸 수 없다</div><div class="d">파이썬은 <b>-</b>를 빼기로 읽는다. 그래서 설치 이름에 하이픈이 있으면 import 이름은 보통 <b>언더스코어</b>로 바뀐다.</div><div class="q">langchain-openai → langchain_openai</div></div>
+<div class="c"><div class="t">점은 "안에 있다"는 뜻이다</div><div class="d"><b>langchain.openai</b>는 langchain 안의 openai를 찾으라는 말이다. 따로 설치하는 별개 패키지는 점으로 이어지지 않는다.</div><div class="q">from langchain_openai import ChatOpenAI</div></div>
+<div class="c hot"><div class="t">모르면 추측하지 말고 확인한다</div><div class="d">import 이름만 보고 같은 이름을 설치하지 않는다. 공식 문서의 설치 명령, <b>pip show -f</b>, <b>packages_distributions()</b>로 확인한다.</div><div class="q">패키징 가이드: 엉뚱한, 악의적일 수도 있는 패키지가 설치될 수 있다</div></div>
+</div>
+<div style="margin-top:16px;font-size:18px;color:#4dabf7;text-align:center;word-break:keep-all">SyntaxError는 이름을 잘못 적은 것, ModuleNotFoundError는 그 이름의 모듈이 지금 환경에 없는 것</div>
+</div></body></html>

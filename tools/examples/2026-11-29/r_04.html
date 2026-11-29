@@ -1,0 +1,22 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="term.css"></head><body><div id="card">
+<div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:10px">name-lab — 설치 이름을 그대로 import하면</span></div>
+<div class="body"><span class="g"># ① 설치 이름(하이픈)을 그대로 적었을 때</span>
+<span class="p">$</span> python -c "import langchain-openai"
+  File "&lt;string&gt;", line 1
+    import langchain-openai
+                    ^
+<span class="y">SyntaxError: invalid syntax</span>
+
+<span class="g"># ② import 이름은 맞지만 설치하지 않았을 때</span>
+<span class="p">$</span> python -c "import langchain_openai"
+Traceback (most recent call last):
+  File "&lt;string&gt;", line 1, in &lt;module&gt;
+    import langchain_openai
+<span class="y">ModuleNotFoundError: No module named 'langchain_openai'</span>
+
+<span class="g"># ③ 점으로 이어 적었을 때</span>
+<span class="p">$</span> python -c "import langchain.openai"
+Traceback (most recent call last):
+  File "&lt;string&gt;", line 1, in &lt;module&gt;
+    import langchain.openai
+<span class="y">ModuleNotFoundError: No module named 'langchain'</span></div></div></body></html>

@@ -1,0 +1,28 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#170d05;--fg:#fff4e6;--ac:#ff922b}
+.row{display:grid;grid-template-columns:150px 720px 90px;align-items:center;margin-bottom:16px}
+.lab{font-size:21px;font-weight:900;color:#fff}
+.lab small{display:block;font-size:15px;font-weight:500;color:#ffc078;margin-top:2px}
+.track{position:relative;height:46px}
+.base{position:absolute;left:0;top:7px;height:32px;border-radius:9px;background:repeating-linear-gradient(135deg,#7a4a12 0 8px,#5c3a12 8px 16px);border:2px solid #ffa94d}
+.solid{position:absolute;left:0;top:7px;height:32px;border-radius:9px 0 0 9px;background:linear-gradient(90deg,#d9480f,#ff922b)}
+.mk{position:absolute;top:0;width:4px;height:46px;background:#fff;border-radius:2px;box-shadow:0 0 12px #fff}
+.val{font-family:'DejaVu Sans Mono',monospace;font-size:19px;font-weight:700;color:#fff;text-align:right}
+.val small{display:block;font-size:13px;font-weight:400;color:#ffc078}
+.axis{display:grid;grid-template-columns:150px 720px 90px;margin:2px 0 18px}
+.ax{position:relative;height:26px;border-top:2px solid #5c3a12}
+.ax span{position:absolute;top:5px;font-size:14px;color:#ffc078;transform:translateX(-50%);font-family:'DejaVu Sans Mono',monospace;white-space:nowrap}
+.leg{display:flex;gap:26px;justify-content:center;font-size:17px;color:#ffd8a8;margin-bottom:18px}
+.leg i{display:inline-block;vertical-align:-5px;margin-right:8px}
+.f{border-radius:16px;background:#24160a;border:3px solid #5c3a12;padding:16px 22px;font-size:18px;color:#ffd8a8;line-height:1.6;word-break:keep-all}
+.f b{color:#fff}.f .m{font-family:'DejaVu Sans Mono',monospace;color:#ffa94d;font-size:18px}
+</style></head><body><div id="card">
+<div class="k">지수 백오프와 무작위 지연</div><h1>기다리는 시간은 두 배씩, 조금씩 어긋나게</h1>
+<div class="leg"><span><i style="width:44px;height:18px;border-radius:5px;background:linear-gradient(90deg,#d9480f,#ff922b)"></i>반드시 기다리는 구간 (기준의 75%)</span><span><i style="width:44px;height:18px;border-radius:5px;background:repeating-linear-gradient(135deg,#7a4a12 0 8px,#5c3a12 8px 16px);border:2px solid #ffa94d"></i>무작위로 정해지는 구간</span><span><i style="width:4px;height:22px;background:#fff"></i>이번 실행에서 나온 값</span></div>
+<div class="row"><div class="lab">재시도 1<small>기준 0.5초</small></div><div class="track"><div class="base" style="width:45px"></div><div class="solid" style="width:34px"></div><div class="mk" style="left:36px"></div></div><div class="val">0.42초<small>0.375~0.5</small></div></div>
+<div class="row"><div class="lab">재시도 2<small>기준 1초</small></div><div class="track"><div class="base" style="width:90px"></div><div class="solid" style="width:68px"></div><div class="mk" style="left:84px"></div></div><div class="val">0.96초<small>0.75~1</small></div></div>
+<div class="row"><div class="lab">재시도 3<small>기준 2초</small></div><div class="track"><div class="base" style="width:180px"></div><div class="solid" style="width:135px"></div><div class="mk" style="left:143px"></div></div><div class="val">1.61초<small>1.5~2</small></div></div>
+<div class="row"><div class="lab">재시도 4<small>기준 4초</small></div><div class="track"><div class="base" style="width:360px"></div><div class="solid" style="width:270px"></div><div class="mk" style="left:336px"></div></div><div class="val">3.76초<small>3~4</small></div></div>
+<div class="row"><div class="lab">재시도 5부터<small>기준 8초 (상한)</small></div><div class="track"><div class="base" style="width:720px"></div><div class="solid" style="width:540px"></div></div><div class="val">-<small>6~8</small></div></div>
+<div class="axis"><div></div><div class="ax"><span style="left:0">0</span><span style="left:90px">1초</span><span style="left:180px">2초</span><span style="left:360px">4초</span><span style="left:720px;transform:translateX(-100%)">8초</span></div><div></div></div>
+<div class="f"><b>공식 Python SDK의 계산</b> &nbsp; <span class="m">min(0.5 × 2ⁿ, 8) × (0.75 ~ 1)</span><br>서버가 <span class="m">retry-after</span> 헤더로 시간을 알려 주면 이 계산 대신 그 값을 따른다</div>
+</div></body></html>

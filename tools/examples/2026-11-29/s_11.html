@@ -1,0 +1,29 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="term.css"></head><body><div id="card">
+<div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:10px">retry_demo.py — 529를 받으면 기다렸다가 다시 보낸다</span></div>
+<div class="body"><span class="g"># ① 테스트 서버가 처음 3번만 529를 낼 때</span>
+<span class="p">$</span> python fake_api.py --fail 3    <span class="g"># 터미널 1에 켜 둔다</span>
+<span class="p">$</span> python retry_demo.py           <span class="g"># 터미널 2에서 실행</span>
+[ 0.00s] 시도 1: <span class="y">529 overloaded_error</span> (req_test_0001)
+          <span class="c">0.42초 기다립니다</span> (기준 0.5초)
+[ 0.42s] 시도 2: <span class="y">529 overloaded_error</span> (req_test_0002)
+          <span class="c">0.96초 기다립니다</span> (기준 1초)
+[ 1.39s] 시도 3: <span class="y">529 overloaded_error</span> (req_test_0003)
+          <span class="c">1.61초 기다립니다</span> (기준 2초)
+[ 3.00s] 시도 4: <span class="p">200 성공</span>
+(local test) 요약 결과가 들어오는 자리
+
+<span class="g"># ② 테스트 서버가 계속 529를 낼 때</span>
+<span class="p">$</span> python fake_api.py --fail 99   <span class="g"># 터미널 1에 켜 둔다</span>
+<span class="p">$</span> python retry_demo.py           <span class="g"># 터미널 2에서 실행</span>
+[ 0.00s] 시도 1: <span class="y">529 overloaded_error</span> (req_test_0001)
+          <span class="c">0.42초 기다립니다</span> (기준 0.5초)
+[ 0.42s] 시도 2: <span class="y">529 overloaded_error</span> (req_test_0002)
+          <span class="c">0.96초 기다립니다</span> (기준 1초)
+[ 1.39s] 시도 3: <span class="y">529 overloaded_error</span> (req_test_0003)
+          <span class="c">1.61초 기다립니다</span> (기준 2초)
+[ 3.00s] 시도 4: <span class="y">529 overloaded_error</span> (req_test_0004)
+          <span class="c">3.76초 기다립니다</span> (기준 4초)
+[ 6.77s] 시도 5: <span class="y">529 overloaded_error</span> (req_test_0005)
+Traceback (most recent call last):
+  ...
+<span class="y">RuntimeError: 재시도 4번을 모두 썼습니다: 529 overloaded_error (req_test_0005)</span></div></div></body></html>

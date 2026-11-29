@@ -1,0 +1,25 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="term.css"></head><body><div id="card">
+<div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:10px">name-lab — 설치 이름과 import 이름이 다른 패키지를 직접 만들어 설치</span></div>
+<div class="body"><span class="p">$</span> pip install ./reading-notes-tools
+<span class="g">...</span>
+Successfully built reading-notes-tools
+Installing collected packages: reading-notes-tools
+<span class="c">Successfully installed reading-notes-tools-0.1.0</span>
+
+<span class="g"># 설치 이름을 언더스코어로 바꿔 import하면</span>
+<span class="p">$</span> python -c "import reading_notes_tools"
+<span class="y">ModuleNotFoundError: No module named 'reading_notes_tools'</span>
+
+<span class="g"># 안에 든 폴더 이름으로 import하면</span>
+<span class="p">$</span> python -c "import rnotes; print(rnotes.hello())"
+<span class="c">독서 노트 도구입니다</span>
+
+<span class="g"># 무엇이 설치됐는지 파일 목록 보기</span>
+<span class="p">$</span> pip show -f reading_notes_tools
+Name: reading-notes-tools
+Version: 0.1.0
+<span class="g">...</span>
+Files:
+  reading_notes_tools-0.1.0.dist-info/METADATA
+<span class="g">  ...</span>
+  <span class="c">rnotes/__init__.py</span></div></div></body></html>

@@ -1,0 +1,19 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#0f0a1a;--fg:#f3f0ff;--ac:#b197fc}
+.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.c{border-radius:20px;padding:18px 20px;background:#1a1230;border:3px solid #3b2a6b}
+.c.hot{border-color:var(--ac);background:#2a1c52}
+.c .t{font-size:21.5px;font-weight:900;color:#fff;margin-bottom:8px;word-break:keep-all}
+.c .d{font-size:16px;color:#e5dbff;line-height:1.5;word-break:keep-all}
+.c .d b{color:#d0bfff}
+.c .q{font-family:'DejaVu Sans Mono',monospace;font-size:14.5px;color:#ffe066;margin-top:9px;line-height:1.45;word-break:break-all}
+</style></head><body><div id="card">
+<div class="k">Claude Code의 실수를 미리 막는 두 가지 방법</div><h1>경로는 deny 규칙, 사정은 훅</h1>
+<div class="g">
+<div class="c"><div class="t">경로만으로 정해지는 금지</div><div class="d"><b>deny 규칙</b> 한 줄이면 된다. 파일을 고치는 규칙은 Write가 아니라 <b>Edit</b>로 적는다.</div><div class="q">"Edit(/components/ui/**)"</div></div>
+<div class="c hot"><div class="t">내용을 봐야 하거나, 이유를 알려 줄 때</div><div class="d"><b>PreToolUse 훅</b>을 쓴다. 스크립트가 판단하고, 막은 이유가 Claude에게 전달된다.</div><div class="q">종료 코드 2 + stderr</div></div>
+<div class="c"><div class="t">둘을 함께 걸어도 된다</div><div class="d">어느 쪽이든 <b>막는 쪽이 이긴다</b>. 훅을 Edit|Write에만 걸었다면 같은 경로의 deny 규칙이 빈틈을 줄인다.</div></div>
+<div class="c hot"><div class="t">훅은 고장 나면 통과된다</div><div class="d">종료 코드 <b>1은 막지 않는다</b>. 스크립트가 죽거나 경로가 틀려도 도구는 실행된다.</div><div class="q">"onFailure": "block"</div></div>
+<div class="c"><div class="t">Windows에서는 역슬래시로 온다</div><div class="d">file_path는 항상 절대 경로다. <b>슬래시로 바꾼 뒤</b> /components/ui/ 같은 조각으로 비교한다.</div><div class="q">path.replace("\\", "/")</div></div>
+<div class="c"><div class="t">고쳤으면 확인한다</div><div class="d">스크립트에 <b>JSON을 직접 넣어</b> 종료 코드를 보고, 설정은 <b>claude doctor</b>와 <b>/hooks</b>로 본다.</div></div>
+</div>
+</div></body></html>

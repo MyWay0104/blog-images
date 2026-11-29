@@ -1,0 +1,24 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#170a12;--fg:#fff0f6;--ac:#f783ac}
+.lb{display:flex;align-items:center;gap:14px;margin:0 0 10px}
+.key{font-family:'DejaVu Sans Mono',monospace;font-size:22px;font-weight:700;color:#170a12;background:#ffdeeb;border-radius:10px;padding:5px 14px;border-bottom:5px solid #c2255c}
+.key.ok{background:var(--ac)}
+.lb .t{font-size:22px;font-weight:900;color:#fff}
+.lb .s{font-size:16px;color:#faa2c1}
+.term{border-radius:14px;overflow:hidden;border:2px solid #5c2340;background:#1e1e1e;margin-bottom:28px}
+.term .bar{height:38px;background:#2d2d2d;display:flex;align-items:center;padding:0 16px;font-size:15px;color:#9a9a9a;font-family:'Noto Sans CJK KR'}
+.term .body{padding:22px 24px;font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace;font-size:21px;color:#d4d4d4}
+.box{border:2px solid #6b6b6b;border-radius:10px;padding:13px 18px;display:flex;align-items:center;gap:12px}
+.box.on{border-color:var(--ac)}
+.gt{color:#9a9a9a}
+.cur{display:inline-block;width:11px;height:24px;background:#d4d4d4}
+.chip{background:#3b1d2c;color:#ffc9de;border:1.5px solid var(--ac);border-radius:6px;padding:1px 8px}
+.note{font-size:18px;color:#fcc2d7;text-align:center;line-height:1.6;word-break:keep-all}
+.note b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">Windows의 VS Code 터미널에서 Claude Code를 쓸 때</div><h1>같은 붙여넣기인데 키가 다르다</h1>
+<div class="lb"><span class="key">Ctrl</span><span class="key">V</span><span class="t">눌러도 이미지가 붙지 않는다</span><span class="s">8월에 적어 둔 증상</span></div>
+<div class="term"><div class="bar">TERMINAL</div><div class="body"><div class="box"><span class="gt">&gt;</span><span class="cur"></span></div></div></div>
+<div class="lb"><span class="key ok">Alt</span><span class="key ok">V</span><span class="t">[Image #1]이 들어온다</span><span class="s">공식 문서의 Windows 단축키</span></div>
+<div class="term" style="margin-bottom:22px"><div class="bar">TERMINAL</div><div class="body"><div class="box on"><span class="gt">&gt;</span><span class="chip">[Image #1]</span><span>제목 아래 줄을 더 굵게 바꿔 줘</span><span class="cur"></span></div></div></div>
+<div class="note">클립보드에 들어 있는 것이 <b>글자가 아니라 이미지</b>일 때의 이야기다.<br>글자를 붙여넣을 때는 평소처럼 Ctrl+V를 쓴다</div>
+</div></body></html>

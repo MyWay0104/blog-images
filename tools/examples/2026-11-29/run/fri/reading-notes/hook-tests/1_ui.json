@@ -1,0 +1,8 @@
+{
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Write",
+  "tool_input": {
+    "file_path": "C:\\work\\reading-notes\\components\\ui\\button.tsx",
+    "content": "export function Button() {}"
+  }
+}

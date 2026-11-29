@@ -1,0 +1,24 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#0a1220;--fg:#e7f5ff;--ac:#4dabf7}
+table{width:100%;border-collapse:separate;border-spacing:0 12px}
+th{font-size:17px;color:#a5d8ff;text-align:left;padding:0 18px;font-weight:700}
+td{background:#101d33;padding:16px 18px;font-size:17.5px;color:#e7f5ff;border-top:3px solid #1f3b66;border-bottom:3px solid #1f3b66;word-break:keep-all;line-height:1.5;vertical-align:top}
+td:first-child{border-left:3px solid #1f3b66;border-radius:16px 0 0 16px;width:130px}
+td:nth-child(2){width:350px}
+td:last-child{border-right:3px solid #1f3b66;border-radius:0 16px 16px 0}
+.sym{font-family:'DejaVu Sans Mono',monospace;font-size:44px;font-weight:700;color:var(--ac);line-height:1}
+.nm{font-size:16px;color:#a5d8ff;margin-top:6px}
+code{font-family:'DejaVu Sans Mono',monospace;font-size:15px;background:#060c16;border-radius:7px;padding:2px 7px;color:#ffd43b;white-space:nowrap}
+code.g{color:#8ce99a}
+.ok{color:#8ce99a;font-weight:900}.no{color:#ff8787;font-weight:900}
+.ft{margin-top:10px;font-size:18px;color:#a5d8ff;text-align:center;line-height:1.55;word-break:keep-all}
+.ft b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">하이픈, 언더스코어, 점</div><h1>설치할 때는 같고, import할 때는 다르다</h1>
+<table>
+<tr><th>기호</th><th>설치 이름에서 (pip, uv)</th><th>import 이름에서 (파이썬 코드)</th></tr>
+<tr><td><div class="sym">-</div><div class="nm">하이픈</div></td><td><span class="ok">쓸 수 있다.</span><br><code>pip install langchain-openai</code></td><td><span class="no">쓸 수 없다.</span> 파이썬이 빼기로 읽는다<br><code class="g">import langchain-openai</code> → SyntaxError</td></tr>
+<tr><td><div class="sym">_</div><div class="nm">언더스코어</div></td><td><span class="ok">쓸 수 있다.</span> 하이픈과 같은 것으로 본다<br><code>pip install langchain_openai</code></td><td><span class="ok">쓸 수 있다.</span> 단어를 잇는 표준 방법<br><code class="g">import langchain_openai</code></td></tr>
+<tr><td><div class="sym">.</div><div class="nm">점</div></td><td><span class="ok">쓸 수 있다.</span> 역시 같은 것으로 본다<br><code>pip install langchain.openai</code></td><td><span class="no">뜻이 달라진다.</span> "안에 들어 있다"는 표시<br><code class="g">import langchain.openai</code> → langchain 안의 openai를 찾는다</td></tr>
+</table>
+<div class="ft">설치 이름은 <b>대소문자와 - _ . 의 차이를 무시</b>하고 비교한다 (이름 정규화).<br>import 이름은 <b>파이썬 식별자 규칙</b>을 따르고 대소문자도 구분한다</div>
+</div></body></html>

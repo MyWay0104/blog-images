@@ -1,0 +1,23 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="term.css"><style>.body{font-size:18px;line-height:1.62}</style></head><body><div id="card">
+<div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:10px">claude doctor — 설정 파일을 Claude Code에게 검사받기</span></div>
+<div class="body"><span class="g"># ① onFailure 값을 "blok"으로 잘못 적었을 때</span>
+<span class="p">$</span> claude doctor
+<span class="g">...</span>
+<span class="y">Invalid settings</span>
+<span class="g">...</span>
+- .claude/settings.json › hooks.PreToolUse.0.hooks.0.onFailure:
+  Invalid value. Expected one of: <span class="c">"continue", "block"</span>
+  Suggested fix: Valid values: "continue", "block"
+
+<span class="g"># ② deny 규칙을 Write(...)로 적었을 때</span>
+<span class="p">$</span> claude doctor
+<span class="g">...</span>
+<span class="y">Permission rules that may not work as written</span>
+- Permission deny rule (.claude/settings.json): Write(/components/ui/**)
+  is not matched by file permission checks — only Edit(path) rules are.
+  Use <span class="c">Edit(/components/ui/**)</span> instead
+  (Edit rules cover all file-editing tools).
+
+<span class="g"># ③ 이 글의 설정 파일: 지적이 없다</span>
+<span class="p">$</span> claude doctor | grep -c -E "Invalid settings|may not work"
+<span class="p">0</span></div></div></body></html>

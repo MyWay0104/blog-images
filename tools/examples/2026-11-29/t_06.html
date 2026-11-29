@@ -1,0 +1,40 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#0f0a1a;--fg:#f3f0ff;--ac:#b197fc}
+.code{background:#0a0613;border:3px solid #3b2a6b;border-radius:18px;padding:18px 24px;font-family:'DejaVu Sans Mono',monospace;font-size:17.5px;line-height:1.62;color:#cfc4ee;white-space:pre}
+.code .k1{color:#b197fc;font-weight:700}.code .v{color:#ffe066}
+.b{display:inline-block;width:25px;height:25px;border-radius:50%;background:var(--ac);color:#0f0a1a;font-family:'Noto Sans CJK KR';font-size:15px;font-weight:900;text-align:center;line-height:25px;margin-left:10px;vertical-align:1px}
+.list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px}
+.it{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;background:#1a1230;border:3px solid #3b2a6b;border-radius:16px;padding:11px 14px}
+.it.hot{border-color:var(--ac);background:#2a1c52}
+.it .b{margin:2px 0 0 0}
+.it .t{font-size:19px;font-weight:900;color:#fff;word-break:keep-all}
+.it .d{font-size:15.5px;color:#d0bfff;line-height:1.45;margin-top:2px;word-break:keep-all}
+.file{font-family:'DejaVu Sans Mono',monospace;font-size:16px;color:#d0bfff;margin-bottom:10px}
+h1{margin-bottom:30px}
+</style></head><body><div id="card">
+<div class="k">훅은 settings.json의 어디에 어떻게 적나</div><h1>hooks → 이벤트 → matcher → 명령</h1>
+<div class="file">.claude/settings.json</div><div class="code">{
+  <span class="k1">"hooks"</span>: {<span class="b">1</span>
+    <span class="k1">"PreToolUse"</span>: [<span class="b">2</span>
+      {
+        <span class="k1">"matcher"</span>: <span class="v">"Edit|Write"</span>,<span class="b">3</span>
+        "hooks": [
+          {
+            <span class="k1">"type"</span>: <span class="v">"command"</span>,<span class="b">4</span>
+            <span class="k1">"command"</span>: <span class="v">"python"</span>,<span class="b">5</span>
+            <span class="k1">"args"</span>: [<span class="v">"${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.py"</span>],
+            <span class="k1">"onFailure"</span>: <span class="v">"block"</span><span class="b">6</span>
+          }
+        ]
+      }
+    ]
+  }
+}</div>
+<div class="list">
+<div class="it"><span class="b">1</span><div><div class="t">hooks</div><div class="d">훅 설정을 모두 담는 칸. 설정 파일에 하나만 둔다</div></div></div>
+<div class="it"><span class="b">2</span><div><div class="t">이벤트 이름</div><div class="d">PreToolUse는 도구를 쓰기 직전. 이벤트마다 칸을 나란히 둔다</div></div></div>
+<div class="it"><span class="b">3</span><div><div class="t">matcher</div><div class="d">어떤 도구일 때만 돌릴지. 대소문자를 가린다. 비우면 매번 돈다</div></div></div>
+<div class="it"><span class="b">4</span><div><div class="t">type</div><div class="d">command는 내 PC에서 명령을 실행하는 훅</div></div></div>
+<div class="it"><span class="b">5</span><div><div class="t">command와 args</div><div class="d">실행할 프로그램과 넘길 인자. ${CLAUDE_PROJECT_DIR}는 프로젝트 루트로 바뀐다</div></div></div>
+<div class="it hot"><span class="b">6</span><div><div class="t">onFailure</div><div class="d">훅이 고장 나거나 못 찾으면 통과시키지 말고 막는다</div></div></div>
+</div>
+</div></body></html>

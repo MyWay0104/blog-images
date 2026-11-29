@@ -1,0 +1,34 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#170a12;--fg:#fff0f6;--ac:#f783ac}
+.lane{border-radius:20px;background:#24101b;border:3px solid #5c2340;padding:18px 20px;margin-bottom:20px}
+.lane.ok{border-color:var(--ac)}
+.lt{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.key{font-family:'DejaVu Sans Mono',monospace;font-size:19px;font-weight:700;color:#170a12;background:#ffdeeb;border-radius:9px;padding:4px 12px;border-bottom:4px solid #c2255c}
+.ok .key{background:var(--ac)}
+.lt .t{font-size:21px;font-weight:900;color:#fff}
+.row{display:grid;grid-template-columns:150px 30px 1fr 30px 1fr;align-items:stretch}
+.b{border-radius:14px;background:#170a12;border:2px solid #5c2340;padding:11px 12px;text-align:center;word-break:keep-all}
+.b .h{font-size:17px;font-weight:900;color:#fff}
+.b .d{font-size:14.5px;color:#fcc2d7;margin-top:5px;line-height:1.45}
+.b.stop{border-color:#ff8787;border-style:dashed}.b.stop .d{color:#ffa8a8}
+.b.dim{opacity:.45}
+.b.go{border-color:var(--ac);background:#3b1d2c}
+.ar{display:flex;align-items:center;justify-content:center;color:var(--ac);font-size:22px;font-weight:900}
+.ar.x{color:#ff8787}
+.ft{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.n{border-radius:14px;border:2px dashed #5c2340;padding:12px 16px;font-size:16px;color:#ffdeeb;line-height:1.55;word-break:keep-all}
+.n b{color:#fff}.n i{font-style:normal;color:var(--ac);font-weight:900}
+</style></head><body><div id="card">
+<div class="k">누른 키가 Claude Code까지 가는 길</div><h1>Ctrl+V는 터미널의 붙여넣기 키다</h1>
+<div class="lane"><div class="lt"><span class="key">Ctrl</span><span class="key">V</span><span class="t">터미널이 먼저 받는다</span></div>
+<div class="row"><div class="b"><div class="h">키보드</div><div class="d">Ctrl+V</div></div><div class="ar">→</div>
+<div class="b stop"><div class="h">VS Code 터미널</div><div class="d">Windows에서는 Ctrl+V가<br>터미널의 붙여넣기 단축키다.<br>넣을 글자가 클립보드에 없다</div></div><div class="ar x">✕</div>
+<div class="b dim"><div class="h">Claude Code</div><div class="d">Windows에서는 Ctrl+V가<br>이미지 붙여넣기에<br>묶여 있지 않다</div></div></div></div>
+<div class="lane ok"><div class="lt"><span class="key">Alt</span><span class="key">V</span><span class="t">Claude Code가 받는다</span></div>
+<div class="row"><div class="b"><div class="h">키보드</div><div class="d">Alt+V</div></div><div class="ar">→</div>
+<div class="b"><div class="h">VS Code 터미널</div><div class="d">터미널이 쓰는 키가 아니라<br>안쪽 프로그램으로<br>넘겨준다</div></div><div class="ar">→</div>
+<div class="b go"><div class="h">Claude Code</div><div class="d">chat:imagePaste 실행.<br>클립보드의 이미지를 읽어<br>[Image #1]로 넣는다</div></div></div></div>
+<div class="ft">
+<div class="n"><i>문서에 적힌 것</i><br>Windows와 WSL의 이미지 붙여넣기 기본 단축키는 <b>Alt+V</b>다. VS Code 터미널의 붙여넣기 단축키는 Windows에서 <b>Ctrl+V</b>다</div>
+<div class="n"><i>제 추론</i><br>두 문서를 이으면 위 그림이 된다. Ctrl+V가 터미널에서 소비된다는 문장이 Windows 항목에 직접 적혀 있지는 않다</div>
+</div>
+</div></body></html>

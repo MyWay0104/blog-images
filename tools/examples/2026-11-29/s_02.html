@@ -1,0 +1,26 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#170d05;--fg:#fff4e6;--ac:#ff922b}
+.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.c{border-radius:22px;padding:24px 24px 22px;background:#24160a;border:3px solid #5c3a12}
+.c.hot{border-color:var(--ac);background:#3a2208}
+.top{display:flex;align-items:baseline;gap:16px}
+.num{font-family:'DejaVu Sans Mono',monospace;font-size:78px;font-weight:700;color:#d9a066;line-height:1}
+.c.hot .num{color:var(--ac);text-shadow:0 0 30px #ff922b66}
+.ty{font-family:'DejaVu Sans Mono',monospace;font-size:19px;color:#ffd8a8}
+.t{font-size:28px;font-weight:900;color:#fff;margin:14px 0 16px;word-break:keep-all}
+.r{display:grid;grid-template-columns:96px minmax(0,1fr);gap:9px 12px;font-size:18px;line-height:1.5;word-break:keep-all}
+.r b{color:#ffa94d;font-weight:700}
+.r span{color:#fff4e6}
+.foot{margin-top:20px;border-radius:16px;background:#24160a;border:3px dashed #5c3a12;padding:14px 20px;font-size:18px;color:#ffd8a8;text-align:center;word-break:keep-all;line-height:1.55}
+.foot b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">Claude API 공식 문서의 HTTP errors</div><h1>429는 내 한도, 529는 모두의 용량</h1>
+<div class="g">
+<div class="c"><div class="top"><div class="num">429</div><div class="ty">rate_limit_error</div></div>
+<div class="t">내 조직이 한도에 닿았다</div>
+<div class="r"><b>누구의 일</b><span>나(내 조직)</span><b>문서 설명</b><span>rate limit·지출 상한에 닿았다</span><b>확인할 곳</b><span>내 사용량과 한도</span><b>기다리면</b><span>한도가 풀려야 다시 된다</span></div></div>
+<div class="c hot"><div class="top"><div class="num">529</div><div class="ty">overloaded_error</div></div>
+<div class="t">API가 잠시 붐빈다</div>
+<div class="r"><b>누구의 일</b><span>전체 사용자</span><b>문서 설명</b><span>전체 사용자의 트래픽이 몰릴 때</span><b>확인할 곳</b><span>상태 페이지 (status.claude.com)</span><b>기다리면</b><span>대개 잠시 뒤 풀린다</span></div></div>
+</div>
+<div class="foot"><b>4xx</b>는 요청 쪽, <b>5xx</b>는 서버 쪽 문제를 뜻하는 번호대다. 529는 5xx에 속하고, 내 사용량 한도와는 상관이 없다</div>
+</div></body></html>
