@@ -1,0 +1,28 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#0b1510;--fg:#e6fcf5;--ac:#51cf66}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.br{border-radius:12px;overflow:hidden;border:2px solid #2b5a3f;background:#fff}
+.tab{height:34px;background:#dee1e6;display:flex;align-items:flex-end;padding:0 10px}
+.tab div{background:#fff;border-radius:8px 8px 0 0;padding:5px 14px;font-size:13px;color:#333;font-family:'Noto Sans CJK KR'}
+.ad{height:40px;background:#fff;border-bottom:1px solid #dadce0;display:flex;align-items:center;padding:0 12px;gap:10px}
+.ad .r{width:16px;height:16px;border:2.5px solid #5f6368;border-radius:50%;border-right-color:transparent;flex:0 0 16px}
+.ad .u{flex:1;background:#f1f3f4;border-radius:16px;padding:5px 14px;font-size:13.5px;color:#202124;font-family:'DejaVu Sans Mono',monospace;white-space:nowrap;overflow:hidden}
+.br img{display:block;width:100%}
+.cp{font-size:22px;font-weight:900;color:#fff;margin-bottom:10px}
+.cp span{display:block;font-size:15px;font-weight:500;color:#8ce99a;margin-top:2px}
+.log{margin-top:14px;border-radius:12px;background:#12241a;border:2px solid #2b5a3f;padding:12px 16px;font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace;font-size:14.5px;line-height:1.65;color:#c3d6ca;word-break:break-all;min-height:118px}
+.log .h{font-family:'Noto Sans CJK KR';font-size:14px;font-weight:700;color:#8ce99a;display:block;margin-bottom:4px}
+.log .m{color:#ffa8a8}.log .p{color:#8ce99a}
+.note{margin-top:20px;font-size:19px;color:#b2f2bb;text-align:center;word-break:keep-all;line-height:1.55}
+.note b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">같은 파일, 다른 주소</div><h1>파일로 열면 못 불러오고,<br>서버로 열면 불러온다</h1>
+<div class="g">
+<div><div class="cp">파일을 직접 열었을 때<span>주소가 file://로 시작한다</span></div>
+<div class="br"><div class="tab"><div>독서 노트</div></div><div class="ad"><div class="r"></div><div class="u">file:///work/reading-notes/index.html</div></div><img src="a_render_file.png"></div>
+<div class="log"><span class="h">브라우저 콘솔에 찍힌 오류</span><span class="m">Fetch API cannot load file:///work/reading-notes/notes.json. URL scheme "file" is not supported.</span></div></div>
+<div><div class="cp">서버를 켜고 열었을 때<span>주소가 http://로 시작한다</span></div>
+<div class="br"><div class="tab"><div>독서 노트</div></div><div class="ad"><div class="r"></div><div class="u">localhost:8000/index.html</div></div><img src="a_render_http.png"></div>
+<div class="log"><span class="h">서버 쪽에 찍힌 기록 (오류 없음)</span><span class="p">"GET /index.html HTTP/1.1" 200 -<br>"GET /notes.json HTTP/1.1" 200 -</span></div></div>
+</div>
+<div class="note">페이지가 <b>notes.json을 달라고 요청</b>하는 순간,<br>그 요청을 받아 줄 <b>서버 프로그램</b>이 있어야 한다</div>
+</div></body></html>

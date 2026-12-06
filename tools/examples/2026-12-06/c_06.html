@@ -1,0 +1,26 @@
+<html><head><meta charset="utf-8"><style>*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace}
+#card{width:1080px;background:#fff;padding:0}
+.win{background:#1e1e1e;color:#d4d4d4;border-radius:14px;overflow:hidden;margin-bottom:16px}
+.win:last-child{margin-bottom:0}
+.bar{height:42px;background:#2d2d2d;display:flex;align-items:center;padding:0 18px;gap:10px;font-family:'Noto Sans CJK KR';font-size:17px;color:#b5b5b5}
+.bar i{width:13px;height:13px;border-radius:50%;display:inline-block}
+.body{padding:20px 26px 22px;line-height:1.62;white-space:pre}
+.p{color:#4ec9b0}.c{color:#dcdcaa}.g{color:#808080}
+.hl{background:#4a3f12;color:#ffe066;display:inline-block;border-radius:4px;padding:0 6px;margin-left:-6px}
+.ok{background:#173a22;color:#8ce99a;display:inline-block;border-radius:4px;padding:0 6px;margin-left:-6px}
+.bad{background:#4a1c1c;color:#ffa8a8;display:inline-block;border-radius:4px;padding:0 6px;margin-left:-6px}
+</style></head><body><div id="card"><div class="win"><div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:8px">이미지 만들기 · docker build</span></div><div class="body" style="font-size:18px"><span class="p">$</span> <span class="c">docker build -t reading-notes:1.0 .</span>
+#3 [internal] load build context
+#3 transferring context: 8.41MB 0.1s done
+<span class="hl">#4 [1/1] COPY notes-server /notes-server</span>
+#4 DONE 0.0s
+#5 exporting to image
+<span class="ok">#5 naming to docker.io/library/reading-notes:1.0 done</span>
+<span class="g"># (출력 가운데 일부만 옮김)</span></div></div><div class="win"><div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:8px">만들어진 이미지 확인 · docker images</span></div><div class="body" style="font-size:18px"><span class="p">$</span> <span class="c">docker images</span>
+IMAGE               ID             DISK USAGE   CONTENT SIZE   EXTRA
+<span class="hl">reading-notes:1.0   9006023d08a8       13.2MB         4.76MB</span></div></div><div class="win"><div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:8px">이미지에 기록된 내용 · docker history</span></div><div class="body" style="font-size:15.5px"><span class="p">$</span> <span class="c">docker history reading-notes:1.0</span>
+IMAGE          CREATED          CREATED BY                                   SIZE      COMMENT
+9006023d08a8   36 seconds ago   CMD [&quot;/notes-server&quot;]                        0B        buildkit.dockerfile.v0
+&lt;missing&gt;      36 seconds ago   EXPOSE [8000/tcp]                            0B        buildkit.dockerfile.v0
+&lt;missing&gt;      36 seconds ago   COPY notes-server /notes-server # buildkit   8.42MB    buildkit.dockerfile.v0</div></div></div></body></html>

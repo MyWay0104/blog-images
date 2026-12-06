@@ -1,0 +1,30 @@
+<html><head><meta charset="utf-8"><style>*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace}
+#card{width:1080px;background:#fff;padding:0}
+.win{background:#1e1e1e;color:#d4d4d4;border-radius:14px;overflow:hidden;margin-bottom:16px}
+.win:last-child{margin-bottom:0}
+.bar{height:42px;background:#2d2d2d;display:flex;align-items:center;padding:0 18px;gap:10px;font-family:'Noto Sans CJK KR';font-size:17px;color:#b5b5b5}
+.bar i{width:13px;height:13px;border-radius:50%;display:inline-block}
+.body{padding:20px 26px 22px;line-height:1.62;white-space:pre}
+.p{color:#4ec9b0}.c{color:#dcdcaa}.g{color:#808080}
+.hl{background:#4a3f12;color:#ffe066;display:inline-block;border-radius:4px;padding:0 6px;margin-left:-6px}
+.ok{background:#173a22;color:#8ce99a;display:inline-block;border-radius:4px;padding:0 6px;margin-left:-6px}
+.bad{background:#4a1c1c;color:#ffa8a8;display:inline-block;border-radius:4px;padding:0 6px;margin-left:-6px}
+</style></head><body><div id="card"><div class="win"><div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:8px">python으로 main.py만 실행했을 때</span></div><div class="body" style="font-size:19px"><span class="p">$</span> <span class="c">python3 main.py</span>
+<span class="g"># (아무것도 출력되지 않고 바로 끝난다)</span></div></div><div class="win"><div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:8px">uvicorn으로 실행했을 때 · 터미널 1</span></div><div class="body" style="font-size:19px"><span class="p">$</span> <span class="c">uvicorn main:app --port 8000</span>
+INFO:     Started server process [2152]
+INFO:     Waiting for application startup.
+INFO:     ASGI &#x27;lifespan&#x27; protocol appears unsupported.
+INFO:     Application startup complete.
+<span class="hl">INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)</span>
+<span class="ok">INFO:     127.0.0.1:39242 - &quot;GET / HTTP/1.1&quot; 200 OK</span></div></div><div class="win"><div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:8px">요청을 보내는 쪽 · 터미널 2</span></div><div class="body" style="font-size:19px"><span class="p">$</span> <span class="c">curl -i http://localhost:8000/</span>
+HTTP/1.1 200 OK
+date: Sun, 06 Dec 2026 11:48:00 GMT
+<span class="hl">server: uvicorn</span>
+content-type: text/plain
+content-length: 13
+
+Hello, world!
+<span class="p">$</span> <span class="c">lsof -iTCP:8000 -sTCP:LISTEN -n -P</span>
+COMMAND  PID USER   FD   TYPE DEVICE SIZE/OFF NODE NAME
+<span class="hl">uvicorn 2152 root    6u  IPv4   7818      0t0  TCP 127.0.0.1:8000 (LISTEN)</span></div></div></div></body></html>

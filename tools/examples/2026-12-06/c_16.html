@@ -1,0 +1,18 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#0b1320;--fg:#e7f5ff;--ac:#4dabf7}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.c{border-radius:20px;padding:18px 20px;background:#12203a;border:3px solid #27507d;min-width:0}
+.c.hot{border-color:var(--ac)}
+.c .t{font-size:22px;font-weight:900;color:#fff;margin-bottom:8px;word-break:keep-all}
+.c .d{font-size:16px;color:#e7f5ff;line-height:1.5;word-break:keep-all}
+.c .d b{color:#a5d8ff}
+.c .q{font-size:14px;color:#4dabf7;margin-top:8px;line-height:1.4;word-break:keep-all}
+</style></head><body><div id="card">
+<div class="k">Docker를 처음 정리할 때 기억할 네 가지</div><h1>Dockerfile로 이미지를, 이미지로 컨테이너를</h1>
+<div class="g">
+<div class="c hot"><div class="t">Docker는 서버가 아니다</div><div class="d"><b>이미지와 컨테이너를 만들고 관리하는 도구</b>다. 서버 프로그램은 이미지 안에 따로 들어 있다.</div><div class="q">근거: FastAPI 문서 "Docker는 … 주요 도구 중 하나"</div></div>
+<div class="c hot"><div class="t">이미지는 멈춰 있고, 컨테이너는 돈다</div><div class="d">이미지는 <b>파일과 실행 방법의 묶음</b>이다. 컨테이너는 그 묶음에서 시작된 프로세스다. 이미지 하나로 컨테이너 둘을 띄웠다.</div><div class="q">확인: docker ps에는 둘, docker images에는 하나</div></div>
+<div class="c"><div class="t">컨테이너는 격리된 프로세스다</div><div class="d">안에서는 <b>번호가 1</b>이고 자기밖에 안 보였다. 밖에서는 <b>4758번</b> 프로세스였다. 별도의 컴퓨터가 아니다.</div><div class="q">확인: /whoami 응답과 docker top 비교</div></div>
+<div class="c"><div class="t">띄우는 쪽은 컨테이너 런타임이다</div><div class="d">Docker Engine은 <b>containerd</b>에게, containerd는 <b>runc</b>에게 실행을 맡긴다.</div><div class="q">근거: Docker 문서 "Alternative container runtimes"</div></div>
+</div>
+<div style="margin-top:16px;font-size:18px;color:#4dabf7;text-align:center;word-break:keep-all;line-height:1.5">컨테이너 안의 서버는 0.0.0.0에서 기다려야 한다 — 127.0.0.1로 두면 -p로 포트를 이어도 닿지 않았다</div>
+</div></body></html>

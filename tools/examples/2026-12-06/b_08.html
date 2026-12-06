@@ -1,0 +1,35 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#14110a;--fg:#fff9db;--ac:#ffd43b}
+.g{display:grid;grid-template-columns:400px 60px 1fr;align-items:center}
+.p{border-radius:18px;background:#1e1e1e;border:3px solid #5c4a12;overflow:hidden;min-width:0}
+.p.hot{border-color:var(--ac)}
+.p .t{background:#2d2d2d;padding:9px 16px;font-size:16px;font-weight:700;color:#ffe066}
+.p pre{font-family:'DejaVu Sans Mono',monospace;font-size:17px;line-height:1.62;color:#d4d4d4;padding:14px 18px 16px;white-space:pre}
+.p pre b{color:#ffd43b;font-weight:700}.p pre i{font-style:normal;color:#8ce99a}.p pre u{text-decoration:none;color:#74c0fc}.p pre s{text-decoration:none;color:#ffa8a8}
+.ar{text-align:center;color:var(--ac);font-size:40px;font-weight:900}
+.lab{font-size:15px;color:#ffe066;text-align:center;margin-top:8px;line-height:1.4}
+.ft{margin-top:24px;font-size:19px;color:#fff3bf;text-align:center;line-height:1.6;word-break:keep-all}
+.ft b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">uvicorn이 앱에게 건네는 것</div><h1>HTTP 글자가 파이썬 dict가 된다</h1>
+<div class="g">
+<div><div class="p"><div class="t">curl이 보낸 HTTP 요청 (글자 그대로)</div><pre><b>GET</b> <i>/notes</i>?<u>year=2026</u> <s>HTTP/1.1</s>
+Host: localhost:8000
+User-Agent: curl/8.5.0
+Accept: */*</pre></div><div class="lab">네트워크로 들어온 것은 글자 네 줄이다</div></div>
+<div class="ar">→</div>
+<div><div class="p hot"><div class="t">앱이 받은 scope (uvicorn이 만들어 건넨 dict)</div><pre>{
+  "type": "http",
+  "http_version": <s>"1.1"</s>,
+  "method": <b>"GET"</b>,
+  "path": <i>"/notes"</i>,
+  "query_string": <u>"year=2026"</u>,
+  "server": ["127.0.0.1", 8000],
+  "headers": [
+    ["host", "localhost:8000"],
+    ["user-agent", "curl/8.5.0"],
+    ["accept", "*/*"]
+  ]
+}</pre></div><div class="lab">앱은 글자를 해석할 필요 없이 dict에서 꺼내 쓴다</div></div>
+</div>
+<div class="ft">요청 줄을 쪼개고 헤더를 읽는 일은 <b>uvicorn이 이미 끝냈다.</b><br>앱은 <b>method</b>와 <b>path</b>만 보고 할 일을 정하면 된다</div>
+</div></body></html>

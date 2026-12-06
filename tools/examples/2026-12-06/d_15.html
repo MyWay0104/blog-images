@@ -1,0 +1,18 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#110d1c;--fg:#f3f0ff;--ac:#b197fc}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.c{border-radius:20px;padding:18px 20px;background:#1d1630;border:3px solid #4b3a80;min-width:0}
+.c.hot{border-color:var(--ac)}
+.c .t{font-size:22px;font-weight:900;color:#fff;margin-bottom:8px;word-break:keep-all}
+.c .d{font-size:16px;color:#f3f0ff;line-height:1.5;word-break:keep-all}
+.c .d b{color:#d0bfff}
+.c .q{font-size:14px;color:#b197fc;margin-top:8px;line-height:1.4;word-break:keep-all}
+</style></head><body><div id="card">
+<div class="k">Pod와 컨테이너가 헷갈릴 때 기억할 네 가지</div><h1>Pod는 자리가 아니라 일꾼이다</h1>
+<div class="g">
+<div class="c hot"><div class="t">Pod는 컨테이너를 감싼 묶음이다</div><div class="d">Kubernetes가 다루는 <b>가장 작은 단위</b>다. 컨테이너 하나만 든 Pod가 가장 흔해서 둘이 같은 말처럼 들린다.</div><div class="q">근거: Kubernetes 문서 "파드"</div></div>
+<div class="c hot"><div class="t">Pod는 사용자에게 배정되지 않는다</div><div class="d">Service가 들어온 연결을 <b>Pod들에 나눠</b> 보낸다. 흉내 낸 실험에서 5명의 요청 20건이 셋에 7·7·6건으로 나뉘었다.</div><div class="q">근거: Kubernetes 문서 "서비스" / 확인: 컨테이너 셋과 프록시</div></div>
+<div class="c"><div class="t">Pod 하나가 여러 요청을 받는다</div><div class="d">컨테이너 하나에 1초짜리 요청 5개를 동시에 보냈더니 <b>1.03초</b>에 모두 끝났다. replicas는 인원 제한이 아니다.</div><div class="q">확인: 실험에 쓴 서버 프로그램 기준</div></div>
+<div class="c"><div class="t">기억할 값은 Pod 밖에 둔다</div><div class="d">각자 메모리에 센 방문 횟수는 <b>1, 1, 1, 2, 2, 2</b>였다. 바깥 저장소 하나에 두니 1부터 6까지 이어졌다.</div><div class="q">근거: FastAPI 문서 "각자 고유한 프로세스, 메모리"</div></div>
+</div>
+<div style="margin-top:16px;font-size:18px;color:#b197fc;text-align:center;word-break:keep-all;line-height:1.5">실험은 Kubernetes가 아니라 Docker 컨테이너와 작은 프록시로 구조를 흉내 낸 것이다 —<br>죽은 복제본을 되살리고 길을 고쳐 주는 일은 Kubernetes의 몫이다</div>
+</div></body></html>

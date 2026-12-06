@@ -1,0 +1,46 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#0b1510;--fg:#e6fcf5;--ac:#51cf66}
+.row{border-radius:22px;background:#12241a;border:3px solid #2b5a3f;padding:20px 24px 22px;margin-bottom:20px}
+.row.hot{border-color:var(--ac)}
+.top{display:flex;align-items:baseline;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.no{font-size:20px;font-weight:900;color:#0b1510;background:var(--ac);border-radius:50%;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 34px;align-self:center}
+.addr{font-family:'DejaVu Sans Mono',monospace;font-size:24px;font-weight:700;color:#fff}
+.how{font-size:18px;color:#8ce99a}
+.flow{display:flex;align-items:stretch;gap:0}
+.bx{border-radius:14px;background:#0b1510;border:2px solid #2b5a3f;padding:12px 14px;font-size:19px;font-weight:700;color:#e6fcf5;text-align:center;display:flex;flex-direction:column;justify-content:center;min-width:150px}
+.bx small{display:block;font-size:14px;font-weight:500;color:#8ce99a;margin-top:3px}
+.bx.sv{border-color:var(--ac);background:#1c4a2c;color:#fff}
+.bx.off{border-style:dashed;color:#6b8577}
+.arw{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;color:#b2f2bb;min-width:120px;padding:0 6px;text-align:center}
+.arw b{font-size:30px;line-height:1;color:var(--ac)}
+.arw.no2 b{color:#6b8577}
+.pc{border:2px dashed #51cf66;border-radius:18px;padding:26px 14px 14px;display:flex;align-items:stretch;flex:1;position:relative}
+.pc>span{position:absolute;top:-13px;left:18px;background:#12241a;padding:0 10px;font-size:15px;font-weight:700;color:#8ce99a}
+.sum{margin-top:14px;font-size:18px;color:#d3f9d8;line-height:1.5;word-break:keep-all}
+.sum b{color:#fff}
+.tag{display:inline-block;border-radius:8px;padding:2px 10px;font-size:15px;font-weight:700;margin-right:8px}
+.t-n{background:#3a2020;color:#ffa8a8}.t-y{background:#1c4a2c;color:#8ce99a}
+</style></head><body><div id="card">
+<div class="k">같은 index.html을 여는 세 가지 주소</div><h1>주소에 따라 응답하는 쪽이 달라진다</h1>
+
+<div class="row">
+<div class="top"><span class="no">1</span><span class="addr">file:///work/reading-notes/index.html</span><span class="how">파일을 더블클릭해서 열 때</span></div>
+<div class="flow"><div class="pc"><span>내 PC</span>
+<div class="bx">브라우저</div><div class="arw no2"><b>→</b>디스크에서 직접 읽는다</div><div class="bx">index.html<small>폴더 안의 파일</small></div><div class="arw no2"><b>&nbsp;</b></div><div class="bx off">서버 프로그램<small>없음</small></div></div></div>
+<div class="sum"><span class="tag t-n">HTTP 없음</span><span class="tag t-n">서버 없음</span>응답해 줄 프로그램이 없다. 페이지가 다른 데이터를 요청하면 받아 줄 곳이 없다</div>
+</div>
+
+<div class="row hot">
+<div class="top"><span class="no">2</span><span class="addr">http://localhost:8000/index.html</span><span class="how">내 PC에서 서버 프로그램을 켰을 때</span></div>
+<div class="flow"><div class="pc"><span>내 PC</span>
+<div class="bx">브라우저</div><div class="arw"><b>⇄</b>HTTP 요청과 응답</div><div class="bx sv">서버 프로그램<small style="color:#d3f9d8">8000번 포트에서 기다린다</small></div><div class="arw"><b>→</b>파일을 읽어 응답</div><div class="bx">index.html<small>폴더 안의 파일</small></div></div></div>
+<div class="sum"><span class="tag t-y">HTTP 있음</span><span class="tag t-y">서버 있음</span><b>localhost는 내 PC 자신</b>을 가리킨다. 요청이 PC 밖으로 나가지 않는다</div>
+</div>
+
+<div class="row">
+<div class="top"><span class="no">3</span><span class="addr">http://서버 주소/index.html</span><span class="how">다른 컴퓨터에서 서버 프로그램이 돌 때</span></div>
+<div class="flow"><div class="pc" style="flex:0 0 220px"><span>내 PC</span><div class="bx" style="flex:1">브라우저</div></div>
+<div class="arw"><b>⇄</b>HTTP 요청과 응답<br>(네트워크를 지난다)</div>
+<div class="pc"><span>서버 컴퓨터</span><div class="bx sv">서버 프로그램<small style="color:#d3f9d8">Nginx 같은 웹 서버</small></div><div class="arw"><b>→</b>파일을 읽어 응답</div><div class="bx">index.html</div></div></div>
+<div class="sum"><span class="tag t-y">HTTP 있음</span><span class="tag t-y">서버 있음</span>하는 일은 2번과 같다. <b>서버 프로그램이 도는 컴퓨터</b>만 달라졌다</div>
+</div>
+</div></body></html>

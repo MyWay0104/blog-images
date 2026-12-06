@@ -1,0 +1,42 @@
+<html><head><meta charset="utf-8"><style>*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace}
+#card{width:1080px;background:#fff;padding:0}
+.win{background:#1e1e1e;color:#d4d4d4;border-radius:14px;overflow:hidden;margin-bottom:16px}
+.win:last-child{margin-bottom:0}
+.bar{height:42px;background:#2d2d2d;display:flex;align-items:center;padding:0 18px;gap:10px;font-family:'Noto Sans CJK KR';font-size:17px;color:#b5b5b5}
+.bar i{width:13px;height:13px;border-radius:50%;display:inline-block}
+.body{padding:20px 26px 22px;line-height:1.62;white-space:pre}
+.p{color:#4ec9b0}.c{color:#dcdcaa}.g{color:#808080}
+.hl{background:#4a3f12;color:#ffe066;display:inline-block;border-radius:4px;padding:0 6px;margin-left:-6px}
+.ok{background:#173a22;color:#8ce99a;display:inline-block;border-radius:4px;padding:0 6px;margin-left:-6px}
+.bad{background:#4a1c1c;color:#ffa8a8;display:inline-block;border-radius:4px;padding:0 6px;margin-left:-6px}
+.blue{background:#12324a;color:#a5d8ff;display:inline-block;border-radius:4px;padding:0 6px;margin-left:-6px}
+</style></head><body><div id="card"><div class="win"><div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:8px">터미널 1 · HTTP 형식이 아닌 답을 주는 연습용 서버</span></div><div class="body" style="font-size:16.5px"><span class="p">$</span> <span class="c">python3 fake_server.py</span>
+<span class="g"># (출력 없음. 127.0.0.1:8010에서 기다리다가 요청이 오면 &quot;hello, this is not HTTP&quot; 한 줄만 보낸다)</span></div></div><div class="win"><div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:8px">터미널 2 · 요청 한 줄 · layers.py</span></div><div class="body" style="font-size:16.5px"><span class="p">$</span> <span class="c">python3 layers.py</span>
+<span class="g"># 노랑: 내 코드 · 초록: httpx2 · 파랑: httpcore2 · 빨강: 오류 이름</span>
+Traceback (most recent call last):
+<span class="ok">  File &quot;…/httpx2/_transports/default.py&quot;, line 245, in handle_request</span>
+    resp = self._pool.handle_request(req)
+<span class="blue">  File &quot;…/httpcore2/_sync/connection_pool.py&quot;, line 224, in handle_request</span>
+<span class="blue">  File &quot;…/httpcore2/_sync/connection.py&quot;, line 96, in handle_request</span>
+<span class="blue">  File &quot;…/httpcore2/_sync/http11.py&quot;, line 97, in handle_request</span>
+<span class="blue">  File &quot;…/httpcore2/_sync/http11.py&quot;, line 167, in _receive_response_headers</span>
+<span class="blue">  File &quot;…/httpcore2/_sync/http11.py&quot;, line 196, in _receive_event</span>
+    with map_exceptions({h11.RemoteProtocolError: RemoteProtocolError}):
+<span class="bad">httpcore2.RemoteProtocolError: illegal status line: bytearray(b&#x27;hello, this is not HTTP&#x27;)</span>
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+<span class="hl">  File &quot;/work/reading-notes-words/layers.py&quot;, line 3, in &lt;module&gt;</span>
+    httpx2.get(&quot;http://127.0.0.1:8010/notes&quot;)
+<span class="ok">  File &quot;…/httpx2/_api.py&quot;, line 194, in get</span>
+<span class="ok">  File &quot;…/httpx2/_api.py&quot;, line 108, in request</span>
+<span class="ok">  File &quot;…/httpx2/_client.py&quot;, line 797, in request</span>
+<span class="ok">  File &quot;…/httpx2/_client.py&quot;, line 980, in send</span>
+<span class="ok">  File &quot;…/httpx2/_client.py&quot;, line 1008, in _send_handling_auth</span>
+<span class="ok">  File &quot;…/httpx2/_client.py&quot;, line 1043, in _send_handling_redirects</span>
+<span class="ok">  File &quot;…/httpx2/_client.py&quot;, line 1076, in _send_single_request</span>
+<span class="ok">  File &quot;…/httpx2/_transports/default.py&quot;, line 244, in handle_request</span>
+<span class="bad">httpx2.RemoteProtocolError: illegal status line: bytearray(b&#x27;hello, this is not HTTP&#x27;)</span>
+<span class="g"># (…는 /usr/local/lib/python3.13/site-packages. 코드 줄 대부분과 File 줄 22개 가운데 7개는 생략)</span></div></div></div></body></html>

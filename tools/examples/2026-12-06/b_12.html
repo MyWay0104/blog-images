@@ -1,0 +1,25 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#14110a;--fg:#fff9db;--ac:#ffd43b}
+.r{display:grid;grid-template-columns:54px 1fr 190px;align-items:center;gap:16px;border-radius:16px;background:#231d0c;border:2px solid #5c4a12;padding:13px 18px;margin-bottom:11px}
+.r.u{border-left:8px solid var(--ac)}
+.r.f{border-left:8px solid #ffa94d}
+.n{width:40px;height:40px;border-radius:50%;background:#5c4a12;color:#fff;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center}
+.d{font-size:21px;font-weight:700;color:#fff;word-break:keep-all}
+.d small{display:block;font-size:15px;font-weight:500;color:#ffe066;margin-top:3px;font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace}
+.w{font-size:19px;font-weight:900;text-align:center;border-radius:10px;padding:7px 4px}
+.u .w{background:var(--ac);color:#14110a}
+.f .w{background:#ffa94d;color:#14110a}
+.sep{text-align:center;font-size:16px;font-weight:700;color:#ffe066;margin:4px 0 12px;letter-spacing:1px}
+.ft{margin-top:18px;font-size:18px;color:#fff3bf;text-align:center;line-height:1.6;word-break:keep-all}
+.ft b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">요청 하나를 처리하는 여섯 단계</div><h1>누가 무슨 일을 맡나</h1>
+<div class="r u"><div class="n">1</div><div class="d">포트를 열고 연결을 기다린다<small>lsof: uvicorn ... TCP 127.0.0.1:8000 (LISTEN)</small></div><div class="w">uvicorn</div></div>
+<div class="r u"><div class="n">2</div><div class="d">들어온 HTTP 요청을 읽어 scope로 만든다<small>"GET /notes HTTP/1.1" → {"method": "GET", "path": "/notes"}</small></div><div class="w">uvicorn</div></div>
+<div class="r u"><div class="n">3</div><div class="d">앱을 부른다<small>app(scope, receive, send)</small></div><div class="w">uvicorn</div></div>
+<div class="sep">▼ 여기서부터 앱 안쪽 (ASGI라는 약속으로 넘어온다) ▼</div>
+<div class="r f"><div class="n">4</div><div class="d">주소와 메서드에 맞는 함수를 찾는다<small>없는 주소는 404, 없는 메서드는 405</small></div><div class="w">프레임워크</div></div>
+<div class="r f"><div class="n">5</div><div class="d">내 함수를 실행하고 결과를 응답으로 만든다<small>파이썬 목록 → JSON, content-type: application/json</small></div><div class="w">프레임워크</div></div>
+<div class="sep">▲ 앱이 send로 응답을 돌려준다 ▲</div>
+<div class="r u"><div class="n">6</div><div class="d">응답을 HTTP로 써서 보낸다<small>date, server: uvicorn 헤더를 붙인다</small></div><div class="w">uvicorn</div></div>
+<div class="ft">1·2·3·6은 <b>어떤 앱을 올려도 똑같이</b> uvicorn이 한다.<br>4·5가 FastAPI 같은 <b>프레임워크가 덜어 주는 부분</b>이다</div>
+</div></body></html>

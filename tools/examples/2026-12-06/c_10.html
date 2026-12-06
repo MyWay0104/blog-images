@@ -1,0 +1,43 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#0b1320;--fg:#e7f5ff;--ac:#4dabf7}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.p{border-radius:18px;background:#1e1e1e;border:3px solid #27507d;overflow:hidden;min-width:0}
+.p.hot{border-color:var(--ac)}
+.p .t{background:#2d2d2d;padding:10px 16px;font-size:17px;font-weight:700;color:#a5d8ff}
+.p pre{font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace;font-size:15.5px;line-height:1.62;color:#d4d4d4;padding:14px 16px 16px;white-space:pre}
+.p pre b{color:#ffd43b;font-weight:700}.p pre i{font-style:normal;color:#4ec9b0}.p pre u{text-decoration:none;color:#dcdcaa}.p pre s{text-decoration:none;color:#808080}
+table{width:100%;border-collapse:collapse;margin-top:22px;font-size:18px}
+td{border:2px solid #27507d;padding:10px 14px;color:#e7f5ff}
+tr:first-child td{background:#12203a;font-weight:900;color:#fff}
+td:first-child{color:#a5d8ff;font-weight:700;width:24%}
+td b{color:#ffd43b}
+.ft{margin-top:18px;font-size:19px;color:#a5d8ff;text-align:center;line-height:1.6;word-break:keep-all}
+.ft b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">같은 프로그램을 안과 밖에서 보면</div><h1>컨테이너 안에서는 나 혼자뿐이다</h1>
+<div class="g">
+<div class="p hot"><div class="t">컨테이너 안에서 본 모습 (프로그램이 직접 답함)</div><pre><i>$</i> <u>curl http://localhost:8000/whoami</u>
+{
+  "hostname": <b>"7a54ff3f77f5"</b>,
+  "pid": <b>1</b>,
+  "processes": <b>[1]</b>,
+  "root": [".dockerenv", "dev", "etc",
+           "notes-server", "proc", "sys"]
+}</pre></div>
+<div class="p"><div class="t">컨테이너 밖, 호스트에서 본 모습</div><pre><i>$</i> <u>docker top notes</u>
+UID    PID     PPID    CMD
+root   <b>4758</b>    4734    /notes-server
+<i>$</i> <u>hostname</u>
+<b>vm</b>
+<i>$</i> <u>ps -e | wc -l</u>
+<b>80</b>
+<s># docker top 출력은 일부 열만 옮김</s></pre></div>
+</div>
+<table>
+<tr><td></td><td>컨테이너 안</td><td>컨테이너 밖 (호스트)</td></tr>
+<tr><td>이 프로그램의 번호</td><td><b>1</b></td><td><b>4758</b></td></tr>
+<tr><td>보이는 프로세스</td><td>자기 자신 <b>하나</b></td><td>ps -e 출력 <b>80줄</b> (머리말 포함)</td></tr>
+<tr><td>호스트 이름</td><td><b>7a54ff3f77f5</b> (컨테이너 ID)</td><td><b>vm</b></td></tr>
+<tr><td>최상위 폴더</td><td><b>6개</b>. 실행 파일과 기본 폴더뿐</td><td><b>27개</b>. bin, etc, home, usr ...</td></tr>
+</table>
+<div class="ft">컨테이너는 별도의 컴퓨터가 아니다. <b>호스트에서 도는 프로세스 하나</b>인데,<br>자기 파일과 자기 프로세스만 보이도록 <b>격리</b>돼 있을 뿐이다</div>
+</div></body></html>

@@ -1,0 +1,4 @@
+httpx2 RemoteProtocolError
+httpcore2 RemoteProtocolError
+h11._util RemoteProtocolError
+exit=0

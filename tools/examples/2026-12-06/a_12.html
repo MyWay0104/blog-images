@@ -1,0 +1,45 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#0b1510;--fg:#e6fcf5;--ac:#51cf66}
+.g{display:grid;grid-template-columns:150px 56px minmax(0,1fr) 56px 236px;align-items:stretch}
+.cl{grid-row:1 / span 2;border-radius:18px;background:#12241a;border:3px solid #2b5a3f;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:23px;font-weight:900;color:#fff;text-align:center;padding:10px}
+.cl small{font-size:14px;font-weight:500;color:#8ce99a;margin-top:6px;line-height:1.4}
+.ng{grid-column:3;grid-row:1 / span 2;border-radius:22px;background:#14301f;border:3px solid var(--ac);padding:18px 20px 20px}
+.ng .hd{font-size:26px;font-weight:900;color:#fff}
+.ng .sb{font-size:16px;color:#8ce99a;margin-bottom:14px}
+.rule{border-radius:14px;background:#0b1510;border:2px solid #2b5a3f;padding:14px 16px;margin-bottom:14px;height:146px}
+.rule:last-child{margin-bottom:0}
+.rule .q{font-size:16px;font-weight:700;color:#b2f2bb;margin-bottom:8px}
+.rule pre{font-family:'DejaVu Sans Mono',monospace;font-size:16.5px;line-height:1.5;color:#e6fcf5}
+.rule pre b{color:var(--ac);font-weight:700}
+.ar{display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:var(--ac)}
+.ar.a1{grid-column:2;grid-row:1}.ar.a2{grid-column:2;grid-row:2}
+.ar.b1{grid-column:4;grid-row:1;padding-top:66px}.ar.b2{grid-column:4;grid-row:2;padding-top:40px}
+.ar.a1{padding-top:66px}.ar.a2{padding-top:40px}
+.dst{border-radius:18px;background:#12241a;border:3px solid #2b5a3f;padding:14px 16px;display:flex;flex-direction:column;justify-content:center}
+.dst.d1{grid-column:5;grid-row:1;margin:82px 0 8px}.dst.d2{grid-column:5;grid-row:2;margin:8px 0 20px}
+.dst .n{font-size:15px;font-weight:900;color:#0b1510;background:var(--ac);border-radius:8px;padding:2px 10px;align-self:flex-start;margin-bottom:8px}
+.dst .t{font-size:20px;font-weight:900;color:#fff;line-height:1.35;word-break:keep-all}
+.dst .d{font-size:15px;color:#8ce99a;margin-top:6px;line-height:1.45;word-break:keep-all}
+.dst .d .mono{font-size:14px;color:#d3f9d8}
+.ft{margin-top:24px;font-size:19px;color:#b2f2bb;text-align:center;line-height:1.6;word-break:keep-all}
+.ft b{color:#fff}
+.src{margin-top:12px;font-size:15px;color:#6b8577;text-align:center}
+</style></head><body><div id="card">
+<div class="k">nginx.org 입문 문서의 예제 설정을 그림으로</div><h1>Nginx는 요청을 보고 두 갈래로 나눈다</h1>
+<div class="g">
+<div class="cl">브라우저<small>Nginx하고만<br>요청과 응답을<br>주고받는다</small></div>
+<div class="ar a1">→</div><div class="ar a2">→</div>
+<div class="ng"><div class="hd">Nginx</div><div class="sb">80번 포트에서 요청을 기다린다</div>
+<div class="rule"><div class="q">주소가 /images/ 로 시작하는 요청</div><pre>location <b>/images/</b> {
+    <b>root</b> /data;
+}</pre></div>
+<div class="rule"><div class="q">그 밖의 모든 요청</div><pre>location <b>/</b> {
+    <b>proxy_pass</b> http://localhost:8080;
+}</pre></div>
+</div>
+<div class="ar b1">→</div><div class="ar b2">⇄</div>
+<div class="dst d1"><span class="n">1</span><div class="t">파일을 직접 내준다</div><div class="d">디스크의 <span class="mono">/data/images/</span> 폴더에서 파일을 꺼내 응답한다</div></div>
+<div class="dst d2"><span class="n">2</span><div class="t">뒤쪽 서버로 넘긴다</div><div class="d">8080번 포트의 다른 서버에 요청을 전달하고, 받은 응답을 브라우저에 돌려준다</div></div>
+</div>
+<div class="ft">1번이 <b>정적 파일 서빙</b>, 2번이 <b>프록시</b>다.<br>브라우저가 보기에는 주소도 포트도 하나뿐이다</div>
+<div class="src">설정 출처: nginx.org Beginner's Guide의 "Setting Up a Simple Proxy Server" 예제</div>
+</div></body></html>

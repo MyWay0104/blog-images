@@ -1,0 +1,39 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#0b1320;--fg:#e7f5ff;--ac:#4dabf7}
+.flow{display:grid;grid-template-columns:330px 75px 1fr 75px 1fr;align-items:stretch}
+.bx{border-radius:20px;background:#12203a;border:3px solid #27507d;padding:18px 16px 16px;min-width:0;display:flex;flex-direction:column}
+.bx.hot{border-color:var(--ac)}
+.tp{font-size:15px;font-weight:700;color:#a5d8ff;margin-bottom:4px}
+.nm{font-size:27px;font-weight:900;color:#fff;margin-bottom:10px}
+.pre{font-family:'DejaVu Sans Mono',monospace;font-size:13.5px;line-height:1.6;color:#d0ebff;background:#0b1320;border:2px solid #27507d;border-radius:12px;padding:10px 12px;white-space:pre;margin-bottom:10px}
+.pre b{color:var(--ac)}
+.ds{font-size:16px;color:#d0ebff;line-height:1.5;word-break:keep-all;margin-top:auto}
+.ds b{color:#fff}
+.lay{border-radius:10px;border:2px solid #27507d;background:#0b1320;padding:7px 10px;font-size:13.5px;color:#d0ebff;margin-bottom:6px;font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace}
+.lay.f{border-color:var(--ac);color:#fff}
+.ct{border-radius:12px;border:2px solid var(--ac);background:#173a5e;padding:8px 10px;font-size:15px;color:#fff;margin-bottom:8px;font-weight:700}
+.ct small{display:block;font-size:13px;font-weight:500;color:#a5d8ff;font-family:'DejaVu Sans Mono',monospace;margin-top:2px}
+.md{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.md b{font-size:32px;color:var(--ac);line-height:1}
+.md span{font-family:'DejaVu Sans Mono',monospace;font-size:13px;font-weight:700;color:#fff;margin-top:8px;line-height:1.35}
+.ft{margin-top:22px;font-size:19px;color:#a5d8ff;text-align:center;line-height:1.6;word-break:keep-all}
+.ft b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">Docker에서 헷갈리는 세 단어</div><h1>적어 두고, 묶고, 실행한다</h1>
+<div class="flow">
+<div class="bx"><div class="tp">만드는 방법을 적은 글 파일</div><div class="nm">Dockerfile</div>
+<div class="pre"><b>FROM</b> scratch
+<b>COPY</b> notes-server /notes-server
+<b>EXPOSE</b> 8000
+<b>CMD</b> ["/notes-server"]</div>
+<div class="ds">무엇을 넣고 <b>어떻게 실행할지</b> 위에서 아래로 적는다</div></div>
+<div class="md"><b>→</b><span>docker<br>build</span></div>
+<div class="bx hot"><div class="tp">만들어진 묶음 (멈춰 있음)</div><div class="nm">이미지</div>
+<div class="lay">CMD ["/notes-server"]</div><div class="lay">EXPOSE 8000</div><div class="lay f">notes-server (8.42MB)</div>
+<div class="ds" style="margin-top:8px">파일과 실행 방법이 <b>한 덩어리로 굳어</b> 있다. 만든 뒤에는 바뀌지 않는다</div></div>
+<div class="md"><b>→</b><span>docker<br>run</span></div>
+<div class="bx"><div class="tp">실행 중인 격리된 프로세스</div><div class="nm">컨테이너</div>
+<div class="ct">notes<small>8000 → 8000</small></div><div class="ct">notes2<small>8001 → 8000</small></div>
+<div class="ds">이미지 하나로 <b>여러 개</b>를 띄울 수 있다. 지워도 이미지는 남는다</div></div>
+</div>
+<div class="ft">Docker는 이 세 가지를 <b>만들고 관리하는 도구</b>다. 서버가 아니다</div>
+</div></body></html>

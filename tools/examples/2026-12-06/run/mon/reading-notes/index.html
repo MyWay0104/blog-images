@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>독서 노트</title>
+</head>
+<body>
+  <h1>이번 달 읽은 책</h1>
+  <ul id="list"><li>불러오는 중...</li></ul>
+  <script>
+    const list = document.querySelector('#list');
+    fetch('notes.json')
+      .then(res => res.json())
+      .then(notes => {
+        list.innerHTML = notes.map(n => '<li>' + n.title + '</li>').join('');
+      })
+      .catch(err => {
+        list.innerHTML = '<li>불러오지 못했습니다: ' + err.message + '</li>';
+      });
+  </script>
+</body>
+</html>

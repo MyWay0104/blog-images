@@ -1,0 +1,18 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#0b1510;--fg:#e6fcf5;--ac:#51cf66}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.c{border-radius:20px;padding:18px 20px;background:#12241a;border:3px solid #2b5a3f;min-width:0}
+.c.hot{border-color:var(--ac)}
+.c .t{font-size:22px;font-weight:900;color:#fff;margin-bottom:8px;word-break:keep-all}
+.c .d{font-size:16px;color:#e6fcf5;line-height:1.5;word-break:keep-all}
+.c .d b{color:#8ce99a}
+.c .q{font-size:14px;color:#51cf66;margin-top:8px;line-height:1.4;word-break:keep-all}
+</style></head><body><div id="card">
+<div class="k">Nginx와 localhost를 헷갈렸을 때 기억할 네 가지</div><h1>서버는 장소가 아니라 역할이다</h1>
+<div class="g">
+<div class="c hot"><div class="t">서버는 응답하는 프로그램이다</div><div class="d">요청을 <b>기다렸다가 응답하는 프로그램</b>이 서버다. 그 프로그램이 도는 컴퓨터도 서버라고 부른다. 가상의 공간이 아니다.</div><div class="q">근거: MDN "웹 서버란 무엇일까?"</div></div>
+<div class="c hot"><div class="t">localhost에도 HTTP가 있다</div><div class="d">localhost는 <b>내 PC 자신</b>을 가리키는 이름이다. 서버 프로그램을 켜면 응답이 오고, 끄면 같은 주소라도 연결이 안 된다.</div><div class="q">확인: python -m http.server와 curl -i 실행</div></div>
+<div class="c"><div class="t">file://은 서버를 거치지 않는다</div><div class="d">파일을 더블클릭하면 브라우저가 디스크에서 직접 읽는다. 페이지 안의 <b>fetch 요청은 실패</b>했다.</div><div class="q">확인: Chromium 158에서 같은 파일을 두 주소로 열어 봄</div></div>
+<div class="c"><div class="t">Nginx는 널리 쓰이는 웹 서버다</div><div class="d"><b>파일을 내주는 일</b>과 <b>요청을 뒤쪽 서버로 넘기는 일</b>을 설정 파일 몇 줄로 나눠 맡는다.</div><div class="q">근거: nginx.org 소개와 Beginner's Guide</div></div>
+</div>
+<div style="margin-top:16px;font-size:18px;color:#51cf66;text-align:center;word-break:keep-all;line-height:1.5">개발용 서버는 개발할 때만 — Python 문서는 http.server를 운영 환경에 권장하지 않고,<br>Vite 문서는 vite preview가 실제 배포용 서버가 아니라고 적는다</div>
+</div></body></html>

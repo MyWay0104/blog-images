@@ -1,0 +1,36 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#14110a;--fg:#fff9db;--ac:#ffd43b}
+.flow{display:grid;grid-template-columns:150px 74px 1fr 96px 1fr;align-items:stretch}
+.bx{border-radius:20px;background:#231d0c;border:3px solid #5c4a12;padding:18px 16px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.bx.cl{align-items:center;text-align:center}
+.bx.sv{border-color:var(--ac)}
+.bx.ap{border-color:#ffa94d}
+.bx .tp{font-size:15px;font-weight:700;color:#ffe066;margin-bottom:6px}
+.bx.ap .tp{color:#ffc078}
+.bx .nm{font-size:30px;font-weight:900;color:#fff;margin-bottom:10px}
+.bx.cl .nm{font-size:24px;margin-bottom:6px}
+.bx .ln{font-size:17px;color:#fff3bf;line-height:1.5;word-break:keep-all;border-top:1px solid #5c4a12;padding:7px 0}
+.bx .ln:last-child{padding-bottom:0}
+.bx small{font-size:14px;color:#ffe066}
+.md{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.md b{font-size:34px;color:var(--ac);line-height:1}
+.md span{font-size:17px;font-weight:900;color:#fff;margin-top:6px}
+.md small{font-size:13px;color:#ffe066;margin-top:3px;line-height:1.35}
+.ft{margin-top:26px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.f{border-radius:16px;background:#231d0c;border:2px solid #5c4a12;padding:14px 16px;font-size:16px;color:#fff3bf;line-height:1.5;word-break:keep-all}
+.f b{display:block;font-size:19px;color:#fff;margin-bottom:4px}
+.f i{font-style:normal;color:var(--ac)}
+</style></head><body><div id="card">
+<div class="k">요청 하나가 지나가는 길</div><h1>uvicorn이 받아서, FastAPI 앱에 건넨다</h1>
+<div class="flow">
+<div class="bx cl"><div class="nm">브라우저</div><small>요청을 보내는 쪽</small></div>
+<div class="md"><b>⇄</b><span>HTTP</span></div>
+<div class="bx sv"><div class="tp">서버 프로그램</div><div class="nm">uvicorn</div><div class="ln">포트를 열고 연결을 기다린다</div><div class="ln">HTTP 요청을 읽고, 응답을 써서 보낸다</div></div>
+<div class="md"><b>⇄</b><span>ASGI</span><small>scope<br>receive<br>send</small></div>
+<div class="bx ap"><div class="tp">프레임워크로 쓴 앱</div><div class="nm">FastAPI 앱</div><div class="ln">주소에 맞는 함수를 찾아 실행한다</div><div class="ln">결과를 응답 형식으로 만든다</div></div>
+</div>
+<div class="ft">
+<div class="f"><b>uvicorn</b>공식 소개: <i>Python용 ASGI 웹 서버 구현체</i>. 네트워크 쪽을 맡는다</div>
+<div class="f"><b>ASGI</b>프로그램이 아니라 <i>둘 사이의 약속</i>이다. 서버가 앱을 부르는 방법을 정해 둔 규격</div>
+<div class="f"><b>FastAPI</b>공식 문서: <i>ASGI 웹 프레임워크</i>. 요청이 오면 무엇을 할지 적는 쪽</div>
+</div>
+</div></body></html>

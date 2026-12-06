@@ -1,0 +1,44 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#1a0d0d;--fg:#fff5f5;--ac:#ff8787}
+.axis{display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:#ffc9c9;margin-bottom:10px}
+.r{display:grid;grid-template-columns:190px 1fr 230px;gap:14px;align-items:center;border-radius:14px;background:#2a1414;border:2px solid #7a2e2e;padding:11px 16px}
+.r.me{background:#3b2a12;border-color:#ffd43b}
+.r.fw{border-left:8px solid #ff8787}
+.r.sdk{border-left:8px solid #ffa94d}
+.r.lib{border-left:8px solid #74c0fc}
+.r.spec{background:#1a0d0d;border-style:dashed}
+.ly{font-size:18px;font-weight:900;color:#fff;word-break:keep-all}
+.ly small{display:block;font-size:13px;font-weight:500;color:#ffc9c9;margin-top:2px}
+.pk{min-width:0}
+.pk b{font-family:'DejaVu Sans Mono',monospace;font-size:17px;color:#fff}
+.pk i{font-style:normal;font-family:'DejaVu Sans Mono',monospace;font-size:13px;color:#ffc9c9;margin-left:6px}
+.pk span{display:block;font-size:13.5px;color:#ffe3e3;margin-top:3px;line-height:1.35}
+.dp{font-size:13.5px;color:#ffc9c9;line-height:1.4;font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace}
+.dp b{color:#ffe066;font-weight:700}
+.dn{text-align:center;color:#ff8787;font-size:16px;line-height:1;padding:3px 0}
+.dn.sp{color:#ffc9c9}
+.dn.sp span{font-size:13.5px;margin-left:4px}
+.lg{display:flex;gap:20px;justify-content:center;margin-top:16px;font-size:15px;color:#ffc9c9;flex-wrap:wrap}
+.lg i{display:inline-block;width:8px;height:16px;vertical-align:-3px;margin-right:6px}
+.ft{margin-top:14px;font-size:18px;color:#ffc9c9;text-align:center;line-height:1.6;word-break:keep-all}
+.ft b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">고수준에서 저수준까지</div><h1>위층은 아래층에 기대어 서 있다</h1>
+<div class="axis"><span>▲ 고수준: 할 일을 짧게 적는다</span><span>층 · 패키지와 스스로 적어 둔 설명 · 필수 의존성 가운데 이 흐름에 드는 것</span></div>
+<div class="r me"><div class="ly">내 앱</div><div class="pk"><b>내가 쓰는 코드</b><span>아래 도구들을 골라 조립한다</span></div><div class="dp">기대는 것: <b>프레임워크 또는 SDK</b></div></div>
+<div class="dn sp">▽ <span>골라서 쓴다</span></div>
+<div class="r fw"><div class="ly">프레임워크</div><div class="pk"><b>langchain</b><i>1.5.2</i> · <b>langgraph</b><i>1.2.25</i><span>"a framework for building agents and LLM-powered applications" · "Low-level orchestration framework for building stateful agents"</span></div><div class="dp">langchain → <b>langgraph</b>, langchain-core<br>langgraph → <b>langchain-core</b></div></div>
+<div class="dn sp">▽ <span>선택해서 설치한다 (langchain의 선택 의존성 openai)</span></div>
+<div class="r sdk"><div class="ly">연결 패키지<small>프레임워크와 SDK를 잇는다</small></div><div class="pk"><b>langchain-openai</b><i>1.8.7</i><span>"An integration package connecting OpenAI and LangChain"</span></div><div class="dp">기대는 것: <b>openai</b>, langchain-core</div></div>
+<div class="dn">▼</div>
+<div class="r sdk"><div class="ly">SDK<small>서비스 하나의 API 전용</small></div><div class="pk"><b>openai</b><i>3.65.0</i><span>"The official Python library for the openai API"</span></div><div class="dp">기대는 것: <b>httpx2</b></div></div>
+<div class="dn">▼</div>
+<div class="r lib"><div class="ly">HTTP client 라이브러리</div><div class="pk"><b>httpx2</b><i>2.13.1</i><span>"The next generation HTTP client."</span></div><div class="dp">기대는 것: <b>httpcore2</b></div></div>
+<div class="dn">▼</div>
+<div class="r lib"><div class="ly">저수준 HTTP client</div><div class="pk"><b>httpcore2</b><i>2.13.1</i><span>"A minimal low-level HTTP client."</span></div><div class="dp">기대는 것: <b>h11</b></div></div>
+<div class="dn">▼</div>
+<div class="r lib"><div class="ly">프로토콜 구현</div><div class="pk"><b>h11</b><i>0.16.0</i><span>"A pure-Python, bring-your-own-I/O implementation of HTTP/1.1"</span></div><div class="dp">기대는 것: <b>없음</b></div></div>
+<div class="dn sp">▽ <span>HTTP 규칙대로 메시지를 만들고 읽는다</span></div>
+<div class="r spec"><div class="ly">약속<small>설치하는 패키지가 아니다</small></div><div class="pk"><b>HTTP</b> · <b>서비스가 공개한 API</b><span>어떤 형식으로 요청하고 응답하는지 정한 규칙</span></div><div class="dp">▼ 저수준: 하나하나 직접 다룬다</div></div>
+<div class="lg"><span>▼ 필수 의존성 (설치하면 함께 설치된다)</span><span><i style="background:#ff8787"></i>프레임워크</span><span><i style="background:#ffa94d"></i>SDK와 그 연결</span><span><i style="background:#74c0fc"></i>라이브러리</span></div>
+<div class="ft">버전과 의존성은 <b>2026-12-06 기준</b>. 위 넷은 각 저장소의 pyproject.toml, 아래 셋은 pip show로 확인했다</div>
+</div></body></html>

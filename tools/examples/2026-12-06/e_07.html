@@ -1,0 +1,37 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#1a0d0d;--fg:#fff5f5;--ac:#ff8787}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.col{border-radius:22px;padding:20px 22px 22px;background:#2a1414;border:3px solid #7a2e2e}
+.col.hot{border-color:var(--ac)}
+.hd{font-size:26px;font-weight:900;color:#fff;margin-bottom:3px}
+.sb{font-size:16px;color:#ffc9c9;margin-bottom:16px}
+.bx{border-radius:14px;padding:12px 14px;font-size:19px;font-weight:700;text-align:center}
+.me{background:#3b2a12;border:2px solid #ffd43b;color:#ffe066}
+.ot{background:#1a0d0d;border:2px solid var(--ac);color:#fff}
+.bx small{display:block;font-family:'DejaVu Sans Mono',monospace;font-size:14px;font-weight:500;margin-top:3px;opacity:.9}
+.ar{text-align:center;font-size:15px;color:#ffc9c9;padding:7px 0;line-height:1.3}
+.ar b{display:block;font-size:26px;color:var(--ac);line-height:1}
+.note{margin-top:14px;font-size:16px;color:#fff5f5;line-height:1.5;word-break:keep-all}
+.note b{color:#ffa8a8}
+.ft{margin-top:22px;font-size:19px;color:#ffc9c9;text-align:center;line-height:1.6;word-break:keep-all}
+.ft b{color:#fff}
+.lg{display:flex;gap:22px;justify-content:center;margin-bottom:16px;font-size:16px;color:#ffc9c9}
+.lg i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+</style></head><body><div id="card">
+<div class="k">실행 기록으로 본 호출 순서</div><h1>내가 부르면 라이브러리,<br>나를 부르면 프레임워크</h1>
+<div class="lg"><span><i style="background:#3b2a12;border:2px solid #ffd43b"></i>내가 쓴 코드</span><span><i style="background:#1a0d0d;border:2px solid #ff8787"></i>남이 만든 코드</span></div>
+<div class="g">
+<div class="col"><div class="hd">라이브러리</div><div class="sb">lib_call.py의 오류 메시지에 찍힌 순서</div>
+<div class="bx me">내 코드<small>lib_call.py 4번째 줄</small></div>
+<div class="ar"><b>↓</b>부른다</div>
+<div class="bx ot">statistics.mean<small>statistics.py 490번째 줄</small></div>
+<div class="note">흐름의 시작과 끝이 <b>내 코드</b>에 있다. 필요한 순간에 불러 쓰고 결과를 받는다.</div></div>
+<div class="col hot"><div class="hd">프레임워크</div><div class="sb">fw_call.py가 출력한 호출 경로</div>
+<div class="bx me">내 코드<small>fw_call.py 11번째 줄 · unittest.main()</small></div>
+<div class="ar"><b>↓</b>한 번 시작시킨다</div>
+<div class="bx ot">unittest<small>main.py → runner.py → suite.py → case.py</small></div>
+<div class="ar"><b>↓</b>열 단계를 거쳐 부른다</div>
+<div class="bx me">내 코드<small>fw_call.py 7번째 줄 · test_pages</small></div>
+<div class="note">내 메서드를 부르는 줄은 <b>내 코드 어디에도 없다.</b> 이름이 test로 시작한다는 약속만 지켰다.</div></div>
+</div>
+<div class="ft">프레임워크도 시작은 내가 시킨다. 그 뒤의 순서를 <b>프레임워크가 쥔다</b>는 점이 다르다</div>
+</div></body></html>

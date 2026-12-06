@@ -1,0 +1,18 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#1a0d0d;--fg:#fff5f5;--ac:#ff8787}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.c{border-radius:20px;padding:18px 20px;background:#2a1414;border:3px solid #7a2e2e;min-width:0}
+.c.hot{border-color:var(--ac)}
+.c .t{font-size:22px;font-weight:900;color:#fff;margin-bottom:8px;word-break:keep-all}
+.c .d{font-size:16px;color:#fff5f5;line-height:1.5;word-break:keep-all}
+.c .d b{color:#ffc9c9}
+.c .q{font-size:14px;color:#ff8787;margin-top:8px;line-height:1.4;word-break:keep-all}
+</style></head><body><div id="card">
+<div class="k">SDK가 헷갈릴 때 기억할 네 가지</div><h1>SDK는 Software Development Kit</h1>
+<div class="g">
+<div class="c hot"><div class="t">SDK는 도구 묶음이다</div><div class="d">특정 플랫폼이나 제품에 맞춰 개발하도록 <b>제작사가 제공하는 툴 모음</b>이다. 라이브러리는 그 안에 들어갈 수 있는 것 가운데 하나다.</div><div class="q">근거: Red Hat "SDK란?"</div></div>
+<div class="c hot"><div class="t">API는 약속이다</div><div class="d">API는 <b>기능과 규칙의 집합</b>, 곧 계약(인터페이스)이다. 대부분의 SDK에는 API가 들어 있다.</div><div class="q">근거: MDN 용어 사전 "API" · Red Hat "SDK란?"</div></div>
+<div class="c"><div class="t">내가 부르면 라이브러리, 나를 부르면 프레임워크</div><div class="d">오류 메시지에는 <b>내 코드 → statistics</b> 순서가, 호출 경로에는 <b>unittest → 내 코드</b> 순서가 찍혔다.</div><div class="q">근거: web.dev / 확인: Python 3.13에서 실행</div></div>
+<div class="c"><div class="t">위층은 아래층에 기대고 있다</div><div class="d">openai는 <b>httpx2</b>에, httpx2는 <b>httpcore2</b>에, httpcore2는 <b>h11</b>에 기댄다. httpx2로 보낸 요청 한 줄은 실제로 httpcore2까지 내려갔다.</div><div class="q">확인: 저장소의 pyproject.toml · pip show · Python 3.13에서 실행</div></div>
+</div>
+<div style="margin-top:16px;font-size:18px;color:#ff8787;text-align:center;word-break:keep-all;line-height:1.5">이름표는 섞여 쓰인다 — OpenAI의 Python 저장소도 스스로를 library라고도 SDK라고도 부른다</div>
+</div></body></html>

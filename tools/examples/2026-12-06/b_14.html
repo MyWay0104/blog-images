@@ -1,0 +1,18 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#14110a;--fg:#fff9db;--ac:#ffd43b}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.c{border-radius:20px;padding:18px 20px;background:#231d0c;border:3px solid #5c4a12;min-width:0}
+.c.hot{border-color:var(--ac)}
+.c .t{font-size:22px;font-weight:900;color:#fff;margin-bottom:8px;word-break:keep-all}
+.c .d{font-size:16px;color:#fff9db;line-height:1.5;word-break:keep-all}
+.c .d b{color:#ffe066}
+.c .q{font-size:14px;color:#ffd43b;margin-top:8px;line-height:1.4;word-break:keep-all}
+</style></head><body><div id="card">
+<div class="k">FastAPI와 uvicorn이 헷갈릴 때 기억할 네 가지</div><h1>코드는 FastAPI로, 실행은 uvicorn이</h1>
+<div class="g">
+<div class="c hot"><div class="t">FastAPI는 프레임워크다</div><div class="d"><b>요청이 오면 무엇을 할지</b> 적는 도구다. 주소에 함수를 연결하고, 결과를 응답으로 바꿔 준다. 포트를 열지는 않는다.</div><div class="q">근거: FastAPI 문서 "FastAPI는 ASGI 웹 프레임워크입니다"</div></div>
+<div class="c hot"><div class="t">uvicorn은 서버 프로그램이다</div><div class="d"><b>포트를 열고 HTTP를 주고받으며</b> 앱을 불러 준다. 어떤 앱을 올려도 응답 헤더에는 server: uvicorn이 찍혔다.</div><div class="q">확인: uvicorn 0.54.0으로 앱 세 개를 실행</div></div>
+<div class="c"><div class="t">ASGI는 둘 사이의 약속이다</div><div class="d">서버는 앱을 <b>app(scope, receive, send)</b>로 부른다. 이 모양만 지키면 서버와 프레임워크를 따로 고를 수 있다.</div><div class="q">근거: ASGI 문서 "How does ASGI work?"</div></div>
+<div class="c"><div class="t">uvicorn main:app의 뜻</div><div class="d"><b>main.py에서 app을 꺼내 실행하라</b>는 말이다. from main import app과 같다. python main.py만으로는 서버가 켜지지 않았다.</div><div class="q">근거: FastAPI 문서 "서버를 수동으로 실행하기"</div></div>
+</div>
+<div style="margin-top:16px;font-size:18px;color:#ffd43b;text-align:center;word-break:keep-all;line-height:1.5">fastapi dev와 fastapi run도 안에서는 Uvicorn을 쓴다 — 개발용은 127.0.0.1, 운영용은 0.0.0.0에서 기다린다</div>
+</div></body></html>

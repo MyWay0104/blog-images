@@ -1,0 +1,24 @@
+<html><head><meta charset="utf-8"><style>*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace}
+#card{width:1080px;background:#fff;padding:0}
+.win{background:#1e1e1e;color:#d4d4d4;border-radius:14px;overflow:hidden;margin-bottom:16px}
+.win:last-child{margin-bottom:0}
+.bar{height:42px;background:#2d2d2d;display:flex;align-items:center;padding:0 18px;gap:10px;font-family:'Noto Sans CJK KR';font-size:17px;color:#b5b5b5}
+.bar i{width:13px;height:13px;border-radius:50%;display:inline-block}
+.body{padding:20px 26px 22px;line-height:1.62;white-space:pre}
+.p{color:#4ec9b0}.c{color:#dcdcaa}.g{color:#808080}
+.hl{background:#4a3f12;color:#ffe066;display:inline-block;border-radius:4px;padding:0 6px;margin-left:-6px}
+.ok{background:#173a22;color:#8ce99a;display:inline-block;border-radius:4px;padding:0 6px;margin-left:-6px}
+.bad{background:#4a1c1c;color:#ffa8a8;display:inline-block;border-radius:4px;padding:0 6px;margin-left:-6px}
+</style></head><body><div id="card"><div class="win"><div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:8px">서버가 127.0.0.1에서만 기다리게 하고 컨테이너를 실행</span></div><div class="body" style="font-size:17px"><span class="p">$</span> <span class="c">docker run -d --name notes-local -e HOST=127.0.0.1 -p 8002:8000 reading-notes:1.0</span>
+4c3e461ad5d632c835b96ac19c138219c07e447808422cc267f83eed10019a1c
+<span class="p">$</span> <span class="c">docker logs notes-local</span>
+<span class="hl">notes-server listening on 127.0.0.1:8000</span></div></div><div class="win"><div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:8px">포트는 연결돼 있다고 나오는데</span></div><div class="body" style="font-size:13.6px"><span class="p">$</span> <span class="c">docker ps</span>
+CONTAINER ID   IMAGE               COMMAND           CREATED          STATUS          PORTS                    NAMES
+<span class="hl">4c3e461ad5d6   reading-notes:1.0   &quot;/notes-server&quot;   2 seconds ago    Up 1 second     0.0.0.0:8002-&gt;8000/tcp   notes-local</span>
+a2b5fba9a756   reading-notes:1.0   &quot;/notes-server&quot;   15 seconds ago   Up 14 seconds   0.0.0.0:8001-&gt;8000/tcp   notes2
+7a54ff3f77f5   reading-notes:1.0   &quot;/notes-server&quot;   22 seconds ago   Up 21 seconds   0.0.0.0:8000-&gt;8000/tcp   notes</div></div><div class="win"><div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:8px">요청은 닿지 않는다</span></div><div class="body" style="font-size:18px"><span class="p">$</span> <span class="c">curl -i http://localhost:8002/notes</span>
+<span class="bad">curl: (56) Recv failure: Connection reset by peer</span>
+<span class="p">$</span> <span class="c">curl -s -o /dev/null -w &quot;%{http_code}\n&quot; http://localhost:8000/notes</span>
+<span class="ok">200</span>
+<span class="g"># 8000번 쪽은 0.0.0.0에서 기다리는 처음의 컨테이너</span></div></div></div></body></html>
