@@ -1,0 +1,26 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#11170a;--fg:#f4fce3;--ac:#a9e34b}
+h1{margin-bottom:36px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.c{border-radius:22px;padding:22px 24px 24px;background:#1f2b10;border:3px solid #4a6a1c;min-width:0}
+.c.hot{border-color:var(--ac)}
+.t{font-size:27px;font-weight:900;color:#fff;margin-bottom:6px}
+.s{font-size:18px;font-weight:700;color:#c0eb75;margin-bottom:16px}
+.pic{height:150px;border-radius:16px;background:#162008;margin-bottom:16px;position:relative;overflow:hidden}
+.d{font-size:17.5px;color:#f4fce3;line-height:1.6;word-break:keep-all}
+.d b{color:#d8f5a2}
+.tag{display:inline-block;margin-top:14px;padding:6px 14px;border-radius:12px;font-size:16.5px;font-weight:700}
+.tag.no{background:#2b3a17;color:#c0eb75}.tag.yes{background:var(--ac);color:#11170a}
+.ft{margin-top:24px;font-size:20px;color:#d8f5a2;text-align:center;line-height:1.6;word-break:keep-all}
+.ft b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">"부드러운 스크롤"의 두 가지 뜻</div><h1>굴리는 스크롤, 보내는 스크롤</h1>
+<div class="g">
+<div class="c"><div class="t">굴리는 스크롤</div><div class="s">사람이 휠이나 손가락으로 직접 움직인다</div>
+<div class="pic"><svg width="100%" height="150" viewBox="0 0 440 150"><rect x="186" y="24" width="68" height="102" rx="34" fill="none" stroke="#4a6a1c" stroke-width="6"/><rect x="212" y="44" width="16" height="34" rx="8" fill="#c0eb75"/><path d="M110 50 V100" stroke="#4a6a1c" stroke-width="6" stroke-linecap="round"/><path d="M96 86 L110 106 L124 86" fill="none" stroke="#4a6a1c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M330 50 V100" stroke="#4a6a1c" stroke-width="6" stroke-linecap="round"/><path d="M316 86 L330 106 L344 86" fill="none" stroke="#4a6a1c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="d">여기에 <b>관성</b>을 넣으려면 페이지의 스크롤 전체를 다루는 라이브러리가 필요하다.</div><span class="tag no">scroll-behavior가 바꾸는 대상이 아니다</span></div>
+<div class="c hot"><div class="t">보내는 스크롤</div><div class="s">링크나 코드가 정해진 자리로 옮긴다</div>
+<div class="pic"><svg width="100%" height="150" viewBox="0 0 440 150"><rect x="40" y="34" width="120" height="26" rx="13" fill="#a9e34b"/><rect x="40" y="72" width="96" height="16" rx="8" fill="#4a6a1c"/><rect x="40" y="98" width="96" height="16" rx="8" fill="#4a6a1c"/><path d="M176 47 C 240 47, 240 104, 292 104" fill="none" stroke="#a9e34b" stroke-width="6" stroke-linecap="round"/><path d="M280 90 L302 104 L280 118" fill="none" stroke="#a9e34b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="312" y="88" width="96" height="32" rx="10" fill="#fff"/></svg></div>
+<div class="d"><b>목차 링크</b>를 눌렀을 때, 주소에 <b>#이름</b>을 붙여 열었을 때, 코드로 <b>scrollIntoView()</b>를 불렀을 때다.</div><span class="tag yes">scroll-behavior: smooth가 바꾸는 것</span></div>
+</div>
+<div class="ft">노트에 적힌 바람은 오른쪽이었다.<br><b>목차 링크를 눌렀을 때 그 제목으로 부드럽게 이동하는 것</b></div>
+</div></body></html>

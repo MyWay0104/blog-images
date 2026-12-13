@@ -1,0 +1,18 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#11170a;--fg:#f4fce3;--ac:#a9e34b}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.c{border-radius:20px;padding:18px 20px;background:#1f2b10;border:3px solid #4a6a1c;min-width:0}
+.c.hot{border-color:var(--ac)}
+.c .t{font-size:21.5px;font-weight:900;color:#fff;margin-bottom:8px;word-break:keep-all}
+.c .d{font-size:16px;color:#f4fce3;line-height:1.55;word-break:keep-all}
+.c .d b{color:#d8f5a2}
+.c .q{font-size:14px;color:#c0eb75;margin-top:8px;line-height:1.4;word-break:keep-all}
+.m{font-family:'DejaVu Sans Mono',monospace}
+</style></head><body><div id="card">
+<div class="k">목차 이동을 다듬을 때 기억할 네 가지</div><h1>CSS 세 가지로 충분했다</h1>
+<div class="g">
+<div class="c hot"><div class="t">무엇을 원하는지 먼저 나눈다</div><div class="d"><b>굴리는 스크롤</b>에 관성을 넣는 일과 <b>링크로 보내는 스크롤</b>을 부드럽게 하는 일은 다르다.</div><div class="q">근거: MDN scroll-behavior / 노트에 적힌 바람</div></div>
+<div class="c hot"><div class="t"><span class="m">scroll-margin-top</span>은 멈추는 자리</div><div class="d">고정 헤더보다 큰 값을 주면 제목이 <b>헤더 아래</b>에 멈춘다. 5rem은 80px이었다.</div><div class="q">근거: CSS Scroll Snap 명세 5.1 / 확인: Chromium 측정</div></div>
+<div class="c"><div class="t"><span class="m">scroll-behavior</span>는 가는 방법</div><div class="d"><span class="m">smooth</span>를 주면 한 번에 가던 이동이 <b>0.56초 동안 여러 위치</b>를 거쳤다. 멈추는 자리는 바꾸지 않는다.</div><div class="q">근거: MDN scroll-behavior / 확인: Chromium 측정</div></div>
+<div class="c"><div class="t">모션 줄이기를 존중한다</div><div class="d"><span class="m">prefers-reduced-motion: no-preference</span> 안에 넣어 두면, 모션 줄이기를 켠 사람에게는 <b>한 번에</b> 이동한다.</div><div class="q">근거: MDN prefers-reduced-motion / 확인: 설정을 흉내 낸 측정</div></div>
+</div>
+</div></body></html>

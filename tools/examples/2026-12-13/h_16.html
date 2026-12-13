@@ -1,0 +1,18 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#1c0a12;--fg:#fff0f6;--ac:#f783ac}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.c{border-radius:20px;padding:18px 20px;background:#34131f;border:3px solid #7a2e4a;min-width:0}
+.c.hot{border-color:var(--ac)}
+.c .t{font-size:21.5px;font-weight:900;color:#fff;margin-bottom:8px;word-break:keep-all}
+.c .d{font-size:16px;color:#fff0f6;line-height:1.55;word-break:keep-all}
+.c .d b{color:#fcc2d7}
+.c .q{font-size:14px;color:#faa2c1;margin-top:8px;line-height:1.4;word-break:keep-all}
+.m{font-family:'DejaVu Sans Mono',monospace}
+</style></head><body><div id="card">
+<div class="k">구분선을 쓸 때 기억할 네 가지</div><h1>--- 앞에는 빈 줄을 둔다</h1>
+<div class="g">
+<div class="c hot"><div class="t"><span class="m">---</span> 에는 뜻이 둘이다</div><div class="d">혼자 있으면 <b>구분선</b>, 글 바로 아래에 있으면 <b>Setext 제목의 밑줄</b>이다. 둘 다 될 수 있을 때는 제목이 이긴다.</div><div class="q">근거: CommonMark 명세 4.1 Example 59 / 확인: 실행</div></div>
+<div class="c hot"><div class="t">문단 전체가 제목이 된다</div><div class="d">윗줄 하나만이 아니다. 빈 줄 없이 이어진 <b>여러 줄이 통째로</b> 제목 안에 들어간다.</div><div class="q">근거: CommonMark 명세 4.3 Example 95 / 확인: 변환기 여섯 개</div></div>
+<div class="c"><div class="t">빈 줄이 가장 안전하다</div><div class="d">앞뒤에 빈 줄을 둔 <span class="m">---</span> 만 <b>변환기 여덟 개 모두</b>에서 구분선이 됐다. <span class="m">***</span> 는 여섯 개에서만 통했다.</div><div class="q">근거: CommonMark 명세 Example 104·105 / 확인: 실행</div></div>
+<div class="c"><div class="t">형식이 바뀌는 자리를 본다</div><div class="d">블록 사이를 <b>줄바꿈 한 번</b>으로 잇는 형식에서 받아 온 글은, 구분선이 문단에 붙어서 온다.</div><div class="q">근거: Notion 문서의 v1·v2 비교 표 / 확인: 문서만 (API 호출은 하지 않음)</div></div>
+</div>
+</div></body></html>

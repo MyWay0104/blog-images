@@ -1,0 +1,20 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#11170a;--fg:#f4fce3;--ac:#a9e34b}
+h1{margin-bottom:34px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.c{border-radius:22px;padding:20px 22px 22px;background:#1f2b10;border:3px solid #4a6a1c;min-width:0;text-align:center}
+.c.hot{border-color:var(--ac)}
+.t{font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace;font-size:20px;font-weight:700;color:#fff;margin-bottom:14px}
+.ph{width:390px;height:430px;margin:0 auto;border-radius:14px;overflow:hidden;background:#fff}
+.ph img{display:block;width:390px}
+.r{margin-top:14px;font-size:18.5px;font-weight:700;line-height:1.5;word-break:keep-all}
+.r.bad{color:#ffa8a8}.r.ok{color:#c0eb75}
+.ft{margin-top:22px;font-size:18.5px;color:#d8f5a2;text-align:center;line-height:1.6;word-break:keep-all}
+.ft b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">목차의 "2장 여행"을 누른 뒤</div><h1>제목은 어디에 멈췄나</h1>
+<div class="g">
+<div class="c"><div class="t">CSS 없음</div><div class="ph"><img src="i_shot_case0.png"></div><div class="r bad">제목이 0px에 멈춰<br>높이 64px인 헤더 뒤로 들어갔다</div></div>
+<div class="c hot"><div class="t">scroll-margin-top: 5rem</div><div class="ph"><img src="i_shot_case1.png"></div><div class="r ok">제목이 80px에 멈춰<br>헤더 아래에 보인다</div></div>
+</div>
+<div class="ft">두 화면은 <b>Chromium이 실제로 그린 화면</b>이다 (폭 390px, 아래쪽은 잘라 냄)</div>
+</div></body></html>

@@ -1,0 +1,2 @@
+note_stuck.md:1 error MD003/heading-style Heading style [Expected: atx; Actual: setext]
+exit=1

@@ -1,0 +1,4 @@
+note_stuck.md:1 error MD022/blanks-around-headings Headings should be surrounded by blank lines [Expected: 1; Actual: 0; Below] [Context: "달리기를 다룬 에세이를 읽었다."]
+note_stuck.md:1 error MD041/first-line-heading/first-line-h1 First line in a file should be a top-level heading [Context: "달리기를 다룬 에세이를 읽었다."]
+note_stuck.md:2:20 error MD026/no-trailing-punctuation Trailing punctuation in heading [Punctuation: '.']
+exit=1

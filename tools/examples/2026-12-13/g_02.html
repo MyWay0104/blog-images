@@ -1,0 +1,18 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#1a1006;--fg:#fff4e6;--ac:#ff922b}
+.row{display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:stretch;margin-bottom:18px}
+.n{border-radius:20px;background:#2e1c0a;border:3px solid #6b3f14;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;color:#ffa94d}
+.c{border-radius:20px;padding:18px 24px 17px;background:#2e1c0a;border:3px solid #6b3f14;min-width:0}
+.row.hot .c{border-color:var(--ac)}
+.row.hot .n{background:var(--ac);border-color:var(--ac);color:#1a1006}
+.code{font-family:'DejaVu Sans Mono',monospace;font-size:24px;font-weight:700;color:#fff;margin-bottom:12px;white-space:pre}
+.q{font-size:20.5px;font-weight:700;color:#ffa94d;margin-bottom:4px}
+.d{font-size:19px;color:#fff4e6;line-height:1.5;word-break:keep-all}
+.ft{margin-top:22px;font-size:21px;color:#ffd8a8;text-align:center;line-height:1.6;word-break:keep-all}
+.ft b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">traceback을 읽는 순서</div><h1>아래에서부터, 두 줄만 먼저</h1>
+<div class="row"><div class="n">3</div><div class="c"><div class="code">File "…", line …, in readinto</div><div class="q">그 코드가 있는 곳</div><div class="d">파일 이름, 줄 번호, 함수 이름. 바로 아랫줄의 코드가 어디에 있는지 알려 준다.</div></div></div>
+<div class="row hot"><div class="n">2</div><div class="c"><div class="code">    return self._sock.recv_into(b)</div><div class="q">그때 어디에 있었나</div><div class="d">소켓에서 바이트를 받으려던 줄. 서버가 아직 아무것도 보내지 않아서 기다리던 자리다.</div></div></div>
+<div class="row hot"><div class="n">1</div><div class="c"><div class="code">KeyboardInterrupt</div><div class="q">무슨 일이 일어났나</div><div class="d">예외의 이름. 멈추라는 신호가 들어왔다는 뜻이다. 보통은 사람이 누른 Ctrl+C다.</div></div></div>
+<div class="ft">코드가 틀린 자리가 아니라 <b>기다리던 자리</b>에서,<br><b>밖에서 들어온 신호</b>로 멈춘 기록이다</div>
+</div></body></html>

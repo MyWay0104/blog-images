@@ -1,0 +1,18 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#1a1006;--fg:#fff4e6;--ac:#ff922b}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.c{border-radius:20px;padding:18px 20px;background:#2e1c0a;border:3px solid #6b3f14;min-width:0}
+.c.hot{border-color:var(--ac)}
+.c .t{font-size:21.5px;font-weight:900;color:#fff;margin-bottom:8px;word-break:keep-all}
+.c .d{font-size:16px;color:#fff4e6;line-height:1.55;word-break:keep-all}
+.c .d b{color:#ffd8a8}
+.c .q{font-size:14px;color:#ffa94d;margin-top:8px;line-height:1.4;word-break:keep-all}
+.m{font-family:'DejaVu Sans Mono',monospace}
+</style></head><body><div id="card">
+<div class="k">KeyboardInterrupt를 만났을 때 기억할 네 가지</div><h1>고칠 것은 코드가 아니라 기다리는 방법</h1>
+<div class="g">
+<div class="c hot"><div class="t">마지막 줄은 누가 끝냈는지</div><div class="d"><span class="m">KeyboardInterrupt</span>는 <b>사람이 누른 중단 키(보통 Ctrl+C)</b>로 들어온 신호다. 코드가 틀려서 나는 오류가 아니다.</div><div class="q">근거: Python 문서 Built-in Exceptions · signal / 확인: 실행</div></div>
+<div class="c hot"><div class="t">그 윗줄은 어디에 있었는지</div><div class="d"><span class="m">recv_into</span>는 <b>서버의 응답을 기다리던 자리</b>다. 요청은 이미 서버에 가 있었다.</div><div class="q">근거: Python 문서 socket / 확인: traceback과 서버 기록</div></div>
+<div class="c"><div class="t">except Exception으로는 안 잡힌다</div><div class="d"><span class="m">KeyboardInterrupt</span>는 <span class="m">Exception</span>의 자식이 아니라 <b>BaseException의 자식</b>이다. 실수로 잡히지 않게 하려는 설계다.</div><div class="q">근거: Python 문서 Exception hierarchy / 확인: 실행</div></div>
+<div class="c"><div class="t">timeout은 전체 시간이 아니다</div><div class="d"><b>바이트가 오지 않는 시간</b>의 제한이다. 넣지 않으면 requests는 시간 제한 없이 기다린다.</div><div class="q">근거: Requests 문서 Timeouts / 확인: 실행 (5초 제한, 15초 응답)</div></div>
+</div>
+</div></body></html>

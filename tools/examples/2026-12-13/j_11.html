@@ -1,0 +1,29 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#0b0e1f;--fg:#edf2ff;--ac:#748ffc}
+h1{margin-bottom:34px}
+.tl{position:relative;padding-left:46px}
+.tl:before{content:"";position:absolute;left:14px;top:10px;bottom:10px;width:5px;border-radius:3px;background:#2f3c7e}
+.e{position:relative;border-radius:18px;background:#161b3a;border:3px solid #2f3c7e;padding:13px 18px;margin-bottom:14px}
+.e:before{content:"";position:absolute;left:-41px;top:22px;width:20px;height:20px;border-radius:50%;background:#91a7ff;border:4px solid #0b0e1f}
+.e.hot{border-color:var(--ac)}.e.hot:before{background:#fff}
+.e.q{border-style:dashed;background:#10142c}.e.q:before{background:#0b0e1f;border:4px dashed #91a7ff}
+.h{display:flex;gap:14px;align-items:baseline;margin-bottom:3px}
+.ver{font-family:'DejaVu Sans Mono',monospace;font-size:19px;font-weight:700;color:#fff}
+.dt{font-size:15px;color:#91a7ff}
+.d{font-size:16.5px;color:#edf2ff;line-height:1.5;word-break:keep-all}
+.d b{color:#bac8ff}
+.ft{margin-top:18px;font-size:18px;color:#bac8ff;text-align:center;line-height:1.6;word-break:keep-all}
+.ft b{color:#fff}
+.m{font-family:'DejaVu Sans Mono',monospace}
+</style></head><body><div id="card">
+<div class="k">changelog로 본 기본값의 변화</div><h1>예전 설명과 지금 문서가 다른 까닭</h1>
+<div class="tl">
+<div class="e hot"><div class="h"><span class="ver">2.1.7</span><span class="dt">2026-01-14</span></div><div class="d"><b>auto 방식이 기본값</b>이 됐다. MCP 도구 설명이 컨텍스트의 10%를 넘을 때만 미뤘다.</div></div>
+<div class="e"><div class="h"><span class="ver">2.1.9</span><span class="dt">2026-01-16</span></div><div class="d"><span class="m">auto:N</span>으로 문턱값을 바꿀 수 있게 됐다.</div></div>
+<div class="e"><div class="h"><span class="ver">2.1.121</span><span class="dt">2026-04-28</span></div><div class="d">서버 설정에 <span class="m">alwaysLoad</span>가 생겼다. 그 서버의 도구는 미루지 않는다.</div></div>
+<div class="e q"><div class="h"><span class="ver">?</span><span class="dt">2026-01-14과 2026-09-22 사이</span></div><div class="d">기본값이 auto에서 <b>"모두 미룸"</b>으로 바뀌었다. 이 변경을 적은 줄은 changelog에서 찾지 못했다. 2026-09-22에 읽은 문서에는 이미 바뀌어 있었다.</div></div>
+<div class="e"><div class="h"><span class="ver">2.1.287</span><span class="dt">2026-10-01</span></div><div class="d"><span class="m">alwaysLoad: false</span>로 한 서버의 도구를 모두 미룰 수 있게 됐다.</div></div>
+<div class="e"><div class="h"><span class="ver">2.1.304</span><span class="dt">2026-10-19</span></div><div class="d">게이트웨이를 거칠 때도 tool search가 기본으로 켜지게 됐다.</div></div>
+<div class="e hot"><div class="h"><span class="ver">지금 문서</span><span class="dt">2026-12-13 확인</span></div><div class="d">설정하지 않으면 <b>MCP 도구를 모두 미룬다</b>. auto는 골라서 쓰는 방식이다.</div></div>
+</div>
+<div class="ft">점선 상자는 changelog가 아니라 <b>제 노트의 날짜</b>로 범위를 잡은 것이다.<br>alwaysLoad가 생긴 것보다 앞인지 뒤인지는 확인하지 못했다</div>
+</div></body></html>

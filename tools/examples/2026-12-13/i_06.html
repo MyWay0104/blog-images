@@ -1,0 +1,30 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#11170a;--fg:#f4fce3;--ac:#a9e34b}
+h1{margin-bottom:34px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.c{border-radius:22px;padding:20px 22px 22px;background:#1f2b10;border:3px solid #4a6a1c;min-width:0}
+.c.hot{border-color:var(--ac)}
+.t{font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace;font-size:20px;font-weight:700;color:#fff;margin-bottom:14px;text-align:center}
+.vp{position:relative;width:400px;height:330px;margin:0 auto;border-radius:14px;background:#f8f9fa;overflow:hidden}
+.hd{position:absolute;left:0;right:0;top:0;height:96px;background:rgba(31,41,55,.88);color:#fff;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:3}
+.tg{position:absolute;left:24px;right:24px;height:54px;border-radius:8px;background:#ffe8cc;border:3px solid #e8590c;color:#212529;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;z-index:2}
+.mg{position:absolute;left:24px;right:24px;top:0;height:120px;border:3px dashed #5c940d;background:repeating-linear-gradient(135deg,#d8f5a2 0 10px,#e9fac8 10px 20px);z-index:1}
+.ln{position:absolute;left:24px;right:24px;height:12px;border-radius:6px;background:#dee2e6}
+.cap{margin-top:14px;font-size:17px;color:#f4fce3;line-height:1.55;word-break:keep-all;text-align:center}
+.cap b{color:#d8f5a2}
+.lg{display:flex;gap:22px;justify-content:center;margin-top:22px;font-size:16.5px;color:#d8f5a2}
+.lg i{display:inline-block;width:22px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-1px}
+.ft{margin-top:16px;font-size:19px;color:#d8f5a2;text-align:center;line-height:1.6;word-break:keep-all}
+.ft b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">scroll-margin-top이 하는 일</div><h1>제목 위쪽으로 영역을 넓혀서 맞춘다</h1>
+<div class="g">
+<div class="c"><div class="t">값이 0일 때 (기본값)</div>
+<div class="vp"><div class="hd">고정 헤더 (64px)</div><div class="tg" style="top:0">2장 여행</div><div class="ln" style="top:150px"></div><div class="ln" style="top:180px"></div><div class="ln" style="top:210px;right:120px"></div></div>
+<div class="cap">제목 상자의 <b>위 끝</b>을 화면 맨 위에 맞춘다.<br>그 자리에는 헤더가 있다.</div></div>
+<div class="c hot"><div class="t">scroll-margin-top: 5rem</div>
+<div class="vp"><div class="mg"></div><div class="hd">고정 헤더 (64px)</div><div class="tg" style="top:120px">2장 여행</div><div class="ln" style="top:200px"></div><div class="ln" style="top:230px"></div><div class="ln" style="top:260px;right:120px"></div></div>
+<div class="cap"><b>80px 넓힌 영역의 위 끝</b>을 화면 맨 위에 맞춘다.<br>제목은 그만큼 아래에 멈춘다.</div></div>
+</div>
+<div class="lg"><span><i style="background:#ffe8cc;border:2px solid #e8590c"></i>제목 상자</span><span><i style="background:#d8f5a2;border:2px dashed #5c940d"></i>scroll-margin-top으로 넓힌 영역 (5rem = 80px)</span></div>
+<div class="ft">넓힌 영역은 <b>이동할 때만</b> 쓰인다. 화면에 그려지는 여백은 생기지 않는다<br>(그림은 비율을 1.5배로 키워 그렸다)</div>
+</div></body></html>

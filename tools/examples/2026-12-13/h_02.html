@@ -1,0 +1,35 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#1c0a12;--fg:#fff0f6;--ac:#f783ac}
+h1{margin-bottom:36px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.c{border-radius:22px;padding:20px 22px 22px;background:#34131f;border:3px solid #7a2e4a;min-width:0}
+.c.hot{border-color:var(--ac)}
+.t{font-size:22px;font-weight:900;color:#fff;margin-bottom:14px}
+.lab{font-size:15.5px;font-weight:700;color:#faa2c1;margin:0 0 6px 2px}
+.src{font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace;font-size:17px;line-height:1.65;color:#fff0f6;background:#210c16;border-radius:14px;padding:14px 16px;white-space:pre;min-height:206px}
+.src b{color:#f783ac}
+.src i{font-style:normal;color:#7a2e4a}
+.ar{text-align:center;color:#faa2c1;font-size:22px;font-weight:900;margin:10px 0 8px}
+.out{background:#fff;border-radius:14px;padding:16px 18px;min-height:158px;color:#212529}
+.out .h{font-size:25px;font-weight:900;line-height:1.3;word-break:keep-all}
+.out .p{font-size:15.5px;line-height:1.6;margin-top:10px}
+.out .p0{margin-top:0}
+.out hr{border:0;border-top:2px solid #adb5bd;margin:12px 0}
+.tag{margin-top:10px;font-family:'DejaVu Sans Mono',monospace;font-size:16.5px;font-weight:700;color:#fcc2d7;text-align:center}
+.ft{margin-top:24px;font-size:20px;color:#fcc2d7;text-align:center;line-height:1.6;word-break:keep-all}
+.ft b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">빈 줄 하나의 차이</div><h1>같은 --- 가 제목의 밑줄이 될 때</h1>
+<div class="g">
+<div class="c hot"><div class="t">문단 바로 아래에 붙여 쓰면</div><div class="lab">쓴 것</div><div class="src">달리기를 다룬 에세이를 읽었다.
+매일 조금씩 달리는 이야기가 좋았다.
+<b>---</b>
+다음에는 소설을 읽을 예정이다.</div><div class="ar">▼</div><div class="lab">보이는 것</div><div class="out"><div class="h">달리기를 다룬 에세이를 읽었다. 매일 조금씩 달리는 이야기가 좋았다.</div><div class="p">다음에는 소설을 읽을 예정이다.</div></div><div class="tag">&lt;h2&gt; &lt;p&gt;</div></div>
+<div class="c"><div class="t">앞뒤에 빈 줄을 두면</div><div class="lab">쓴 것</div><div class="src">달리기를 다룬 에세이를 읽었다.
+매일 조금씩 달리는 이야기가 좋았다.
+<i>(빈 줄)</i>
+<b>---</b>
+<i>(빈 줄)</i>
+다음에는 소설을 읽을 예정이다.</div><div class="ar">▼</div><div class="lab">보이는 것</div><div class="out"><div class="p p0">달리기를 다룬 에세이를 읽었다. 매일 조금씩 달리는 이야기가 좋았다.</div><hr><div class="p p0">다음에는 소설을 읽을 예정이다.</div></div><div class="tag">&lt;p&gt; &lt;hr&gt; &lt;p&gt;</div></div>
+</div>
+<div class="ft"><b>---</b> 는 구분선이기도 하고, 제목에 긋는 밑줄이기도 하다.<br>바로 윗줄에 글이 있으면 <b>밑줄</b>로 읽힌다</div>
+</div></body></html>

@@ -1,0 +1,9 @@
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.prose :where(h2, h3, h4) {
+  scroll-margin-top: 5rem;
+}

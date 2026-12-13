@@ -1,0 +1,29 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#07171a;--fg:#e3fafc;--ac:#3bc9db}
+table{width:100%;border-collapse:separate;border-spacing:0 10px}
+th{font-size:17px;font-weight:700;color:#99e9f2;text-align:left;padding:0 18px 2px}
+td{background:#0c2a30;border-top:3px solid #1c5c66;border-bottom:3px solid #1c5c66;padding:15px 18px;font-size:17px;color:#e3fafc;line-height:1.45;word-break:keep-all;vertical-align:middle}
+td:first-child{border-left:3px solid #1c5c66;border-radius:16px 0 0 16px;font-family:'DejaVu Sans Mono',monospace;font-size:18.5px;color:#fff;white-space:nowrap}
+td:last-child{border-right:3px solid #1c5c66;border-radius:0 16px 16px 0;font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace;font-size:17px;color:#66d9e8;white-space:nowrap}
+tr.hot td{border-color:#3bc9db}
+.m{font-family:'DejaVu Sans Mono',monospace;color:#fff}
+.sub{font-size:14.5px;color:#99e9f2}
+.gap td{background:none;border:none;padding:6px 18px 0;font-family:'Noto Sans CJK KR';font-size:17px;font-weight:700;color:#99e9f2}
+.ft{margin-top:16px;font-size:17.5px;color:#99e9f2;text-align:center;line-height:1.6;word-break:keep-all}
+.ft b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">명령마다 실행되는 것</div><h1>무엇이 실행되고, 이름은 무엇인가</h1>
+<table>
+<tr><th>명령</th><th>실행되는 파일</th><th>그 파일의 __name__</th></tr>
+<tr class="gap"><td colspan="3">파일 하나 (모듈)</td></tr>
+<tr class="hot"><td>python3 notes.py</td><td><span class="m">notes.py</span></td><td>"__main__"</td></tr>
+<tr><td>import notes</td><td><span class="m">notes.py</span><br><span class="sub">if __name__ == "__main__": 아래는 건너뛴다</span></td><td>"notes"</td></tr>
+<tr class="hot"><td>python3 -m notes</td><td><span class="m">notes.py</span></td><td>"__main__"</td></tr>
+<tr class="gap"><td colspan="3">폴더 (패키지)</td></tr>
+<tr><td>import notes_tool</td><td><span class="m">notes_tool/__init__.py</span></td><td>"notes_tool"</td></tr>
+<tr class="hot"><td>python3 -m notes_tool</td><td><span class="m">__init__.py</span> 다음에 <span class="m">__main__.py</span></td><td>"notes_tool" → "__main__"</td></tr>
+<tr class="gap"><td colspan="3">표준 라이브러리의 두 가지 경우</td></tr>
+<tr class="hot"><td>python3 -m http.server</td><td><span class="m">http/server.py</span><br><span class="sub">http 패키지 안의 모듈 파일 하나</span></td><td>"__main__"</td></tr>
+<tr class="hot"><td>python3 -m venv</td><td><span class="m">venv/__main__.py</span><br><span class="sub">venv 패키지의 시작 파일</span></td><td>"__main__"</td></tr>
+</table>
+<div class="ft">테두리가 밝은 줄이 <b>"__main__"</b>이 되는 경우다. 위의 다섯 줄은 Python 3.13.18에서 직접 실행해 확인했고,<br>아래 두 줄은 파일 구성을 확인한 뒤 Python 문서의 설명에 따라 적었다</div>
+</div></body></html>

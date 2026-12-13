@@ -1,0 +1,2 @@
+note_stuck {'tag': 'H2', 'fontSize': '24px', 'fontWeight': '700', 'height': 70, 'scrollWidth': 375, 'clientWidth': 375}
+note_blank {'tag': 'P', 'fontSize': '16px', 'fontWeight': '400', 'height': 48, 'scrollWidth': 375, 'clientWidth': 375}

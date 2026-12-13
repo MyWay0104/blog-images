@@ -1,0 +1,44 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#1c0a12;--fg:#fff0f6;--ac:#f783ac}
+h1{margin-bottom:30px}
+.sec{font-size:19px;font-weight:900;color:#fcc2d7;margin:0 0 10px 4px}
+.sec small{font-size:15px;font-weight:500;color:#faa2c1;margin-left:8px}
+.row{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;align-items:stretch;margin-bottom:24px}
+.c{border-radius:18px;padding:14px 16px;background:#34131f;border:3px solid #7a2e4a;min-width:0}
+.row.hot .c{border-color:var(--ac)}
+.cap{font-size:15px;font-weight:700;color:#faa2c1;margin-bottom:8px;word-break:keep-all}
+.blk{border-radius:9px;background:#4a1c2d;color:#fff0f6;font-size:15px;padding:6px 10px;margin-bottom:6px}
+.blk.d{text-align:center;color:#f783ac;font-weight:900;letter-spacing:2px}
+.src{font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace;font-size:15.5px;line-height:1.6;color:#fff0f6;white-space:pre}
+.src b{color:#f783ac}.src i{font-style:normal;color:#a04a68}
+.res{font-family:'DejaVu Sans Mono',monospace;font-size:19px;font-weight:700;color:#fff;margin-top:6px}
+.res.bad{color:#ffa8a8}.res.ok{color:#b2f2bb}
+.note{font-size:14px;color:#fcc2d7;margin-top:8px;line-height:1.45;word-break:keep-all}
+.ar{display:flex;align-items:center;justify-content:center;color:#faa2c1;font-size:20px;font-weight:900}
+.ft{margin-top:6px;font-size:18px;color:#fcc2d7;text-align:center;line-height:1.6;word-break:keep-all}
+.ft b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">두 규칙이 만나는 자리</div><h1>블록 사이의 줄바꿈 한 번</h1>
+<div class="sec">v1 (enhanced markdown)<small>Notion-Version 2026-03-11까지의 기본값</small></div>
+<div class="row hot">
+<div class="c"><div class="cap">Notion 페이지의 블록</div><div class="blk">문단</div><div class="blk d">구분선</div><div class="blk">문단</div></div>
+<div class="ar">▶</div>
+<div class="c"><div class="cap">읽어 온 Markdown</div><div class="src">문단
+<b>---</b>
+문단</div><div class="note">블록 사이는 줄바꿈 한 번<br>(Notion 문서의 표)</div></div>
+<div class="ar">▶</div>
+<div class="c"><div class="cap">CommonMark로 변환</div><div class="res bad">&lt;h2&gt; &lt;p&gt;</div><div class="note">앞 문단이 제목이 된다<br>(명세 Example 95, 실행으로 확인)</div></div>
+</div>
+<div class="sec">v2 (Notion-flavored Markdown)<small>Notion-Version 2026-12-01부터의 기본값</small></div>
+<div class="row">
+<div class="c"><div class="cap">Notion 페이지의 블록</div><div class="blk">문단</div><div class="blk d">구분선</div><div class="blk">문단</div></div>
+<div class="ar">▶</div>
+<div class="c"><div class="cap">읽어 온 Markdown</div><div class="src">문단
+<i>(빈 줄)</i>
+<b>---</b>
+<i>(빈 줄)</i>
+문단</div><div class="note">블록 사이는 빈 줄 하나<br>(Notion 문서의 표)</div></div>
+<div class="ar">▶</div>
+<div class="c"><div class="cap">CommonMark로 변환</div><div class="res ok">&lt;p&gt; &lt;hr&gt; &lt;p&gt;</div><div class="note">구분선으로 읽힌다<br>(명세 Example 104, 실행으로 확인)</div></div>
+</div>
+<div class="ft">가운데 칸은 <b>Notion 문서에 적힌 내용</b>이고, API를 직접 호출해 본 것은 아니다.<br>오른쪽 칸은 같은 모양의 글을 <b>변환기로 직접 돌린 결과</b>다</div>
+</div></body></html>

@@ -1,0 +1,21 @@
+Chromium 158.0.8127.36
+[CSS 없음] 제목 위치 0px, 헤더 아래 끝 64px -> 가려짐
+    스크롤: {'frames': 91, 'distinct_positions': 1, 'settled_at_ms': 4, 'final': 1204}
+[scroll-margin-top: 5rem] 제목 위치 80px, 헤더 아래 끝 64px -> 보임
+    스크롤: {'frames': 91, 'distinct_positions': 1, 'settled_at_ms': 6, 'final': 1124}
+[scroll-padding-top: 5rem] 제목 위치 80px, 헤더 아래 끝 64px -> 보임
+    스크롤: {'frames': 91, 'distinct_positions': 1, 'settled_at_ms': 4, 'final': 1124}
+[노트의 CSS 전체] 제목 위치 80px, 헤더 아래 끝 64px -> 보임
+    스크롤: {'frames': 91, 'distinct_positions': 34, 'settled_at_ms': 564, 'final': 1124}
+    0.1초 간격 위치: [0, 160, 785, 998, 1086, 1120, 1124, 1124, 1124, 1124, 1124, 1124]
+[scroll-behavior: smooth 만] 제목 위치 0px, 헤더 아래 끝 64px -> 가려짐
+    스크롤: {'frames': 91, 'distinct_positions': 35, 'settled_at_ms': 569, 'final': 1204}
+모션 줄이기 켬 -> no-preference 일치: False
+[노트의 CSS 전체 + 모션 줄이기] 제목 위치 80px, 헤더 아래 끝 64px -> 보임
+    스크롤: {'frames': 91, 'distinct_positions': 1, 'settled_at_ms': 9, 'final': 1124}
+[주소에 #ch2를 붙여 열기] {'scrollY': 1124, 'targetTop': 80, 'headerBottom': 64}
+[scrollIntoView()] {'scrollY': 1124, 'targetTop': 80, 'headerBottom': 64}
+[계산된 값] 80px
+[html 글자 크기 20px일 때] 100px
+[:where 사용 + 뒤에 .chapter 2rem] 계산된 값: 32px
+[:where 없이 + 뒤에 .chapter 2rem] 계산된 값: 80px

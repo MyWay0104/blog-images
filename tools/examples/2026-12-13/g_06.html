@@ -1,0 +1,34 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#1a1006;--fg:#fff4e6;--ac:#ff922b}
+h1{margin-bottom:34px}
+.lay{display:grid;grid-template-columns:232px 1fr;border-radius:18px;background:#2e1c0a;border:3px solid #6b3f14;overflow:hidden}
+.lay .tag{padding:14px 18px;background:#3d260e;font-size:19px;font-weight:900;color:#ffd8a8;display:flex;flex-direction:column;justify-content:center;line-height:1.35;word-break:keep-all}
+.lay .tag small{font-size:14.5px;font-weight:500;color:#ffa94d}
+.lay .b{padding:13px 20px}
+.f{font-family:'DejaVu Sans Mono',monospace;font-size:18.5px;font-weight:700;color:#fff;margin-bottom:4px}
+.d{font-size:16.5px;color:#fff4e6;line-height:1.45;word-break:keep-all}
+.ar{height:26px;display:flex;align-items:center;justify-content:center;color:#ffa94d;font-size:20px;font-weight:900}
+.lay.hot{border-color:var(--ac);box-shadow:0 0 26px #ff922b55}
+.lay.hot .tag{background:var(--ac);color:#1a1006}.lay.hot .tag small{color:#4a2a08}
+.net{display:grid;grid-template-columns:232px 1fr;margin:0}
+.net .l{display:flex;justify-content:center}.net .l i{display:block;width:0;height:58px;border-left:5px dashed #ffa94d}
+.net .r{display:flex;align-items:center;font-size:17px;color:#ffd8a8;padding-left:20px;word-break:keep-all}
+.srv{border-radius:18px;border:3px dashed #ffa94d;padding:14px 22px;font-size:18px;color:#fff4e6;line-height:1.5;word-break:keep-all}
+.srv b{color:#fff}
+.chip{display:inline-block;margin-top:7px;padding:4px 12px;border-radius:10px;background:#5c1a1a;border:2px solid #ff6b6b;color:#ffc9c9;font-size:15.5px;font-weight:700}
+.ft{margin-top:20px;font-size:18.5px;color:#ffd8a8;text-align:center;line-height:1.6;word-break:keep-all}
+.ft b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">호출이 내려간 길</div><h1>맨 위는 내 코드, 맨 아래는 기다리던 자리</h1>
+<div class="lay"><div class="tag">내 코드<small>ask.py</small></div><div class="b"><div class="f">requests.post(…)</div><div class="d">요청을 보내 달라고 맡긴다. 내가 쓴 줄은 여기까지다.</div></div></div>
+<div class="ar">▼</div>
+<div class="lay"><div class="tag">requests<small>api · sessions · adapters</small></div><div class="b"><div class="f">post → request → send</div><div class="d">요청을 준비해서 아래층에 넘긴다.</div></div></div>
+<div class="ar">▼</div>
+<div class="lay"><div class="tag">urllib3<small>connectionpool · connection</small></div><div class="b"><div class="f">conn.getresponse()</div><div class="d">연결로 요청을 보낸 뒤, 응답을 달라고 한다.</div></div></div>
+<div class="ar">▼</div>
+<div class="lay"><div class="tag">표준 라이브러리<small>http/client.py</small></div><div class="b"><div class="f">getresponse → begin → _read_status</div><div class="d">응답의 첫 줄을 읽으려 한다.</div></div></div>
+<div class="ar">▼</div>
+<div class="lay hot"><div class="tag">표준 라이브러리<small>socket.py</small></div><div class="b"><div class="f">readinto → self._sock.recv_into(b)</div><div class="d">바이트가 올 때까지 기다린다.</div><span class="chip">여기서 Ctrl+C → KeyboardInterrupt</span></div></div>
+<div class="net"><div class="l"><i></i></div><div class="r">네트워크 · 아직 아무 바이트도 오지 않았다</div></div>
+<div class="srv"><b>연습용 서버</b> · 요청은 이미 받았고, 30초 동안 답을 만드는 중이다</div>
+<div class="ft">traceback의 File 줄은 이 길을 <b>위에서 아래로</b> 적은 것이다. 제 실행에서는 13줄이었다</div>
+</div></body></html>

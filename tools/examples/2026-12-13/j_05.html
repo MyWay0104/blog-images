@@ -1,0 +1,28 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#0b0e1f;--fg:#edf2ff;--ac:#748ffc}
+h1{margin-bottom:32px}
+.st{display:grid;grid-template-columns:70px 1fr 300px;gap:16px;align-items:stretch}
+.n{border-radius:18px;background:#161b3a;border:3px solid #2f3c7e;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#91a7ff}
+.c{border-radius:18px;padding:14px 20px;background:#161b3a;border:3px solid #2f3c7e;min-width:0}
+.t{font-size:21px;font-weight:900;color:#fff;margin-bottom:4px;word-break:keep-all}
+.d{font-size:16.5px;color:#edf2ff;line-height:1.5;word-break:keep-all}
+.d b{color:#bac8ff}
+.x{border-radius:18px;padding:12px 16px;background:#10142c;border:3px dashed #2f3c7e;font-size:15px;color:#bac8ff;line-height:1.5;word-break:keep-all;display:flex;flex-direction:column;justify-content:center}
+.x b{color:#fff;font-size:15.5px}
+.hot .n{background:var(--ac);border-color:var(--ac);color:#0b0e1f}.hot .c{border-color:var(--ac)}
+.ar{height:22px;display:grid;grid-template-columns:70px 1fr 300px;gap:16px}.ar i{font-style:normal;text-align:center;color:#91a7ff;font-size:17px;font-weight:900}
+.ft{margin-top:20px;font-size:18px;color:#bac8ff;text-align:center;line-height:1.6;word-break:keep-all}
+.ft b{color:#fff}
+.m{font-family:'DejaVu Sans Mono',monospace}
+</style></head><body><div id="card">
+<div class="k">MCP Tool Search의 흐름</div><h1>필요해진 도구만 찾아서 가져온다</h1>
+<div class="st"><div class="n">1</div><div class="c"><div class="t">세션 시작</div><div class="d">MCP 서버의 <b>도구 이름</b>과 <b>서버 안내</b>만 컨텍스트에 들어간다.</div></div><div class="x"><b>컨텍스트에 있는 것</b>이름, 서버 안내</div></div>
+<div class="ar"><i>▼</i><i></i><i></i></div>
+<div class="st"><div class="n">2</div><div class="c"><div class="t">작업 중에 도구가 필요해진다</div><div class="d">예: "지난달 독서 노트에서 달리기 이야기를 찾아 줘"</div></div><div class="x"><b>컨텍스트에 있는 것</b>이름, 서버 안내</div></div>
+<div class="ar"><i>▼</i><i></i><i></i></div>
+<div class="st hot"><div class="n">3</div><div class="c"><div class="t">Claude가 <span class="m">ToolSearch</span>를 부른다</div><div class="d">미뤄 둔 도구 가운데 <b>관련 있는 것</b>을 검색한다.</div></div><div class="x"><b>컨텍스트에 있는 것</b>이름, 서버 안내</div></div>
+<div class="ar"><i>▼</i><i></i><i></i></div>
+<div class="st hot"><div class="n">4</div><div class="c"><div class="t">찾은 도구의 정의가 로드된다</div><div class="d">그 도구의 <b>전체 스키마</b>가 이때 컨텍스트에 들어온다.</div></div><div class="x"><b>컨텍스트에 있는 것</b>이름, 서버 안내 + 찾은 도구의 정의</div></div>
+<div class="ar"><i>▼</i><i></i><i></i></div>
+<div class="st"><div class="n">5</div><div class="c"><div class="t">도구를 호출한다</div><div class="d">여기서부터는 평소의 도구 호출과 같다.</div></div><div class="x"><b>컨텍스트에 있는 것</b>위의 것 + 호출 결과</div></div>
+<div class="ft">쓰지 않은 도구의 정의는 <b>끝까지 들어오지 않는다</b><br>(Claude Code 문서의 설명을 그림으로 옮긴 것이고, 직접 실행해 본 화면이 아니다)</div>
+</div></body></html>

@@ -8,6 +8,8 @@ def _inline(s):
     s=E(s,quote=False)
     # 2026-11-29: 글자 그대로의 별표 두 개(예: Edit(/src/**))는 원고에 {**}로 적는다. 굵게 표시(**)와 섞이지 않게 숫자 문자 참조로 바꾼다
     s=s.replace('{**}','&#42;&#42;')
+    # 2026-12-13: 글자 그대로의 등호 두 개(예: if __name__ == "__main__":)는 원고에 {==}로 적는다. 형광펜 표시(==)와 섞이지 않게 숫자 문자 참조로 바꾼다
+    s=s.replace('{==}','&#61;&#61;')
     s=re.sub(r'\*\*==(.+?)==\*\*',r'<b><span style="background-color:#fff3a3">\1</span></b>',s,flags=re.S)
     s=re.sub(r'\*\*(.+?)\*\*',r'<b>\1</b>',s,flags=re.S)
     s=re.sub(r'==(.+?)==',r'<span style="background-color:#fff3a3">\1</span>',s,flags=re.S)

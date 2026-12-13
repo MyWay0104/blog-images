@@ -1,0 +1,6 @@
+def total_pages(pages):
+    return sum(pages)
+
+
+print("notes.py 실행 중, __name__ =", __name__)
+print("확인용 합계:", total_pages([100, 200, 300]))

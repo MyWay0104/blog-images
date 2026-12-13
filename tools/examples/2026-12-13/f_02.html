@@ -1,0 +1,26 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#07171a;--fg:#e3fafc;--ac:#3bc9db}
+.sec{font-size:19px;font-weight:700;color:#99e9f2;margin:0 0 10px 4px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:26px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.c{border-radius:20px;padding:18px 20px 16px;background:#0c2a30;border:3px solid #1c5c66;min-width:0}
+.c.hot{border-color:var(--ac)}
+.nm{font-family:'DejaVu Sans Mono',monospace;font-size:27px;font-weight:700;color:#fff;margin-bottom:6px}
+.one{font-size:18.5px;font-weight:700;color:#66d9e8;margin-bottom:8px;word-break:keep-all}
+.d{font-size:15.5px;color:#e3fafc;line-height:1.5;word-break:keep-all}
+.ft{margin-top:20px;font-size:18.5px;color:#99e9f2;text-align:center;line-height:1.6;word-break:keep-all}
+.ft b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">이름이 닮은 다섯 가지</div><h1>변수 하나, 값 하나, 파일 이름 셋</h1>
+<div class="sec">변수와 값</div>
+<div class="g2">
+<div class="c hot"><div class="nm">__name__</div><div class="one">변수</div><div class="d">파이썬이 모듈마다 넣어 주는 변수. 그 모듈의 이름이 들어 있다.</div></div>
+<div class="c hot"><div class="nm">"__main__"</div><div class="one">값</div><div class="d">직접 실행한 모듈의 __name__에 들어가는 문자열. import된 모듈에는 확장자를 뺀 파일 이름이 들어간다.</div></div>
+</div>
+<div class="sec">파일 이름</div>
+<div class="g3">
+<div class="c"><div class="nm">main.py</div><div class="one">그냥 파일 이름</div><div class="d">시작 파일에 흔히 붙이는 이름. 다른 이름으로 바꿔도 똑같이 실행된다.</div></div>
+<div class="c"><div class="nm">__init__.py</div><div class="one">패키지 표시</div><div class="d">이 파일이 든 폴더는 정규 패키지가 된다. 패키지를 import하면 먼저 실행된다.</div></div>
+<div class="c"><div class="nm">__main__.py</div><div class="one">패키지의 시작 파일</div><div class="d">python -m 패키지 이름으로 실행하면 이 파일이 실행된다.</div></div>
+</div>
+<div class="ft">다섯 가운데 넷은 <b>파이썬이 뜻을 정해 둔 이름</b>이다.<br><b>main.py</b>만 사람이 붙인 이름이다</div>
+</div></body></html>

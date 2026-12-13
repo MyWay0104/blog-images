@@ -1,0 +1,18 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#07171a;--fg:#e3fafc;--ac:#3bc9db}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.c{border-radius:20px;padding:18px 20px;background:#0c2a30;border:3px solid #1c5c66;min-width:0}
+.c.hot{border-color:var(--ac)}
+.c .t{font-size:21.5px;font-weight:900;color:#fff;margin-bottom:8px;word-break:keep-all}
+.c .d{font-size:16px;color:#e3fafc;line-height:1.55;word-break:keep-all}
+.c .d b{color:#99e9f2}
+.c .q{font-size:14px;color:#3bc9db;margin-top:8px;line-height:1.4;word-break:keep-all}
+.m{font-family:'DejaVu Sans Mono',monospace}
+</style></head><body><div id="card">
+<div class="k">헷갈릴 때 기억할 네 가지</div><h1>직접 실행했는가, 불려 왔는가</h1>
+<div class="g">
+<div class="c hot"><div class="t"><span class="m">__name__</span>은 파이썬이 넣어 준다</div><div class="d">직접 실행한 파일에서는 <b>"__main__"</b>, import된 파일에서는 <b>확장자를 뺀 파일 이름</b>이 들어 있다.</div><div class="q">근거: Python 문서 "__main__ — 최상위 코드 환경" / 확인: 실행</div></div>
+<div class="c hot"><div class="t">그 한 줄은 구역을 나눈다</div><div class="d"><span class="m">if __name__ == "__main__":</span> 아래는 <b>직접 실행했을 때만</b> 돈다. 다른 파일이 import할 때는 건너뛴다.</div><div class="q">근거: Python 자습서 6.1.1 / 확인: 실행</div></div>
+<div class="c"><div class="t">main.py는 그냥 이름이다</div><div class="d">파이썬이 뜻을 정해 둔 파일 이름은 <b>__init__.py</b>(정규 패키지 표시)와 <b>__main__.py</b>(패키지를 -m으로 실행할 때의 시작 파일)다.</div><div class="q">근거: Python 문서 임포트 시스템 5.2 · 명령 줄 -m / 확인: 실행</div></div>
+<div class="c"><div class="t">-m 뒤에는 두 가지가 올 수 있다</div><div class="d">모듈이 오면 <b>그 파일</b>이, 패키지가 오면 <b>__main__.py</b>가 실행된다. http.server는 앞쪽, venv는 뒤쪽이다.</div><div class="q">근거: Python 문서 명령 줄 -m / 확인: 파일 구성과 오류 메시지</div></div>
+</div>
+</div></body></html>

@@ -1,0 +1,25 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#1a1006;--fg:#fff4e6;--ac:#ff922b}
+h1{margin-bottom:36px}
+.r{display:grid;grid-template-columns:214px 480px 1fr;align-items:center;gap:0;margin-bottom:16px;border-radius:18px;background:#2e1c0a;border:3px solid #6b3f14;padding:16px 18px}
+.r.hot{border-color:var(--ac)}
+.who{font-size:18.5px;font-weight:900;color:#fff;line-height:1.35;word-break:keep-all}
+.who small{display:block;font-size:14.5px;font-weight:500;color:#ffa94d;margin-top:3px}
+.tr{position:relative;height:34px;background:#3d260e;border-radius:10px}
+.tr i{position:absolute;left:0;top:0;height:34px;border-radius:10px;background:#ffa94d}
+.tr u{position:absolute;top:-7px;width:6px;height:48px;border-radius:3px;background:#fff;text-decoration:none}
+.res{padding-left:18px;font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace;font-size:17px;font-weight:700;color:#ffc9c9;line-height:1.35}
+.res.ok{color:#b2f2bb}
+.res small{display:block;font-family:'Noto Sans CJK KR';font-size:14.5px;font-weight:500;color:#ffd8a8;margin-top:3px}
+.ax{display:grid;grid-template-columns:214px 480px 1fr;padding:0 18px;margin:2px 0 14px;border:3px solid transparent}
+.ax div{position:relative;height:24px}.ax span{position:absolute;top:0;font-size:15px;color:#ffd8a8;transform:translateX(-50%);white-space:nowrap}
+.ft{margin-top:20px;font-size:19px;color:#ffd8a8;text-align:center;line-height:1.6;word-break:keep-all}
+.ft b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">같은 요청, 네 가지 끝</div><h1>누가 먼저 끝냈는가</h1>
+<div class="ax"><div></div><div><span style="left:0">0초</span><span style="left:80px">5</span><span style="left:160px">10</span><span style="left:320px">20</span><span style="left:480px">30초</span></div><div></div></div>
+<div class="r"><div class="who">서버가 꺼져 있다<small>연결 단계에서 거절됨</small></div><div class="tr"><u style="left:0"></u></div><div class="res">ConnectionError<small>기다려 보지도 못하고 바로 끝남</small></div></div>
+<div class="r hot"><div class="who">사람이 멈췄다<small>끝낸 쪽: 사람</small></div><div class="tr"><i style="width:48px"></i><u style="left:48px"></u></div><div class="res">KeyboardInterrupt<small>3초에 멈추는 신호를 보냄</small></div></div>
+<div class="r"><div class="who">timeout=5를 넘겼다<small>끝낸 쪽: requests</small></div><div class="tr"><i style="width:82px"></i><u style="left:82px"></u></div><div class="res">ReadTimeout<small>5.153초에 스스로 끝냄</small></div></div>
+<div class="r"><div class="who">끝까지 기다렸다<small>끝낸 쪽: 서버</small></div><div class="tr"><i style="width:480px"></i><u style="left:476px"></u></div><div class="res ok">응답 도착<small>30.144초에 요약을 받음</small></div></div>
+<div class="ft">가운데 두 줄의 traceback은 <b>같은 줄(recv_into)</b>에서 끝났다.<br>마지막 줄의 예외 이름이 <b>누가 끝냈는지</b>를 말해 준다</div>
+</div></body></html>
