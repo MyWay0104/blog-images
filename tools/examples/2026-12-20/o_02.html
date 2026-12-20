@@ -1,0 +1,25 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#06161b;--fg:#e6fcff;--ac:#3bc9db}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.b{border-radius:20px;padding:20px 22px;background:#0b2a33;border:3px solid #155e6e;min-width:0}
+.b.hot{border-color:var(--ac)}
+.b.full{grid-column:1 / 3}
+.b.base{background:#0e3440;border-style:dashed}
+.col{font-size:17px;font-weight:700;color:#66d9e8;text-align:center;padding:2px 0 0}
+.t{font-size:28px;font-weight:900;color:#fff}
+.d{font-size:18.5px;color:#c5f6fa;line-height:1.5;margin-top:6px;word-break:keep-all}
+.d b{color:#fff}
+.up{grid-column:1 / 3;text-align:center;font-size:17px;color:#66d9e8;line-height:1}
+.foot{margin-top:20px;font-size:16.5px;color:#66d9e8;text-align:center;line-height:1.5;word-break:keep-all}</style></head><body><div id="card">
+<div class="k">서로 대신하는 선택지가 아니다</div><h1>네 도구는 맡는 층이 다르다</h1>
+<div class="grid">
+<div class="b full hot"><div class="t">shadcn/ui</div><div class="d">React 컴포넌트를 Tailwind 클래스로 꾸민 <b>부품의 소스 코드</b>. 패키지로 설치하지 않고 내 폴더로 가져온다</div></div>
+<div class="up">▲ 아래 두 가지를 모두 쓴다</div>
+<div class="col">화면과 동작</div><div class="col">모양</div>
+<div class="b"><div class="t">Next.js</div><div class="d">React 앱을 <b>돌리는 틀</b>. 주소를 나누고, 서버에서 HTML을 만들고, 파일을 묶는다</div></div>
+<div class="b" style="grid-row:span 2;display:flex;flex-direction:column;justify-content:center"><div class="t">Tailwind CSS</div><div class="d"><b>CSS를 적는 방법</b>. 클래스 이름을 쓰면 그에 맞는 CSS를 만들어 파일로 낸다</div></div>
+<div class="b"><div class="t">React</div><div class="d">화면을 <b>컴포넌트라는 조각</b>으로 만드는 라이브러리</div></div>
+<div class="up">▲ 브라우저가 아는 것으로 바뀌어 나간다</div>
+<div class="b full base"><div class="t">HTML · CSS · JavaScript</div><div class="d">브라우저가 아는 세 가지. 구조, 모양, 동작</div></div>
+</div>
+<div class="foot">React, Next.js, Tailwind CSS, shadcn/ui 공식 문서의 설명을 한 장으로 옮긴 것 (2026-12-20 확인)</div>
+</div></body></html>

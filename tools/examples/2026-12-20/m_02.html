@@ -1,0 +1,20 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#120d1f;--fg:#f3f0ff;--ac:#b197fc}
+h1{margin-bottom:28px}
+.row{display:grid;grid-template-columns:230px 1fr 1fr;gap:14px;margin-bottom:14px;align-items:stretch}
+.hd{font-size:16px;font-weight:700;color:#9775fa;padding:0 4px}
+.n{border-radius:18px;padding:16px 18px;background:#241a45;border:3px solid var(--ac);display:flex;flex-direction:column;justify-content:center}
+.n b{font-size:24px;font-weight:900;color:#fff}
+.n i{font-style:normal;font-size:16px;color:#d0bfff;margin-top:2px}
+.c{border-radius:18px;padding:14px 18px;background:#1b1430;border:3px solid #3b2a70;font-size:18.5px;line-height:1.55;color:#f3f0ff;word-break:keep-all;display:flex;align-items:center}
+.m{font-family:'DejaVu Sans Mono',monospace;font-size:17px;color:#e5dbff}
+.ft{margin-top:14px;font-size:17px;color:#d0bfff;text-align:center;line-height:1.6;word-break:keep-all}
+.ft b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">Qwen-SVG의 네 가지 코드</div><h1>그림, 움직임, 글자, 소리를 코드로 적는다</h1>
+<div class="row"><div class="hd">이름</div><div class="hd">쓰는 요소</div><div class="hd">맡는 일</div></div>
+<div class="row"><div class="n"><b>CodeImage</b><i>그림</i></div><div class="c"><span class="m">&lt;path&gt; &lt;linearGradient&gt; &lt;g&gt;</span></div><div class="c">경로로 모양을 그리고, 그라데이션으로 빛과 재질을 나타낸다</div></div>
+<div class="row"><div class="n"><b>CodeVideo</b><i>움직임</i></div><div class="c"><span class="m">&lt;animateTransform&gt; @keyframes</span></div><div class="c">그려 둔 것을 언제, 어떻게 움직일지 적는다</div></div>
+<div class="row"><div class="n"><b>CodeLanguage</b><i>글자</i></div><div class="c"><span class="m">&lt;text&gt; &lt;path&gt;</span></div><div class="c">고칠 수 있는 글자로 조판하거나, 획의 윤곽을 경로로 그린다</div></div>
+<div class="row"><div class="n"><b>CodeAudio</b><i>소리</i></div><div class="c"><span class="m">&lt;cosine&gt; &lt;band&gt;</span></div><div class="c">짧은 구간마다 코사인 성분의 세기를 정수로 적는다. 재생은 JavaScript 디코더가 한다</div></div>
+<div class="ft">앞의 세 가지는 브라우저가 원래 아는 SVG와 CSS다. <b>소리를 적는 요소는 Qwen-SVG가 새로 정한 것</b>이다<br>(공식 README와 기술 보고서의 설명을 표로 옮긴 것이다)</div>
+</div></body></html>

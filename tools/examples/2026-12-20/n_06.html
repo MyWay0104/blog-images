@@ -1,0 +1,34 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#1a0c0c;--fg:#fff5f5;--ac:#ff6b6b}
+.p{border-radius:22px;padding:22px 26px 24px;background:#261212;border:3px solid #5c2626;margin-bottom:18px}
+.p.hot{border-color:var(--ac)}
+.pt{font-size:25px;font-weight:900;color:#fff}
+.ps{font-size:16.5px;color:#ffa8a8;margin:4px 0 46px}
+.tr{position:relative;width:860px;height:22px;border-radius:11px;background:#3a1a1a;margin:0 auto}
+.band{position:absolute;top:0;height:22px;border-radius:11px;background:#8f3a3a}
+.mk{position:absolute;top:-9px;width:10px;height:40px;border-radius:5px;background:#fff;box-shadow:0 0 0 4px var(--ac)}
+.lab{position:absolute;top:-40px;font-size:19px;font-weight:900;color:#fff;white-space:nowrap}
+.ax{position:relative;width:860px;height:26px;margin:10px auto 0;font-size:15px;color:#ffa8a8}
+.ax i{position:absolute;font-style:normal;transform:translateX(-50%)}
+.note{font-size:19px;line-height:1.5;color:#ffe3e3;margin-top:14px;word-break:keep-all}
+.note b{color:#fff}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tile{border-radius:18px;padding:18px 20px;background:#261212;border:2px solid #5c2626}
+.tile .a{font-size:16.5px;color:#ffa8a8}
+.tile .b{font-size:34px;font-weight:900;color:#fff;margin:4px 0}
+.tile .c2{font-size:17px;color:#ffe3e3;line-height:1.45;word-break:keep-all}
+.foot{margin-top:18px;font-size:16px;color:#ffa8a8;text-align:center;line-height:1.5}</style></head><body><div id="card">
+<div class="k">Vals AI 보고서 · 시스템 12개를 같은 문항으로</div><h1>같은 모델인데 성적이 갈렸다</h1>
+<div class="p hot"><div class="pt">사실 확인 400문항</div><div class="ps">공시 문서의 한 대목을 주고, 주장이 그 대목으로 뒷받침되는지 고른다 · 지표: 정확도</div>
+<div class="tr"><div class="band" style="left:725px;width:121px"></div><div class="mk" style="left:783px"></div><div class="lab" style="left:638px">Jev 0.975</div></div>
+<div class="ax"><i style="left:0">0.70</i><i style="left:287px">0.80</i><i style="left:573px">0.90</i><i style="left:860px">1.00</i></div>
+<div class="note">진한 띠는 <b>12개 시스템이 놓인 범위(0.953~0.995)</b>다. Jev는 GPT-6 Astra, GPT-6.1 Sol, GPT-6 Luna와 같은 점수다.</div></div>
+<div class="p"><div class="pt">법률 과제 12개 × 33문항 (LegalBench)</div><div class="ps">법률 추론 과제를 모은 공개 세트에서 12개를 미리 골라 썼다 · 지표: 답의 비율을 고르게 맞춘 정확도</div>
+<div class="tr"><div class="band" style="left:86px;width:579px"></div><div class="mk" style="left:81px"></div><div class="lab" style="left:102px">Jev 0.730</div></div>
+<div class="ax"><i style="left:0">0.70</i><i style="left:287px">0.80</i><i style="left:573px">0.90</i><i style="left:860px">1.00</i></div>
+<div class="note">범위는 0.730~0.932다. <b>Jev가 12개 중 가장 낮고</b>, 가장 높은 곳은 GPT-5.6 Terra(0.932)다.</div></div>
+<div class="g">
+<div class="tile"><div class="a">확률이 실제와 어긋난 정도 (ECE, 낮을수록 좋다)</div><div class="b">0.011 → 0.108</div><div class="c2">사실 확인에서는 12개 중 가장 낮았고, 법률 과제에서는 가장 높았다</div></div>
+<div class="tile"><div class="a">사실 확인 1,000건의 값</div><div class="b">0.02달러</div><div class="c2">GPT-6 Astra의 498분의 1. 같은 점수를 낸 GPT-6 Luna는 0.08달러</div></div>
+</div>
+<div class="foot">Vals AI "An Independent Evaluation of TypeSafe's Jev"(2026-10-06)에 실린 값을 그림으로 옮긴 것 · 대상 Jev 1.13.0</div>
+</div></body></html>

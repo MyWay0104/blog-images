@@ -1,0 +1,28 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#1a0c0c;--fg:#fff5f5;--ac:#ff6b6b}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.c{border-radius:22px;padding:24px 24px 22px;background:#261212;border:3px solid #5c2626;min-width:0}
+.c.hot{border-color:var(--ac)}
+.tag{font-size:25px;font-weight:900;color:#fff;margin-bottom:18px}
+.c.hot .tag{color:#ffc9c9}
+.row{padding:12px 0;border-top:1px solid #5c2626}
+.row span{display:block;font-size:16px;color:#ffa8a8;margin-bottom:4px}
+.row b{display:block;font-size:21px;line-height:1.4;color:#fff;font-weight:700;word-break:keep-all}
+.q{margin-top:14px;font-size:16.5px;line-height:1.5;color:#ffc9c9;word-break:keep-all}
+.foot{margin-top:24px;font-size:16px;color:#ffa8a8;text-align:center;line-height:1.5}</style></head><body><div id="card">
+<div class="k">같은 "정확도"라도 기준 답이 다르다</div><h1>무엇과 견줘서 맞았다고 하나</h1>
+<div class="g">
+<div class="c"><div class="tag">개발사 발표 (TypeSafe)</div>
+<div class="row"><span>문제</span><b>개발사 팀이 만든 워크플로 4개</b></div>
+<div class="row"><span>기준 답</span><b>GPT-6 Astra와 Fable 5.1이 낸 답의 평균</b></div>
+<div class="row"><span>재는 것</span><b>비싼 모델들의 평균과 얼마나 비슷한가</b></div>
+<div class="row"><span>내놓은 숫자</span><b>193.6배 빠르고 444.6배 싸다</b></div>
+<div class="q">발표문이 스스로 단 단서: 실제 이득의 높은 쪽 끝일 것이다, 편향이 있을 수 있다</div></div>
+<div class="c hot"><div class="tag">독립 평가 (Vals AI, 논문)</div>
+<div class="row"><span>문제</span><b>공시 문서로 만든 문항, 공개 데이터셋</b></div>
+<div class="row"><span>기준 답</span><b>미리 정해 둔 정답이나 사람의 판정</b></div>
+<div class="row"><span>재는 것</span><b>정답을 맞혔는가</b></div>
+<div class="row"><span>내놓은 숫자</span><b>과제마다 다른 점수</b></div>
+<div class="q">개발사가 고르지 않은 문제에서 어떤지 볼 수 있다</div></div>
+</div>
+<div class="foot">TypeSafe 발표문(2026-09-15)의 "Workflow evals"와 "Nuance", 독립 평가 세 건의 평가 방법을 표로 옮긴 것</div>
+</div></body></html>

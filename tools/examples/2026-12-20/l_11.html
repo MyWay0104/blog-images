@@ -1,0 +1,33 @@
+<html><head><meta charset="utf-8"><style>*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace}
+#card{width:1080px;background:#fff;padding:0}
+.win{background:#1e1e1e;color:#d4d4d4;border-radius:14px;overflow:hidden;margin-bottom:16px}
+.win:last-child{margin-bottom:0}
+.bar{height:42px;background:#2d2d2d;display:flex;align-items:center;padding:0 18px;gap:10px;font-family:'Noto Sans CJK KR';font-size:17px;color:#b5b5b5}
+.bar i{width:13px;height:13px;border-radius:50%;display:inline-block}
+.body{padding:20px 26px 22px;line-height:1.62;white-space:pre}
+.p{color:#4ec9b0}.c{color:#dcdcaa}.g{color:#808080}
+.hl{background:#4a3f12;color:#ffe066;display:inline-block;border-radius:4px;padding:0 6px;margin-left:-6px}
+.ok{background:#173a22;color:#8ce99a;display:inline-block;border-radius:4px;padding:0 6px;margin-left:-6px}
+.bad{background:#4a1c1c;color:#ffa8a8;display:inline-block;border-radius:4px;padding:0 6px;margin-left:-6px}
+.blue{background:#12324a;color:#a5d8ff;display:inline-block;border-radius:4px;padding:0 6px;margin-left:-6px}
+</style></head><body><div id="card"><div class="win"><div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:8px">같은 노트로 두 번 실행한다 · weekly_digest.py</span></div><div class="body" style="font-size:18px"><span class="p">$</span> <span class="c">python3 weekly_digest.py notes.csv 2026-12-14 2026-12-20 digest.md</span>
+digest.md 저장 (기록 6건)
+<span class="ok">sha256 7d8ade1159632eab</span>
+<span class="p">$</span> <span class="c">python3 weekly_digest.py notes.csv 2026-12-14 2026-12-20 digest.md</span>
+digest.md 저장 (기록 6건)
+<span class="ok">sha256 7d8ade1159632eab</span></div></div><div class="win"><div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:8px">만들어진 요약 · digest.md</span></div><div class="body" style="font-size:18px"><span class="p">$</span> <span class="c">cat digest.md</span>
+​# 독서 노트 요약 2026-12-14 ~ 2026-12-20
+
+- 기록 6건, 읽은 쪽수 175쪽
+- 한 번에 평균 29.2쪽, 중앙값 29.5쪽
+
+## 달리기 입문서 (95쪽)
+- 2026-12-14 아침에 읽음. 꾸준함에 대한 부분에 밑줄
+- 2026-12-15 지하철에서 조금
+- 2026-12-19 마지막 장까지
+<span class="g"># (아래 &quot;통계 입문서&quot; 부분은 생략)</span></div></div><div class="win"><div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:8px">노트를 한 줄 더하면 결과도 달라진다</span></div><div class="body" style="font-size:18px"><span class="p">$</span> <span class="c">python3 weekly_digest.py notes_plus.csv 2026-12-14 2026-12-20 digest_plus.md</span>
+digest_plus.md 저장 (기록 7건)
+<span class="hl">sha256 47f7dce0e278246e</span></div></div><div class="win"><div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:8px">노트가 없는 기간이면 빈 요약을 만들지 않고 오류로 끝난다 (종료 코드 1)</span></div><div class="body" style="font-size:18px"><span class="p">$</span> <span class="c">python3 weekly_digest.py notes.csv 2026-12-21 2026-12-27 digest_next.md</span>
+<span class="g"># (오류 메시지 앞의 7줄은 생략)</span>
+<span class="bad">ValueError: 2026-12-21 ~ 2026-12-27 사이의 노트가 없습니다</span></div></div></div></body></html>

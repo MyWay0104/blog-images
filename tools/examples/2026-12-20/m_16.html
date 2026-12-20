@@ -1,0 +1,17 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#120d1f;--fg:#f3f0ff;--ac:#b197fc}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.c{border-radius:20px;padding:18px 20px;background:#1b1430;border:3px solid #3b2a70;min-width:0}
+.c.hot{border-color:var(--ac)}
+.c .t{font-size:22px;font-weight:900;color:#fff;margin-bottom:8px;word-break:keep-all}
+.c .d{font-size:16.5px;color:#f3f0ff;line-height:1.55;word-break:keep-all}
+.c .d b{color:#e5dbff}
+.c .q{font-size:14.5px;color:#9775fa;margin-top:8px;line-height:1.4;word-break:keep-all}
+</style></head><body><div id="card">
+<div class="k">Qwen-SVG에서 기억할 네 가지</div><h1>결과물이 픽셀이 아니라 코드다</h1>
+<div class="g">
+<div class="c hot"><div class="t">네 가지를 한 파일에 적는다</div><div class="d">그림, 움직임, 글자, 소리를 <b>SVG 문서 하나</b>에 코드로 적는다. 브라우저가 그리고 JavaScript 디코더가 소리를 만든다.</div><div class="q">근거: 공식 README, 기술 보고서 초록</div></div>
+<div class="c hot"><div class="t">소리는 정수 몇 개로 적는다</div><div class="d">64 ms 구간마다 코사인 성분의 세기를 <b>-9에서 9 사이의 정수</b>로 적는다. 식을 옮겨 돌려 보니 정수 297개로 1초를 되돌릴 수 있었다.</div><div class="q">근거: 기술 보고서 3.3절, 직접 실행</div></div>
+<div class="c"><div class="t">코드라서 읽고 고칠 수 있다</div><div class="d">어느 줄이 무엇을 그리는지 드러난다. 숫자 하나를 바꾸면 <b>그 부분만</b> 달라진다.</div><div class="q">근거: 직접 쓴 SVG를 Chromium으로 그린 화면</div></div>
+<div class="c"><div class="t">아직 쓸 수 있는 도구가 아니다</div><div class="d">저장소에는 보고서와 README만 있다. <b>모델과 실행 코드는 없고</b>, 점수로 견준 평가도 없다.</div><div class="q">근거: 공식 저장소 (2026-12-20 확인)</div></div>
+</div>
+</div></body></html>

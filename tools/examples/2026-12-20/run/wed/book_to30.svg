@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="800" height="520">
+  <defs>
+    <linearGradient id="page" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff8e7"/>
+      <stop offset="1" stop-color="#e3d3b0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="260" fill="#20304a"/>
+  <g id="g-book">
+    <path d="M60 70 Q130 50 200 70 V210 Q130 190 60 210 Z" fill="url(#page)"/>
+    <path d="M200 70 Q270 50 340 70 V210 Q270 190 200 210 Z" fill="url(#page)"/>
+  </g>
+  <g id="g-bookmark">
+    <path d="M232 52 h24 v72 l-12 -13 l-12 13 Z" fill="#e8590c">
+      <animateTransform attributeName="transform" type="translate"
+        from="0 0" to="0 30" dur="2s" fill="freeze"/>
+    </path>
+  </g>
+  <text x="200" y="244" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#ffffff">오늘은 32쪽까지</text>
+</svg>

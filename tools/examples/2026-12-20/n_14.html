@@ -1,0 +1,19 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#1a0c0c;--fg:#fff5f5;--ac:#ff6b6b}
+.s{display:grid;grid-template-columns:76px 1fr;gap:20px;align-items:center;border-radius:22px;padding:20px 24px;background:#261212;border:3px solid #5c2626}
+.s.hot{border-color:var(--ac)}
+.n{width:76px;height:76px;border-radius:50%;background:var(--ac);color:#1a0c0c;font-size:38px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.t{font-size:24px;font-weight:900;color:#fff;word-break:keep-all}
+.d{font-size:18px;color:#ffe3e3;line-height:1.5;margin-top:4px;word-break:keep-all}
+.d b{color:#fff}
+.ar{text-align:center;font-size:30px;color:var(--ac);line-height:1;margin:8px 0}
+.foot{margin-top:22px;font-size:16.5px;color:#ffa8a8;text-align:center;line-height:1.5;word-break:keep-all}</style></head><body><div id="card">
+<div class="k">문턱값은 잡은 자료가 아닌 자료로 확인한다</div><h1>30%로 잡고 70%로 확인한다</h1>
+<div class="s"><div class="n">1</div><div><div class="t">정답을 아는 글 400건을 모은다</div><div class="d">판정기에 보여 주기 전에 사람이 정답을 먼저 확인해 둔다</div></div></div>
+<div class="ar">▼</div>
+<div class="s"><div class="n">2</div><div><div class="t">앞 120건으로 문턱값을 잡는다</div><div class="d">확신이 높은 글부터 받아들이며 오류가 1% 이하인 가장 낮은 값을 찾는다 → <b>0.9838</b></div></div></div>
+<div class="ar">▼</div>
+<div class="s"><div class="n">3</div><div><div class="t">뒤 280건에 그 문턱값을 그대로 쓴다</div><div class="d">문턱값은 고치지 않는다 → <b>195건</b>이 자동 처리 대상이 됐다</div></div></div>
+<div class="ar">▼</div>
+<div class="s hot"><div class="n">4</div><div><div class="t">자동 처리한 글의 실제 오류를 읽는다</div><div class="d">195건 중 <b>1건 틀림 = 0.5%</b>. 이 값을 오류 예산 1%와 견준다</div></div></div>
+<div class="foot">절차는 Vals AI 보고서의 "To test your own workload" 4단계를 따랐다. 숫자는 합성 데이터로 돌린 시드 0의 실제 출력이며 Jev의 결과가 아니다</div>
+</div></body></html>

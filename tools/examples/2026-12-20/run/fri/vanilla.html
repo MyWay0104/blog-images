@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><link rel="stylesheet" href="dist/style.css"></head>
+<body style="background:#e2e8f0;padding:40px">
+<article class="mx-auto max-w-sm rounded-2xl bg-white p-6 shadow-lg">
+  <h2 class="text-xl font-bold text-slate-900">달리기 입문서</h2>
+  <p class="mt-1 text-slate-500">오늘은 32쪽까지</p>
+  <button id="again" class="rounded-lg bg-sky-600 px-4 py-2 font-semibold text-white hover:bg-sky-700 mt-4">다시 읽기 0번</button>
+</article>
+<script>
+  // React 없이 같은 동작을 만든다: 누를 때마다 숫자를 올려 글자를 바꾼다
+  let count = 0;
+  const button = document.getElementById("again");
+  button.addEventListener("click", () => {
+    count += 1;
+    button.textContent = `다시 읽기 ${count}번`;
+  });
+</script>
+</body>
+</html>

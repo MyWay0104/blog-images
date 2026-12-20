@@ -1,0 +1,23 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#1a0c0c;--fg:#fff5f5;--ac:#ff6b6b}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.c{border-radius:22px;padding:24px;background:#261212;border:3px solid #5c2626;min-width:0}
+.c.hot{border-color:var(--ac)}
+.tag{font-size:27px;font-weight:900;color:#fff}
+.sub{font-size:17px;color:#ffc9c9;margin:6px 0 16px;line-height:1.45;word-break:keep-all}
+.it{border-top:1px solid #5c2626;padding:13px 0}
+.it b{display:block;font-size:20px;color:#fff;line-height:1.4;word-break:keep-all}
+.it span{display:block;font-size:16px;color:#ffa8a8;margin-top:4px;line-height:1.45;word-break:keep-all}
+.foot{margin-top:22px;font-size:16.5px;color:#ffa8a8;text-align:center;line-height:1.5;word-break:keep-all}</style></head><body><div id="card">
+<div class="k">세 평가를 나란히 놓으면</div><h1>읽어 내는 판정, 끌어내는 판정</h1>
+<div class="g">
+<div class="c hot"><div class="tag">잘한 곳</div><div class="sub">답이 글에 드러나 있어서 읽으면 정해지는 판정</div>
+<div class="it"><b>문서 한 대목으로 주장이 맞는지 확인</b><span>Vals AI: 0.975, 12개 시스템이 0.953~0.995</span></div>
+<div class="it"><b>감정, 주제, 언어, 의도 고르기</b><span>논문 2609.37647: IMDB·SST-2·HellaSwag·ARC 95~99%</span></div>
+<div class="it"><b>글에서 읽어 낼 수 있는 채점</b><span>논문 2609.26550: GPT-6와 3점 이내, 비용은 GPT-6의 0.36%</span></div></div>
+<div class="c"><div class="tag">뒤진 곳</div><div class="sub">읽은 것을 따져서 답을 끌어내야 하는 판정</div>
+<div class="it"><b>법률 추론</b><span>Vals AI: 12개 중 가장 낮음(0.730)</span></div>
+<div class="it"><b>잘게 나뉜 갈래, 법률 조항, 생성된 글 채점</b><span>논문 2609.37647: 감정 28가지 0.243, 답변 품질 채점 0.412</span></div>
+<div class="it"><b>수학, 코드, 논리</b><span>논문 2609.26550: 판정을 끌어내야 하는 곳에서 뒤진다</span></div></div>
+</div>
+<div class="foot">세 자료가 각자 쓴 표현과 숫자를 나란히 놓은 것. "읽어 내는 판정, 끌어내는 판정"으로 묶은 것은 논문 2609.26550의 표현을 빌린 제 정리다</div>
+</div></body></html>

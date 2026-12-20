@@ -1,0 +1,10 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#06161b;--fg:#e6fcff;--ac:#3bc9db}
+.r{display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:center;border-radius:20px;padding:16px 20px;background:#0b2a33;border:3px solid #155e6e;margin-bottom:14px}
+.n{width:50px;height:50px;border-radius:50%;background:var(--ac);color:#06161b;font-size:26px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.t{font-size:24px;font-weight:900;color:#fff;word-break:keep-all}
+.d{font-size:17.5px;color:#c5f6fa;line-height:1.5;margin-top:6px;word-break:keep-all}
+.r img{width:572px;height:330px;border-radius:12px;display:block;border:2px solid #155e6e}
+.foot{margin-top:8px;font-size:17px;color:#99e9f2;text-align:center;line-height:1.55;word-break:keep-all}
+.foot b{color:#fff}</style></head><body><div id="card">
+<div class="k">같은 카드가 세 단계를 거치며 달라진다</div><h1>브라우저가 실제로 그린 화면</h1><div class="r"><div class="l"><div class="n">1</div><div class="t">React가 만든 HTML만</div><div class="d">꾸밈이 없다. 버튼을 눌러도 글자가 그대로다</div></div><img src="o_shot_1.png"></div><div class="r"><div class="l"><div class="n">2</div><div class="t">Tailwind CSS를 더한 것</div><div class="d">HTML은 같고 모양만 달라졌다. 버튼을 눌러도 그대로다</div></div><img src="o_shot_2.png"></div><div class="r"><div class="l"><div class="n">3</div><div class="t">동작을 연결한 것</div><div class="d">hydrateRoot를 부른 뒤 버튼을 누르니 0번이 1번이 됐다</div></div><img src="o_shot_3.png"></div><div class="foot"><b>세 화면 모두 만든 파일을 Chromium 158로 열어 찍은 실제 화면이다.</b> React 19.2.8과 Tailwind CSS 4.3.3으로 만들었고, Next.js로 만든 화면이 아니다</div>
+</div></body></html>

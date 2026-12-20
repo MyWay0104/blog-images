@@ -1,0 +1,8 @@
+[1] React가 만든 HTML: 324 자
+<article class="mx-auto max-w-sm rounded-2xl bg-white p-6 shadow-lg"><h2 class="text-xl font-bold text-slate-900">달리기 입문서</h2><p class="mt-1 text-slate-500">오늘은 <!-- -->32<!-- -->쪽까지</p><button class="rounded-lg bg-sky-600 px-4 py-2 font-semibold text-white hover:bg-sky-700 mt-4">다시 읽기 <!-- -->0<!-- -->번</button></article>
+[2] 소스에서 찾은 클래스 이름: 19 개
+[3] Tailwind가 만든 CSS: 8631 자 (클래스가 없을 때의 기본 CSS 4614 자)
+    .rounded-2xl 규칙이 있는가: 있다
+    .bg-sky-600 규칙이 있는가: 있다
+    .bg-red-500 규칙이 있는가: 없다
+[4] dist 폴더에 HTML 3개와 style.css를 썼다

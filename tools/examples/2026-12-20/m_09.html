@@ -1,0 +1,27 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#120d1f;--fg:#f3f0ff;--ac:#b197fc}
+h1{margin-bottom:26px}
+.code{border-radius:18px;padding:20px 24px;background:#0b0716;border:3px solid #3b2a70;font-family:'DejaVu Sans Mono',monospace;font-size:21px;line-height:1.7;color:#d0bfff;white-space:pre}
+.code b{color:#fff;font-weight:400;background:#3b2a70;border-radius:6px;padding:1px 6px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.c{border-radius:18px;padding:16px 20px;background:#1b1430;border:3px solid #3b2a70}
+.c .t{font-family:'DejaVu Sans Mono',monospace;font-size:20px;color:#fff;margin-bottom:6px}
+.c .d{font-size:18px;color:#f3f0ff;line-height:1.55;word-break:keep-all}
+.c .d b{color:#e5dbff}
+.c.hot{border-color:var(--ac);grid-column:1 / span 2}
+.tb{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.tb div{border-radius:12px;background:#241a45;padding:10px 12px;font-size:18px;text-align:center;color:#f3f0ff;line-height:1.5}
+.tb b{font-family:'DejaVu Sans Mono',monospace;color:#fff;font-size:20px}
+.ft{margin-top:18px;font-size:17px;color:#d0bfff;text-align:center;line-height:1.6;word-break:keep-all}
+</style></head><body><div id="card">
+<div class="k">소리 한 구간을 적은 코드</div><h1>&lt;cosine&gt; 한 줄을 읽는 법</h1>
+<div class="code">&lt;g at="0.512s" <b>gainDb="-13"</b>&gt;
+  &lt;cosine <b>at="0.96s"</b> <b>gainOffsetDb="0"</b> <b>bins="21:6 44:9 66:6"</b>/&gt;
+&lt;/g&gt;</div>
+<div class="g">
+<div class="c"><div class="t">at="0.96s"</div><div class="d">이 줄이 맡는 <b>구간의 시각</b>. 구간은 64 ms 길이이고 32 ms마다 하나씩 겹쳐서 놓인다</div></div>
+<div class="c"><div class="t">gainDb, gainOffsetDb</div><div class="d">구간의 <b>세기</b>. 묶음의 -13 dB에 이 줄의 0 dB를 더한다</div></div>
+<div class="c hot"><div class="t">bins="21:6 44:9 66:6"</div><div class="d"><b>몇 번 주파수 칸에 얼마만큼</b>. 앞의 수는 칸 번호, 뒤의 수는 -9에서 9 사이의 정수다</div>
+<div class="tb"><div><b>21:6</b><br>약 336 Hz, 계수 6</div><div><b>44:9</b><br>약 695 Hz, 계수 9</div><div><b>66:6</b><br>약 1,039 Hz, 계수 6</div></div></div>
+</div>
+<div class="ft">코드는 기술 보고서 그림 7에 실린 발췌이고, 주파수는 보고서의 값이다 (16 kHz, 홉 512 샘플일 때)</div>
+</div></body></html>

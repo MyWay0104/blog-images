@@ -1,0 +1,30 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#120d1f;--fg:#f3f0ff;--ac:#b197fc}
+h1{margin-bottom:28px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.c{border-radius:22px;padding:22px 24px;background:#1b1430;border:3px solid #3b2a70;min-width:0}
+.c.hot{border-color:var(--ac)}
+.t{font-size:25px;font-weight:900;color:#fff;margin-bottom:14px;word-break:keep-all}
+.b{border-radius:14px;padding:12px 16px;background:#241a45;font-size:18.5px;color:#f3f0ff;line-height:1.5;word-break:keep-all}
+.b b{color:#e5dbff}
+.b.dim{background:#171029;color:#b5a8d6;border:2px dashed #3b2a70}
+.ar{text-align:center;color:#9775fa;font-size:22px;font-weight:900;line-height:1.5}
+.m{font-family:'DejaVu Sans Mono',monospace;font-size:16.5px}
+.v{margin-top:14px;font-size:17.5px;line-height:1.6;color:#d0bfff;word-break:keep-all}
+.v b{color:#fff}
+.ft{margin-top:22px;font-size:17px;color:#d0bfff;text-align:center;line-height:1.6;word-break:keep-all}
+</style></head><body><div id="card">
+<div class="k">무엇이 다른가</div><h1>숫자 덩어리로 거치느냐, 코드로 적느냐</h1>
+<div class="g">
+<div class="c"><div class="t">흔한 방식</div>
+<div class="b">그림은 <b>픽셀</b>, 소리는 <b>파형</b></div><div class="ar">▼</div>
+<div class="b dim">잠재 공간(latent)의 숫자 덩어리로 바꾼다<br>사람이 읽어서는 뜻을 알기 어렵다</div><div class="ar">▼</div>
+<div class="b">언어와 맞추도록 학습한다</div>
+<div class="v"><b>결과물</b> 픽셀과 파형. 한 부분만 골라 고치기 어렵다</div></div>
+<div class="c hot"><div class="t">Qwen-SVG가 내놓은 방식</div>
+<div class="b">그림도 소리도 <b>코드</b>로 적는다</div><div class="ar">▼</div>
+<div class="b"><span class="m">&lt;path d="…"/&gt; &lt;text&gt;…&lt;/text&gt;</span><br>요소마다 무엇을 그리는지 드러난다</div><div class="ar">▼</div>
+<div class="b">브라우저가 그리고, 디코더가 소리를 만든다</div>
+<div class="v"><b>결과물</b> 코드. 읽고, 한 줄만 고치고, 합칠 수 있다</div></div>
+</div>
+<div class="ft">공식 README의 "Overview"와 기술 보고서 초록의 설명을 그림으로 옮긴 것이다</div>
+</div></body></html>
