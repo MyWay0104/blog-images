@@ -1,0 +1,26 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#04201a;--fg:#e6fcf5;--ac:#20c997}
+.b{border-radius:20px;padding:20px 22px;background:#0b3a30;border:3px solid #12715b;min-width:0}
+.b.hot{border-color:var(--ac)}
+.t{font-size:26px;font-weight:900;color:#fff}
+.d{font-size:18.5px;color:#c3fae8;line-height:1.5;margin-top:8px;word-break:keep-all}
+.d b{color:#fff}
+.s{font-size:17px;font-weight:700;color:#63e6be;letter-spacing:.5px}
+.foot{margin-top:22px;font-size:16.5px;color:#96f2d7;text-align:center;line-height:1.5;word-break:keep-all}
+code,.m{font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace}
+code{font-size:.9em;color:#c3fae8}
+.cd{border-radius:14px;padding:12px 16px;background:#082b23;border:2px solid #12715b;font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace;font-size:17.5px;color:#c3fae8;line-height:1.5;word-break:break-all}
+.cd b{color:#fff;font-weight:700}.cd i{font-style:normal;color:#5fa893}
+.chip{display:inline-block;font-size:16px;font-weight:700;border-radius:999px;padding:2px 13px;white-space:nowrap}
+.chip.ok{background:#173a22;color:#b2f2bb;border:2px solid #2f9e44}
+.chip.bad{background:#4a1c1c;color:#ffc9c9;border:2px solid #e03131}
+.li{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center;border-radius:18px;padding:15px 20px;background:#0b3a30;border:3px solid #12715b;margin-bottom:12px}
+.n{width:56px;height:56px;border-radius:50%;background:var(--ac);color:#04201a;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.x{font-size:21.5px;font-weight:700;color:#fff;line-height:1.45;word-break:keep-all}
+.x span{color:#96f2d7;font-weight:500}</style></head><body><div id="card">
+<div class="k">정리</div><h1>명암비 4.5:1, 다섯 줄로</h1>
+<div class="li"><div class="n">1</div><div class="x">명암비는 두 색의 상대 휘도로 구한다. <span>(밝은 쪽 + 0.05) / (어두운 쪽 + 0.05), 1부터 21까지</span></div></div>
+<div class="li"><div class="n">2</div><div class="x">일반 글자는 4.5:1, 큰 글자는 3:1 이상이다. <span>요소를 알아보는 데 필요한 경계와 그래픽도 3:1</span></div></div>
+<div class="li"><div class="n">3</div><div class="x">판정은 반올림하지 않은 값으로 한다. <span>4.50으로 보여도 미달일 수 있다</span></div></div>
+<div class="li"><div class="n">4</div><div class="x">도구가 보여 주는 짝만 보지 않는다. <span>화면에서 실제로 겹치는 조합을 따로 계산한다</span></div></div>
+<div class="li"><div class="n">5</div><div class="x">고칠 색은 계산으로 후보를 찾고 사람이 정한다. <span>기준에 딱 맞추지 않고 조금 여유를 둔다</span></div></div>
+</div></body></html>

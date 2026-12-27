@@ -1,0 +1,21 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#1a0710;--fg:#fff0f6;--ac:#f06595}
+.b{border-radius:20px;padding:20px 22px;background:#2b0f1c;border:3px solid #7a2748;min-width:0}
+.b.hot{border-color:var(--ac)}
+.b.off{border-style:dashed;opacity:.55}
+.t{font-size:27px;font-weight:900;color:#fff}
+.d{font-size:18.5px;color:#ffdeeb;line-height:1.5;margin-top:8px;word-break:keep-all}
+.d b{color:#fff}
+.s{font-size:17px;font-weight:700;color:#faa2c1;letter-spacing:.5px}
+.foot{margin-top:22px;font-size:16.5px;color:#faa2c1;text-align:center;line-height:1.5;word-break:keep-all}
+.ar{display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:var(--ac)}
+.li{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center;border-radius:18px;padding:15px 20px;background:#2b0f1c;border:3px solid #7a2748;margin-bottom:12px}
+.n{width:56px;height:56px;border-radius:50%;background:var(--ac);color:#1a0710;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.x{font-size:21.5px;font-weight:700;color:#fff;line-height:1.45;word-break:keep-all}
+.x span{color:#faa2c1;font-weight:500}</style></head><body><div id="card">
+<div class="k">정리</div><h1>인코더는 뺐다기보다 맡을 일이 없었다</h1>
+<div class="li"><div class="n">1</div><div class="x">GPT는 Transformer를 채택했다. <span>디코더 쪽만, 12층으로</span></div></div>
+<div class="li"><div class="n">2</div><div class="x">읽어 둘 원문이 따로 없다. <span>입력을 한 줄로 이어 붙인다</span></div></div>
+<div class="li"><div class="n">3</div><div class="x">다음 토큰 맞히기에는 뒤를 가리는 mask가 필요하다. <span>없으면 답을 베낀다 (실험에서 4개 중 4개)</span></div></div>
+<div class="li"><div class="n">4</div><div class="x">인코더를 빼면 파라미터가 거의 절반으로 준다. <span>Liu 외 논문(2018)</span></div></div>
+<div class="li"><div class="n">5</div><div class="x">인코더가 쓸모없다는 뜻은 아니다. <span>앞뒤를 다 봐야 하는 과제에는 BERT처럼 인코더를 쓴다</span></div></div>
+</div></body></html>

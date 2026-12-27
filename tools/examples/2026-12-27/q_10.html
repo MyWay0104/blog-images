@@ -1,0 +1,32 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#1a0710;--fg:#fff0f6;--ac:#f06595}
+.b{border-radius:20px;padding:20px 22px;background:#2b0f1c;border:3px solid #7a2748;min-width:0}
+.b.hot{border-color:var(--ac)}
+.b.off{border-style:dashed;opacity:.55}
+.t{font-size:27px;font-weight:900;color:#fff}
+.d{font-size:18.5px;color:#ffdeeb;line-height:1.5;margin-top:8px;word-break:keep-all}
+.d b{color:#fff}
+.s{font-size:17px;font-weight:700;color:#faa2c1;letter-spacing:.5px}
+.foot{margin-top:22px;font-size:16.5px;color:#faa2c1;text-align:center;line-height:1.5;word-break:keep-all}
+.ar{display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:var(--ac)}
+.blk{border-radius:20px;padding:20px 22px;background:#2b0f1c;border:3px solid #7a2748;margin-bottom:16px}
+.blk.hot{border-color:var(--ac)}
+.ttl{font-size:24px;font-weight:900;color:#fff;margin-bottom:12px}
+.ln{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.lab{width:150px;font-size:17px;font-weight:700;color:#faa2c1}
+.tk{border-radius:10px;padding:7px 14px;background:#3a1426;border:2px solid #a33a63;font-size:20px;font-weight:700;color:#fff}
+.tk.q{background:var(--ac);border-color:var(--ac);color:#1a0710}
+.tk.sep{background:none;border-style:dashed;color:#faa2c1}
+.nt{margin-top:12px;font-size:18.5px;color:#ffdeeb;line-height:1.5;word-break:keep-all}
+.nt b{color:#fff}</style></head><body><div id="card">
+<div class="k">인코더가 맡을 일이 있는가</div><h1>번역은 두 줄, GPT의 과제는 한 줄</h1>
+<div class="blk"><div class="ttl">번역 · 줄이 둘이다</div>
+<div class="ln"><div class="lab">읽는 글 (원문)</div><div class="tk">I</div><div class="tk">read</div><div class="tk">a</div><div class="tk">novel</div></div>
+<div class="ln"><div class="lab">쓰는 글 (번역문)</div><div class="tk">나는</div><div class="tk">소설을</div><div class="tk q">?</div></div>
+<div class="nt">읽는 글이 따로 있으니 <b>읽는 쪽(인코더)</b>과 <b>쓰는 쪽(디코더)</b>을 나눌 이유가 있다</div></div>
+<div class="blk hot"><div class="ttl">다음 토큰 맞히기 · 줄이 하나다</div>
+<div class="ln"><div class="lab">읽고 쓰는 글</div><div class="tk">오늘은</div><div class="tk">소설을</div><div class="tk">읽으며</div><div class="tk">문장을</div><div class="tk q">?</div></div>
+<div class="nt">읽는 글과 쓰는 글이 <b>같은 한 줄</b>이다. 따로 읽어 둘 원문이 없으니 <b>쓰는 쪽 하나</b>면 된다</div>
+<div class="ln" style="margin-top:14px"><div class="lab">덩어리가 둘이면</div><div class="tk">전제 문장</div><div class="tk sep">$</div><div class="tk">가설 문장</div></div>
+<div class="nt">OpenAI 논문은 이런 입력도 구분 토큰을 끼워 <b>한 줄로 이어 붙였다</b> (3.3절)</div></div>
+<div class="foot">위는 제가 든 예시 문장이다. 한 줄로 이어 붙이는 방식은 OpenAI 논문(2018) 3.3절과 Liu 외 논문(2018) 4.2.3절에 있다</div>
+</div></body></html>

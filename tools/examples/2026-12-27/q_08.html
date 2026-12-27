@@ -1,0 +1,22 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#170a12;--fg:#fff0f6;--ac:#f783ac}
+table{width:100%;border-collapse:separate;border-spacing:0 12px}
+td{background:#24101b;padding:16px 20px;font-size:20px;color:#fff0f6;border-top:3px solid #5c2340;border-bottom:3px solid #5c2340;word-break:keep-all;line-height:1.45}
+td:first-child{border-left:3px solid #5c2340;border-radius:16px 0 0 16px;font-weight:900;color:#fff;width:300px}
+td:last-child{border-right:3px solid #5c2340;border-radius:0 16px 16px 0;font-size:16.5px;color:#fcc2d7}
+tr.hot td{border-color:var(--ac);background:#3b1d2c}
+.key{font-family:'DejaVu Sans Mono',monospace;font-size:20px;font-weight:700;color:#170a12;background:#ffdeeb;border-radius:9px;padding:4px 12px;border-bottom:4px solid #c2255c;white-space:nowrap}
+tr.hot .key{background:var(--ac)}
+th{font-size:16px;color:#faa2c1;text-align:left;padding:0 20px;font-weight:700}
+.note{margin-top:8px;font-size:17px;color:#fcc2d7;text-align:center;word-break:keep-all;line-height:1.55}
+.note b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">Claude Code 공식 문서의 Paste image from clipboard</div><h1>이미지 붙여넣기 키는 환경마다 다르다</h1>
+<table>
+<tr><th>환경</th><th>키</th><th>문서의 설명</th></tr>
+<tr><td>기본</td><td><span class="key">Ctrl+V</span></td><td>표의 첫 번째로 적힌 키</td></tr>
+<tr><td>macOS의 iTerm2</td><td><span class="key">Cmd+V</span></td><td>iTerm2에서 쓰는 키로 따로 적혀 있다</td></tr>
+<tr class="hot"><td>Windows</td><td><span class="key">Alt+V</span></td><td>Windows and WSL의 키</td></tr>
+<tr><td>WSL</td><td><span class="key">Ctrl+V</span> <span class="key">Alt+V</span></td><td>둘 다 묶여 있다. 터미널이 Ctrl+V를 가로채면 Alt+V를 쓴다</td></tr>
+</table>
+<div class="note">붙이면 커서 자리에 <b>[Image #N]</b> 표시가 들어간다. 이미지를 여러 장 넣으면 번호로 가리켜 말할 수 있다</div>
+</div></body></html>

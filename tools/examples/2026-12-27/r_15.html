@@ -1,0 +1,28 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#0b1026;--fg:#edf2ff;--ac:#748ffc}
+.b{border-radius:20px;padding:20px 22px;background:#141b3d;border:3px solid #2f3f8f;min-width:0}
+.b.hot{border-color:var(--ac)}
+.t{font-size:26px;font-weight:900;color:#fff}
+.d{font-size:18.5px;color:#dbe4ff;line-height:1.5;margin-top:8px;word-break:keep-all}
+.d b{color:#fff}
+.s{font-size:17px;font-weight:700;color:#91a7ff;letter-spacing:.5px}
+.foot{margin-top:22px;font-size:16.5px;color:#91a7ff;text-align:center;line-height:1.5;word-break:keep-all}
+.ar{display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900;color:var(--ac)}
+code{font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace;font-size:.9em;color:#bac8ff}
+.tb{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:9px}
+.hd{font-size:18px;font-weight:700;color:#91a7ff;text-align:center;padding:4px 0}
+.c{border-radius:14px;padding:12px 14px;background:#141b3d;border:3px solid #2f3f8f;font-size:18px;color:#dbe4ff;text-align:center;display:flex;align-items:center;justify-content:center;word-break:keep-all;line-height:1.35}
+.c.n{justify-content:flex-start;text-align:left;font-weight:700;color:#fff}
+.c.bad{border-color:#ff8787;color:#ffc9c9}
+.c.ok{border-color:#69db7c;color:#d3f9d8}</style></head><body><div id="card">
+<div class="k">Chromium에서 읽은 실제 적용값</div><h1>덮어쓰면 색 말고도 바뀐다</h1>
+<div class="tb">
+<div></div><div class="hd">기존</div><div class="hd">통째로 덮어씀</div><div class="hd">색 토큰만 병합</div>
+<div class="c n">버튼 배경색</div><div class="c">무채색 (0.205)</div><div class="c ok">갈색 (0.618)</div><div class="c ok">갈색 (0.618)</div>
+<div class="c n">카드 모서리</div><div class="c">10px</div><div class="c bad">4px</div><div class="c ok">10px</div>
+<div class="c n">본문 줄 간격</div><div class="c">30.4px</div><div class="c bad">24px</div><div class="c ok">30.4px</div>
+<div class="c n">인용문 왼쪽 선</div><div class="c">4px</div><div class="c bad">0px</div><div class="c ok">4px</div>
+<div class="c n">소제목 이동 여백</div><div class="c">80px</div><div class="c bad">0px</div><div class="c ok">80px</div>
+<div class="c n">맨 앞의 글꼴</div><div class="c">-apple-system</div><div class="c bad">Libre Baskerville</div><div class="c ok">-apple-system</div>
+</div>
+<div class="foot">초록은 바라던 결과, 빨강은 바라지 않았는데 바뀐 것. check_theme.py가 getComputedStyle로 읽은 값이다. 버튼 배경색은 oklch의 첫 숫자(밝기)만 적었다</div>
+</div></body></html>

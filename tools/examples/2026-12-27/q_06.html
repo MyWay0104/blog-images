@@ -1,0 +1,26 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#1a0710;--fg:#fff0f6;--ac:#f06595}
+.b{border-radius:20px;padding:20px 22px;background:#2b0f1c;border:3px solid #7a2748;min-width:0}
+.b.hot{border-color:var(--ac)}
+.b.off{border-style:dashed;opacity:.55}
+.t{font-size:27px;font-weight:900;color:#fff}
+.d{font-size:18.5px;color:#ffdeeb;line-height:1.5;margin-top:8px;word-break:keep-all}
+.d b{color:#fff}
+.s{font-size:17px;font-weight:700;color:#faa2c1;letter-spacing:.5px}
+.foot{margin-top:22px;font-size:16.5px;color:#faa2c1;text-align:center;line-height:1.5;word-break:keep-all}
+.ar{display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:var(--ac)}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:end}
+.col{display:flex;flex-direction:column;gap:10px}
+.hd{font-size:23px;font-weight:900;color:#fff;text-align:center}
+.sub{font-size:16px;color:#faa2c1;text-align:center;margin-top:-4px;margin-bottom:4px}
+.ly{border-radius:16px;padding:14px 16px;background:#2b0f1c;border:3px solid #7a2748;font-size:18px;line-height:1.4;color:#ffdeeb;word-break:keep-all}
+.ly b{display:block;font-size:20px;color:#fff}
+.ly.mk{border-color:var(--ac);background:#4a1730}
+.ly.x{border-style:dashed;opacity:.45}</style></head><body><div id="card">
+<div class="k">한 층 안을 들여다보면</div><h1>GPT의 블록은 디코더 층에서 하나를 뺀 것</h1>
+<div class="g3">
+<div class="col"><div class="hd">인코더 층</div><div class="sub">하위 층 2개</div><div class="ly"><b>feed-forward</b>위치마다 따로 계산</div><div class="ly"><b>self-attention</b>모든 위치를 본다</div></div>
+<div class="col"><div class="hd">디코더 층</div><div class="sub">하위 층 3개</div><div class="ly"><b>feed-forward</b>위치마다 따로 계산</div><div class="ly"><b>인코더를 보는 attention</b>인코더가 낸 결과를 본다</div><div class="ly mk"><b>masked self-attention</b>자기와 앞쪽 위치만 본다</div></div>
+<div class="col"><div class="hd">GPT의 블록</div><div class="sub">하위 층 2개 · 12번 쌓는다</div><div class="ly"><b>feed-forward</b>위치마다 따로 계산</div><div class="ly x"><b>인코더를 보는 attention</b>인코더가 없으니 이 층도 없다</div><div class="ly mk"><b>masked self-attention</b>자기와 앞쪽 위치만 본다</div></div>
+</div>
+<div class="foot">Attention Is All You Need 3.1절과 3.2.3절, OpenAI 논문(2018) 3.1절과 4.1절의 설명을 옮긴 것. 층 사이의 residual connection과 layer normalization은 그리지 않았다</div>
+</div></body></html>

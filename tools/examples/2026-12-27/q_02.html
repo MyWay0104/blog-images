@@ -1,0 +1,31 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#1a0710;--fg:#fff0f6;--ac:#f06595}
+.b{border-radius:20px;padding:20px 22px;background:#2b0f1c;border:3px solid #7a2748;min-width:0}
+.b.hot{border-color:var(--ac)}
+.b.off{border-style:dashed;opacity:.55}
+.t{font-size:27px;font-weight:900;color:#fff}
+.d{font-size:18.5px;color:#ffdeeb;line-height:1.5;margin-top:8px;word-break:keep-all}
+.d b{color:#fff}
+.s{font-size:17px;font-weight:700;color:#faa2c1;letter-spacing:.5px}
+.foot{margin-top:22px;font-size:16.5px;color:#faa2c1;text-align:center;line-height:1.5;word-break:keep-all}
+.ar{display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:var(--ac)}
+.row{display:grid;grid-template-columns:1.25fr 64px 1fr;align-items:stretch}
+.in{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.m{border-radius:16px;padding:14px 16px;background:#3a1426;border:3px solid #a33a63;font-size:18px;color:#ffdeeb;line-height:1.45;word-break:keep-all}
+.m b{display:block;font-size:23px;font-weight:900;color:#fff;margin-bottom:4px}
+.m.off{border-style:dashed;opacity:.5}.m.hot{border-color:var(--ac);background:#4a1730}
+.why{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:18px}
+.w{border-radius:16px;padding:14px 16px;background:#2b0f1c;border:3px solid #7a2748;font-size:18px;line-height:1.45;color:#ffdeeb;word-break:keep-all}
+.w i{font-style:normal;display:block;font-size:15.5px;font-weight:700;color:var(--ac);margin-bottom:4px}</style></head><body><div id="card">
+<div class="k">GPT는 Transformer를 채택했다. 다만 전부는 아니다</div><h1>디코더 쪽만 가져왔다</h1>
+<div class="row">
+<div class="b"><div class="s">2017 · 원래의 Transformer (번역)</div><div class="in"><div class="m"><b>인코더</b>원문을 한꺼번에 읽는다</div><div class="m"><b>디코더</b>번역문을 한 토큰씩 쓴다</div></div></div>
+<div class="ar">→</div>
+<div class="b hot"><div class="s">2018 · GPT</div><div class="in" style="grid-template-columns:1fr"><div class="m hot"><b>디코더 블록 12층</b>인코더와, 인코더를 보는 층은 없다</div></div></div>
+</div>
+<div class="why">
+<div class="w"><i>이유 1</i>따로 읽어 둘 원문이 없다. 읽는 글과 쓰는 글이 같은 한 줄이다</div>
+<div class="w"><i>이유 2</i>다음 토큰 맞히기에는 뒤를 가리는 mask가 있는 디코더 쪽이 맞다</div>
+<div class="w"><i>이유 3</i>인코더를 빼면 같은 설정에서 파라미터가 거의 절반으로 준다</div>
+</div>
+<div class="foot">Attention Is All You Need(2017), OpenAI 논문(2018), Liu 외 논문(2018)의 설명을 옮긴 것 (2026-12-27 확인)</div>
+</div></body></html>

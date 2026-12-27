@@ -1,0 +1,9 @@
+[연결 없음]
+  .bg-primary 규칙: (없음)
+  --color-primary 선언: (없음)
+[@theme]
+  .bg-primary 규칙: .bg-primary { background-color: var(--color-primary); }
+  --color-primary 선언: --color-primary: var(--primary);
+[@theme inline]
+  .bg-primary 규칙: .bg-primary { background-color: var(--primary); }
+  --color-primary 선언: (없음)

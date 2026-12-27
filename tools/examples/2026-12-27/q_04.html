@@ -1,0 +1,24 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#1a0710;--fg:#fff0f6;--ac:#f06595}
+.b{border-radius:20px;padding:20px 22px;background:#2b0f1c;border:3px solid #7a2748;min-width:0}
+.b.hot{border-color:var(--ac)}
+.b.off{border-style:dashed;opacity:.55}
+.t{font-size:27px;font-weight:900;color:#fff}
+.d{font-size:18.5px;color:#ffdeeb;line-height:1.5;margin-top:8px;word-break:keep-all}
+.d b{color:#fff}
+.s{font-size:17px;font-weight:700;color:#faa2c1;letter-spacing:.5px}
+.foot{margin-top:22px;font-size:16.5px;color:#faa2c1;text-align:center;line-height:1.5;word-break:keep-all}
+.ar{display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:var(--ac)}
+.fl{display:grid;grid-template-columns:150px 30px 1fr 30px 1fr 30px 150px;align-items:stretch}
+.io{display:flex;flex-direction:column;justify-content:center;text-align:center;border-radius:16px;background:#3a1426;border:3px dashed #a33a63;padding:12px 8px;font-size:18px;color:#ffdeeb;line-height:1.4;word-break:keep-all}
+.io b{font-size:21px;color:#fff}
+.a2{display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:var(--ac)}
+.z{margin-top:10px;display:inline-block;font-size:16px;font-weight:700;color:#1a0710;background:#faa2c1;border-radius:999px;padding:3px 12px}</style></head><body><div id="card">
+<div class="k">원래의 Transformer는 번역 모델이었다</div><h1>읽는 쪽과 쓰는 쪽이 나뉘어 있다</h1>
+<div class="fl">
+<div class="io"><b>원문</b>전체가 이미 주어져 있다</div><div class="a2">→</div>
+<div class="b"><div class="t">인코더</div><div class="d">원문 전체를 한꺼번에 읽어 <b>숫자 표현 z</b>로 바꾼다. 앞뒤를 가리지 않고 본다</div><div class="z">읽는 쪽</div></div><div class="a2">→</div>
+<div class="b hot"><div class="t">디코더</div><div class="d">z와 <b>지금까지 쓴 번역문</b>을 보고 다음 토큰 하나를 쓴다. 쓴 것은 다시 입력이 된다</div><div class="z">쓰는 쪽</div></div><div class="a2">→</div>
+<div class="io"><b>번역문</b>한 토큰씩 늘어난다</div>
+</div>
+<div class="foot">Attention Is All You Need 3장 첫 문단의 설명을 그림으로 옮긴 것. 이렇게 앞에서 쓴 것을 다시 넣어 가며 쓰는 방식을 auto-regressive라고 한다</div>
+</div></body></html>

@@ -1,0 +1,30 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#0b1510;--fg:#e6fcf5;--ac:#51cf66}
+.lb{font-size:22px;font-weight:900;color:#fff;margin:0 0 10px}
+.lb span{font-size:16px;font-weight:500;color:#8ce99a;margin-left:10px}
+.win{border-radius:12px;overflow:hidden;border:2px solid #2b5a3f;background:#1e1e1e;margin-bottom:30px;position:relative}
+.ed{height:118px;padding:16px 22px;font-family:'DejaVu Sans Mono',monospace;font-size:17px;line-height:1.7;color:#6a7a70}
+.ed b{color:#9cdcfe;font-weight:400}
+.sbar{height:38px;background:#007acc;display:flex;align-items:center;justify-content:flex-end;gap:26px;padding:0 18px;font-size:16.5px;color:#fff;font-family:'Noto Sans CJK KR'}
+.sbar .it{opacity:.92}
+.sbar .live{background:#0b5fa0;border:2px solid #fff;border-radius:6px;padding:1px 12px;font-weight:700;display:flex;align-items:center;gap:8px}
+.ico{display:inline-block;width:16px;height:16px;border-radius:50%;border:2.5px solid #fff;position:relative}
+.ico.b:after{content:'';position:absolute;left:3px;top:3px;width:5px;height:5px;border-radius:50%;background:#fff}
+.ico.s:after{content:'';position:absolute;left:-2px;top:5px;width:15px;height:2.5px;background:#fff;transform:rotate(-45deg)}
+.toast{position:absolute;right:16px;bottom:50px;width:520px;background:#252526;border:1px solid #454545;border-radius:6px;box-shadow:0 6px 22px #000a;padding:14px 16px;font-family:'Noto Sans CJK KR';color:#ccc;font-size:17px}
+.toast .m{display:flex;gap:10px;align-items:flex-start}
+.toast .i{flex:0 0 20px;height:20px;border-radius:50%;background:#3794ff;color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;font-family:serif;margin-top:2px}
+.toast .btn{margin-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#8a8a8a}
+.toast .btn span{background:#0e639c;color:#fff;border-radius:3px;padding:4px 12px;font-size:14px}
+.note{font-size:17px;color:#b2f2bb;line-height:1.6;word-break:keep-all;text-align:center}
+.note b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">VS Code 창 오른쪽 아래, 상태 표시줄</div><h1>Go Live를 누르면 글자가 바뀐다</h1>
+<div class="lb">켜기 전<span>누르면 서버가 켜진다 (Click to run live server)</span></div>
+<div class="win"><div class="ed">  &lt;h1&gt;<b>이번 달 읽은 책</b>&lt;/h1&gt;<br>  &lt;ul&gt;</div>
+<div class="sbar"><span class="it">Ln 9, Col 24</span><span class="it">Spaces: 2</span><span class="it">UTF-8</span><span class="it">HTML</span><span class="live"><span class="ico b"></span>Go Live</span></div></div>
+<div class="lb">켠 뒤<span>다시 누르면 서버가 꺼진다 (Click to close server)</span></div>
+<div class="win" style="margin-bottom:22px"><div class="ed" style="height:176px">  &lt;h1&gt;<b>이번 달 읽은 책</b>&lt;/h1&gt;<br>  &lt;ul&gt;</div>
+<div class="toast"><div class="m"><div class="i">i</div><div>Server is Started at port : 5500</div></div><div class="btn"><div>Source: Live Server</div><span>Don't show again</span></div></div>
+<div class="sbar"><span class="it">Ln 9, Col 24</span><span class="it">Spaces: 2</span><span class="it">UTF-8</span><span class="it">HTML</span><span class="live"><span class="ico s"></span>Port : 5500</span></div></div>
+<div class="note"><b>Go Live</b> → <b>Port : 5500</b>으로 바뀌어 있으면 서버가 켜져 있는 것이다.<br>5500은 기본 포트 번호이고, 이미 쓰이고 있으면 다른 번호로 바뀐다</div>
+</div></body></html>

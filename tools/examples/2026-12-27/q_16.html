@@ -1,0 +1,29 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#1a0710;--fg:#fff0f6;--ac:#f06595}
+.b{border-radius:20px;padding:20px 22px;background:#2b0f1c;border:3px solid #7a2748;min-width:0}
+.b.hot{border-color:var(--ac)}
+.b.off{border-style:dashed;opacity:.55}
+.t{font-size:27px;font-weight:900;color:#fff}
+.d{font-size:18.5px;color:#ffdeeb;line-height:1.5;margin-top:8px;word-break:keep-all}
+.d b{color:#fff}
+.s{font-size:17px;font-weight:700;color:#faa2c1;letter-spacing:.5px}
+.foot{margin-top:22px;font-size:16.5px;color:#faa2c1;text-align:center;line-height:1.5;word-break:keep-all}
+.ar{display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:var(--ac)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ln{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tk{border-radius:9px;padding:6px 11px;background:#3a1426;border:2px solid #a33a63;font-size:18px;font-weight:700;color:#fff}
+.tk.hid{background:none;border-style:dashed;color:#7a4a5c}
+.tk.new{background:var(--ac);border-color:var(--ac);color:#1a0710}
+.cap2{font-size:16px;font-weight:700;color:#faa2c1;margin-top:14px}</style></head><body><div id="card">
+<div class="k">mask는 왜 필요한가</div><h1>학습할 때는 뒤의 답이 같은 줄에 있다</h1>
+<div class="two">
+<div class="b hot"><div class="s">학습할 때</div><div class="t">문장 전체가 한꺼번에 들어온다</div>
+<div class="cap2">"읽으며" 자리의 숙제: 다음 토큰 맞히기</div>
+<div class="ln"><div class="tk">오늘은</div><div class="tk">소설을</div><div class="tk">읽으며</div><div class="tk hid">문장을</div><div class="tk hid">옮겼다</div></div>
+<div class="d">정답인 "문장을"이 같은 입력 안에 있다. <b>mask가 뒤쪽을 가려야</b> 답을 베끼지 않고 맞히는 법을 배운다</div></div>
+<div class="b"><div class="s">글을 만들 때</div><div class="t">뒤의 토큰은 아직 없다</div>
+<div class="cap2">하나를 만들어 붙이고, 다시 넣는다</div>
+<div class="ln"><div class="tk">오늘은</div><div class="tk">소설을</div><div class="tk">읽으며</div><div class="tk new">?</div></div>
+<div class="d">볼 수 있는 것은 앞에 쓴 것뿐이다. mask를 씌워 배웠기 때문에 <b>배울 때와 쓸 때의 조건이 같다</b></div></div>
+</div>
+<div class="foot">Attention Is All You Need 3.1절과 3.2.3절의 문장을 바탕으로 한 설명. 점선 칸이 mask로 가려지는 토큰이다</div>
+</div></body></html>

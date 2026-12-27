@@ -1,0 +1,24 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#0b1026;--fg:#edf2ff;--ac:#748ffc}
+.b{border-radius:20px;padding:20px 22px;background:#141b3d;border:3px solid #2f3f8f;min-width:0}
+.b.hot{border-color:var(--ac)}
+.t{font-size:26px;font-weight:900;color:#fff}
+.d{font-size:18.5px;color:#dbe4ff;line-height:1.5;margin-top:8px;word-break:keep-all}
+.d b{color:#fff}
+.s{font-size:17px;font-weight:700;color:#91a7ff;letter-spacing:.5px}
+.foot{margin-top:22px;font-size:16.5px;color:#91a7ff;text-align:center;line-height:1.5;word-break:keep-all}
+.ar{display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900;color:var(--ac)}
+code{font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace;font-size:.9em;color:#bac8ff}
+.li{display:grid;grid-template-columns:310px 1fr;gap:14px;align-items:stretch;margin-bottom:11px}
+.c{border-radius:16px;padding:14px 18px;background:#0f1533;border:3px solid #2f3f8f;font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace;font-size:19px;color:#bac8ff;display:flex;align-items:center}
+.c.hot{border-color:var(--ac);color:#fff}
+.x{border-radius:16px;padding:12px 18px;background:#141b3d;border:3px solid #2f3f8f;font-size:18.5px;color:#dbe4ff;line-height:1.45;word-break:keep-all}
+.x b{color:#fff}</style></head><body><div id="card">
+<div class="k">Code 창에서 받은 CSS 173줄</div><h1>내보낸 코드는 여섯 덩어리다</h1>
+<div class="li"><div class="c">@import "tailwindcss";</div><div class="x">Tailwind CSS를 불러온다. <b>이미 내 파일에 있는 줄</b>이다</div></div>
+<div class="li"><div class="c">@custom-variant dark (...)</div><div class="x"><code>.dark</code> 클래스가 붙었을 때를 다크 모드로 삼는다</div></div>
+<div class="li"><div class="c hot">:root { --primary: ...; }</div><div class="x"><b>라이트 모드의 실제 값.</b> 색 32개와 글꼴, 모서리, 그림자가 들어 있다</div></div>
+<div class="li"><div class="c hot">.dark { --primary: ...; }</div><div class="x"><b>다크 모드의 실제 값.</b> 같은 이름에 다른 색을 준다</div></div>
+<div class="li"><div class="c">@theme inline { ... }</div><div class="x">변수를 Tailwind의 클래스 이름과 잇는다. <code>--primary</code>가 <code>bg-primary</code>가 된다</div></div>
+<div class="li"><div class="c">@layer base { ... }</div><div class="x">테두리 색과 <code>body</code>의 배경색, 글자색을 기본으로 정한다</div></div>
+<div class="foot">테마의 색은 굵은 테두리의 두 덩어리(<code>:root</code>, <code>.dark</code>)에 있다. Vintage Paper 테마를 Tailwind v4, oklch로 내보낸 코드 기준</div>
+</div></body></html>

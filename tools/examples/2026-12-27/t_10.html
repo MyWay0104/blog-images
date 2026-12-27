@@ -1,0 +1,26 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#04201a;--fg:#e6fcf5;--ac:#20c997}
+.b{border-radius:20px;padding:20px 22px;background:#0b3a30;border:3px solid #12715b;min-width:0}
+.b.hot{border-color:var(--ac)}
+.t{font-size:26px;font-weight:900;color:#fff}
+.d{font-size:18.5px;color:#c3fae8;line-height:1.5;margin-top:8px;word-break:keep-all}
+.d b{color:#fff}
+.s{font-size:17px;font-weight:700;color:#63e6be;letter-spacing:.5px}
+.foot{margin-top:22px;font-size:16.5px;color:#96f2d7;text-align:center;line-height:1.5;word-break:keep-all}
+code,.m{font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace}
+code{font-size:.9em;color:#c3fae8}
+.cd{border-radius:14px;padding:12px 16px;background:#082b23;border:2px solid #12715b;font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace;font-size:17.5px;color:#c3fae8;line-height:1.5;word-break:break-all}
+.cd b{color:#fff;font-weight:700}.cd i{font-style:normal;color:#5fa893}
+.chip{display:inline-block;font-size:16px;font-weight:700;border-radius:999px;padding:2px 13px;white-space:nowrap}
+.chip.ok{background:#173a22;color:#b2f2bb;border:2px solid #2f9e44}
+.chip.bad{background:#4a1c1c;color:#ffc9c9;border:2px solid #e03131}
+.rw{display:grid;grid-template-columns:620px 1fr;gap:20px;align-items:center;margin-bottom:16px}
+img{display:block;width:620px;height:112px;border-radius:12px;border:3px solid #12715b;box-sizing:content-box;margin:-3px}
+.r{font-size:18px;color:#c3fae8;line-height:1.55}
+.r b{color:#fff;font-size:24px;font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace;margin-right:8px}
+.r .m{font-size:18px;color:#96f2d7}</style></head><body><div id="card">
+<div class="k">흰 바탕 위의 회색 글자 세 가지</div><h1>눈으로는 같고, 판정은 다르다</h1>
+<div class="rw"><img src="t_shot_gray_767676.png"><div class="r"><b>#767676</b><span class="chip ok">통과</span><br><span class="m">4.54:1<br>반올림 전 4.542225</span></div></div>
+<div class="rw"><img src="t_shot_gray_76767f.png"><div class="r"><b>#76767f</b><span class="chip bad">미달</span><br><span class="m">표시는 4.50:1<br>반올림 전 4.498575</span></div></div>
+<div class="rw"><img src="t_shot_gray_777777.png"><div class="r"><b>#777777</b><span class="chip bad">미달</span><br><span class="m">4.48:1<br>반올림 전 4.478089</span></div></div>
+<div class="foot">왼쪽 세 줄은 Chromium 158이 실제로 그린 화면이다 (글자 크기 16px, 2배 배율로 그림). 숫자는 check_basic.py의 출력이고, 기준은 일반 글자의 4.5:1이다</div>
+</div></body></html>

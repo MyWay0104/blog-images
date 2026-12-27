@@ -1,0 +1,31 @@
+$ python next_word.py 오늘은
+배운 문장 5개, 표에 있는 단어 12개
+  오늘은 다음 -> 소설을 1, 시집을 1
+  소설을 다음 -> 읽고 2
+  읽고 다음 -> 문장을 3, 느낌을 2
+  문장을 다음 -> 옮겨 3
+  옮겨 다음 -> 적었다 3
+  적었다 다음 -> <끝> 5
+만든 문장: 오늘은 소설을 읽고 문장을 옮겨 적었다
+노트에 있던 문장인가: True
+[exit 0]
+$ python next_word.py 어제는
+배운 문장 5개, 표에 있는 단어 12개
+  어제는 다음 -> 수필을 1
+  수필을 다음 -> 읽고 2
+  읽고 다음 -> 문장을 3, 느낌을 2
+  문장을 다음 -> 옮겨 3
+  옮겨 다음 -> 적었다 3
+  적었다 다음 -> <끝> 5
+만든 문장: 어제는 수필을 읽고 문장을 옮겨 적었다
+노트에 있던 문장인가: False
+[exit 0]
+$ python next_word.py 내일은
+배운 문장 5개, 표에 있는 단어 12개
+Traceback (most recent call last):
+  File "/work/reading-notes-gpt/next_word.py", line 52, in <module>
+    words = generate(table, sys.argv[1])
+  File "/work/reading-notes-gpt/next_word.py", line 37, in generate
+    raise ValueError(f"표에 없는 단어입니다: {start}")
+ValueError: 표에 없는 단어입니다: 내일은
+[exit 1]

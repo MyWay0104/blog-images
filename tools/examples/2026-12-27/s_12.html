@@ -1,0 +1,30 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#170d05;--fg:#fff4e6;--ac:#ff922b}
+table{width:100%;border-collapse:separate;border-spacing:0 10px}
+th{font-size:16px;color:#ffc078;text-align:left;padding:0 18px;font-weight:700}
+td{background:#24160a;padding:13px 18px;font-size:18px;color:#fff4e6;border-top:3px solid #5c3a12;border-bottom:3px solid #5c3a12;word-break:keep-all;line-height:1.45;vertical-align:middle}
+td:first-child{border-left:3px solid #5c3a12;border-radius:16px 0 0 16px;font-weight:900;color:#fff;width:290px;font-size:19px}
+td:nth-child(2){width:92px;text-align:center;padding:13px 6px}
+td:last-child{border-right:3px solid #5c3a12;border-radius:0 16px 16px 0;font-size:16.5px;color:#ffe8cc}
+tr.ok td{border-color:#b35f12;background:#3a2208}
+tr.new td{border-color:var(--ac);background:#3a2208}
+.b{display:inline-block;font-size:15px;font-weight:900;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.b.o{background:var(--ac);color:#170d05}
+.b.m{background:#5c3a12;color:#ffd8a8}
+.b.n{background:#fff4e6;color:#170d05}
+.n{font-family:'DejaVu Sans Mono',monospace;color:#ffa94d;font-weight:700;margin-right:8px}
+.note{margin-top:8px;font-size:17px;color:#ffd8a8;text-align:center;word-break:keep-all;line-height:1.55}
+.note b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">8월 노트의 대응 순서를 공식 문서와 맞춰 보면</div><h1>529에 맞는 것은 앞의 세 줄</h1>
+<table>
+<tr><th>노트에 적어 둔 순서</th><th></th><th>공식 문서에서 확인한 것</th></tr>
+<tr class="ok"><td><span class="n">1</span>API 상태 페이지 확인</td><td><span class="b o">맞음</span></td><td>Claude Code 문서의 첫 번째 대응이 status.claude.com 확인이다</td></tr>
+<tr class="ok"><td><span class="n">2</span>잠시 후 재시도</td><td><span class="b o">맞음</span></td><td>몇 분 뒤 다시 시도한다. Claude Code는 이미 자동으로 재시도한 뒤에 메시지를 띄운다</td></tr>
+<tr class="ok"><td><span class="n">3</span>지수 백오프와 무작위 지연</td><td><span class="b o">맞음</span></td><td>공식 SDK가 0.5~8초 지수 백오프로 재시도한다. SDK 없이 호출하면 직접 넣어야 한다</td></tr>
+<tr><td><span class="n">4</span>동시 요청 수 축소</td><td><span class="b m">429 쪽</span></td><td>529 항목에는 없다. 사용량이 급격히 늘면 429가 날 수 있다는 설명이 따로 있다</td></tr>
+<tr><td><span class="n">5</span>요청 크기와 빈도 확인</td><td><span class="b m">413·429 쪽</span></td><td>529 항목에는 없다. 크기 초과는 413, 빈도 한도는 429로 번호가 다르다</td></tr>
+<tr><td><span class="n">6</span>계정 한도와 지원 확인</td><td><span class="b m">절반</span></td><td>529는 내 사용량 한도가 아니라고 적혀 있다. 문의할 때는 request ID를 함께 보낸다</td></tr>
+<tr class="new"><td><span class="n">+</span>모델 바꾸기</td><td><span class="b n">새로 앎</span></td><td>Claude Code에서는 /model로 다른 모델로 바꿔 계속 작업할 수 있다. 용량은 모델별로 본다</td></tr>
+</table>
+<div class="note">틀린 줄은 없었다. 다만 <b>4~6번은 529보다 429(내 한도)를 만났을 때 볼 항목</b>에 가깝다</div>
+</div></body></html>

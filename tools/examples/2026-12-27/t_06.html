@@ -1,0 +1,37 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#04201a;--fg:#e6fcf5;--ac:#20c997}
+.b{border-radius:20px;padding:20px 22px;background:#0b3a30;border:3px solid #12715b;min-width:0}
+.b.hot{border-color:var(--ac)}
+.t{font-size:26px;font-weight:900;color:#fff}
+.d{font-size:18.5px;color:#c3fae8;line-height:1.5;margin-top:8px;word-break:keep-all}
+.d b{color:#fff}
+.s{font-size:17px;font-weight:700;color:#63e6be;letter-spacing:.5px}
+.foot{margin-top:22px;font-size:16.5px;color:#96f2d7;text-align:center;line-height:1.5;word-break:keep-all}
+code,.m{font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace}
+code{font-size:.9em;color:#c3fae8}
+.cd{border-radius:14px;padding:12px 16px;background:#082b23;border:2px solid #12715b;font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace;font-size:17.5px;color:#c3fae8;line-height:1.5;word-break:break-all}
+.cd b{color:#fff;font-weight:700}.cd i{font-style:normal;color:#5fa893}
+.chip{display:inline-block;font-size:16px;font-weight:700;border-radius:999px;padding:2px 13px;white-space:nowrap}
+.chip.ok{background:#173a22;color:#b2f2bb;border:2px solid #2f9e44}
+.chip.bad{background:#4a1c1c;color:#ffc9c9;border:2px solid #e03131}
+.st{display:grid;grid-template-columns:236px 1fr;gap:16px;align-items:center}
+.lb{font-size:20px;font-weight:900;color:#fff;line-height:1.35}.lb span{display:block;font-size:15.5px;font-weight:700;color:#63e6be;margin-bottom:4px}
+.lb em{font-style:normal;font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace;font-size:16.5px;font-weight:700;white-space:nowrap}
+.dn{text-align:center;font-size:28px;font-weight:900;color:var(--ac);line-height:1;padding:7px 0 7px 252px}
+.c3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.cd{font-size:17px;text-align:center}
+.cd.w{text-align:left}
+.cd.hot{border-color:var(--ac);border-width:3px}
+.sw{display:flex;gap:14px;align-items:center;margin-bottom:20px}
+.sw .bt{background:#a67c52;color:#ffffff;border-radius:10px;padding:10px 22px;font-size:20px;font-weight:700}
+.sw .tx{font-size:18.5px;color:#c3fae8}</style></head><body><div id="card">
+<div class="k">#a67c52 바탕 위의 흰 글자</div><h1>색 두 개가 숫자 하나가 되는 과정</h1>
+<div class="sw"><div class="bt">다시 읽기</div><div class="tx">바탕 <code>#a67c52</code> · 글자 <code>#ffffff</code> (흰색의 상대 휘도는 1이다)</div></div>
+<div class="st"><div class="lb"><span>1 · 0~1로 바꾼다</span>채널 값 / 255</div><div class="c3"><div class="cd">R 166 → <b>0.650980</b></div><div class="cd">G 124 → <b>0.486275</b></div><div class="cd">B 82 → <b>0.321569</b></div></div></div>
+<div class="dn">↓</div>
+<div class="st"><div class="lb"><span>2 · 선형 값으로 바꾼다</span><em>((c+0.055)/1.055)^2.4</em></div><div class="c3"><div class="cd"><b>0.381326</b></div><div class="cd"><b>0.201556</b></div><div class="cd"><b>0.084376</b></div></div></div>
+<div class="dn">↓</div>
+<div class="st"><div class="lb"><span>3 · 가중치를 곱해 더한다</span>상대 휘도 L</div><div class="cd w">0.2126 × R + 0.7152 × G + 0.0722 × B = <b>0.231315</b></div></div>
+<div class="dn">↓</div>
+<div class="st"><div class="lb"><span>4 · 두 휘도로 나눈다</span>명암비</div><div class="cd w hot">(1.000000 + 0.05) / (0.231315 + 0.05) = <b>3.732472</b> → 3.73:1</div></div>
+<div class="foot">숫자는 steps.py가 실제로 출력한 값이다. 2단계에서 c가 0.04045 이하이면 c / 12.92를 쓴다 (WCAG 2.2의 relative luminance 정의)</div>
+</div></body></html>

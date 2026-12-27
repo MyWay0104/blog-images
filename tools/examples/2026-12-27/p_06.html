@@ -1,0 +1,21 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#1a0f05;--fg:#fff4e6;--ac:#ff922b}
+.b{border-radius:20px;padding:22px 24px;background:#2a1808;border:3px solid #7a4a17;min-width:0}
+.b.hot{border-color:var(--ac)}
+.t{font-size:28px;font-weight:900;color:#fff}
+.d{font-size:19px;color:#ffe8cc;line-height:1.5;margin-top:8px;word-break:keep-all}
+.d b{color:#fff}
+.foot{margin-top:22px;font-size:16.5px;color:#ffc078;text-align:center;line-height:1.5;word-break:keep-all}
+.row{display:grid;grid-template-columns:1fr 70px 1fr;align-items:stretch}
+.ar{display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:900;color:var(--ac)}
+.s{font-size:18px;font-weight:700;color:#ffc078;letter-spacing:.5px}
+.kv{margin-top:14px;font-size:18.5px;line-height:1.5;color:#ffe8cc;word-break:keep-all}
+.kv i{font-style:normal;display:block;font-size:15.5px;font-weight:700;color:#ffa94d;margin-top:10px}
+.kv b{color:#fff}</style></head><body><div id="card">
+<div class="k">OpenAI 2018년 논문의 방법</div><h1>먼저 배우고, 나중에 맞춘다</h1>
+<div class="row">
+<div class="b hot"><div class="s">1단계</div><div class="t">pre-training</div><div class="kv"><i>쓰는 글</i>답(라벨)이 달리지 않은 많은 글<i>하는 일</i><b>앞의 토큰들을 보고 다음 토큰 맞히기</b><i>논문의 데이터</i>책 7,000권 이상 (BooksCorpus)</div></div>
+<div class="ar">→</div>
+<div class="b"><div class="s">2단계</div><div class="t">fine-tuning</div><div class="kv"><i>쓰는 글</i>답(라벨)이 달린 작은 데이터<i>하는 일</i>문장 분류, 질의응답 같은 <b>과제 하나에 맞추기</b><i>바뀌는 것</i>논문은 모델 구조를 거의 바꾸지 않는다고 적었다</div></div>
+</div>
+<div class="foot">GPT의 P(Pre-trained)는 1단계를 가리킨다. OpenAI 공식 글(2018-06-11)과 논문 3장, 4.1절의 설명을 옮긴 것</div>
+</div></body></html>

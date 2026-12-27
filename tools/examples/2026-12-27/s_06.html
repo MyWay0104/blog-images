@@ -1,0 +1,26 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#0f1a05;--fg:#f4fce3;--ac:#a9e34b}
+.b{border-radius:20px;padding:20px 22px;background:#1b2b0c;border:3px solid #4a6b1c;min-width:0}
+.b.hot{border-color:var(--ac)}
+.t{font-size:26px;font-weight:900;color:#fff}
+.d{font-size:18.5px;color:#e9fac8;line-height:1.5;margin-top:8px;word-break:keep-all}
+.d b{color:#fff}
+.s{font-size:17px;font-weight:700;color:#c0eb75;letter-spacing:.5px}
+.foot{margin-top:22px;font-size:16.5px;color:#c0eb75;text-align:center;line-height:1.5;word-break:keep-all}
+code,.m{font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace}
+code{font-size:.9em;color:#d8f5a2}
+.cd{border-radius:14px;padding:12px 16px;background:#132008;border:2px solid #4a6b1c;font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace;font-size:17.5px;color:#d8f5a2;line-height:1.5;word-break:break-all}
+.cd b{color:#fff;font-weight:700}.cd i{font-style:normal;color:#8aa860}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:stretch}
+.b{display:flex;flex-direction:column}
+.cap{font-size:15.5px;font-weight:700;color:#c0eb75;margin-top:12px;margin-bottom:5px}
+.cd{font-size:15.5px}
+.res{margin-top:auto;padding-top:12px;font-size:18px;color:#e9fac8;line-height:1.45;word-break:keep-all}
+.res b{color:#fff}</style></head><body><div id="card">
+<div class="k">같은 클래스 bg-primary, CSS만 세 가지</div><h1>연결이 있어야 클래스가 생긴다</h1>
+<div class="g3">
+<div class="b"><div class="s">경우 1</div><div class="t">연결 없음</div><div class="cap">내가 쓴 것</div><div class="cd"><i>(@theme 없음)</i></div><div class="cap">만들어진 클래스</div><div class="cd"><i>(없음)</i></div><div class="res"><b>클래스를 써도 아무 일도 없다.</b> Tailwind가 그 이름을 모른다</div></div>
+<div class="b"><div class="s">경우 2</div><div class="t">@theme</div><div class="cap">내가 쓴 것</div><div class="cd">@theme { --color-primary: var(--primary); }</div><div class="cap">만들어진 클래스</div><div class="cd">.bg-primary { background-color: var(<b>--color-primary</b>); }</div><div class="res">클래스는 생긴다. 다만 <b>변수를 한 번 거쳐서</b> 간다</div></div>
+<div class="b hot"><div class="s">경우 3</div><div class="t">@theme inline</div><div class="cap">내가 쓴 것</div><div class="cd">@theme inline { --color-primary: var(--primary); }</div><div class="cap">만들어진 클래스</div><div class="cd">.bg-primary { background-color: var(<b>--primary</b>); }</div><div class="res">클래스가 <b>내 변수를 바로 가리킨다</b></div></div>
+</div>
+<div class="foot">lab.mjs로 Tailwind CSS 4.3.3에 세 가지 CSS를 넣어 컴파일한 결과 (2026-12-27 실행)</div>
+</div></body></html>

@@ -1,0 +1,11 @@
+[:root] 값을 바꾼 토큰 18개
+  넣지 않은 토큰 33개 (내보낸 CSS에만 있음)
+    --destructive-foreground, --chart-1, --chart-2 ...
+  건드리지 않은 토큰 1개 (색이 아님)
+    --radius
+[.dark] 값을 바꾼 토큰 18개
+  넣지 않은 토큰 32개 (내보낸 CSS에만 있음)
+    --destructive-foreground, --chart-1, --chart-2 ...
+  건드리지 않은 토큰 0개 (색이 아님)
+    없음
+globals.merged.css 에 썼습니다. 줄 수 92 -> 92 (줄 수 유지: True)

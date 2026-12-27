@@ -1,0 +1,9 @@
+[:root에 값이 있고 자기 이름으로 연결]
+  .font-sans 규칙: .font-sans { font-family: var(--font-sans); }
+  --font-sans 선언: --font-sans: var(--font-sans); --font-sans: Lora, serif;
+[값은 다른 이름에 있는데 자기 이름으로 연결]
+  .font-sans 규칙: .font-sans { font-family: var(--font-sans); }
+  --font-sans 선언: --font-sans: var(--font-sans);
+[값이 있는 원본 변수로 연결]
+  .font-sans 규칙: .font-sans { font-family: var(--font-lora); }
+  --font-sans 선언: (없음)

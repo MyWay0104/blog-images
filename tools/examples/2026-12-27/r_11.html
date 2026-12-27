@@ -1,0 +1,22 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#0b1026;--fg:#edf2ff;--ac:#748ffc}
+.b{border-radius:20px;padding:20px 22px;background:#141b3d;border:3px solid #2f3f8f;min-width:0}
+.b.hot{border-color:var(--ac)}
+.t{font-size:26px;font-weight:900;color:#fff}
+.d{font-size:18.5px;color:#dbe4ff;line-height:1.5;margin-top:8px;word-break:keep-all}
+.d b{color:#fff}
+.s{font-size:17px;font-weight:700;color:#91a7ff;letter-spacing:.5px}
+.foot{margin-top:22px;font-size:16.5px;color:#91a7ff;text-align:center;line-height:1.5;word-break:keep-all}
+.ar{display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900;color:var(--ac)}
+code{font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace;font-size:.9em;color:#bac8ff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cmd{margin-top:12px;border-radius:12px;padding:10px 14px;background:#0f1533;border:2px solid #2f3f8f;font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace;font-size:16.5px;color:#bac8ff;word-break:break-all;line-height:1.45}
+.kv{margin-top:12px;font-size:18.5px;line-height:1.5;color:#dbe4ff;word-break:keep-all}
+.kv i{font-style:normal;display:block;font-size:15.5px;font-weight:700;color:#91a7ff;margin-top:10px}
+.kv b{color:#fff}</style></head><body><div id="card">
+<div class="k">Code 창이 주는 두 가지 길</div><h1>명령 한 줄이냐, 복사해서 옮기느냐</h1>
+<div class="two">
+<div class="b"><div class="s">방법 1</div><div class="t">명령으로 받기</div><div class="cmd">npx shadcn@latest add https://tweakcn.com/r/themes/vintage-paper.json</div><div class="kv"><i>맞는 경우</i><b>새 프로젝트.</b> 지킬 것이 아직 없을 때<i>알아 둘 것</i>shadcn CLI의 <code>add</code>는 이름 대신 URL도 받는다. <code>--dry-run</code>, <code>--diff</code>로 미리 볼 수 있다</div></div>
+<div class="b hot"><div class="s">방법 2</div><div class="t">복사해서 옮기기</div><div class="cmd">Code 창의 Copy → 내 globals.css와 비교 → 색 토큰만 옮긴다</div><div class="kv"><i>맞는 경우</i><b>이미 만든 프로젝트.</b> 전용 CSS가 쌓여 있을 때<i>알아 둘 것</i>통째로 붙여 넣으면 내 파일에만 있던 규칙이 사라진다</div></div>
+</div>
+<div class="foot">어느 쪽이 더 정식인가가 아니라, 지금 파일을 얼마나 보존해야 하는가로 고른다. 방법 1의 명령은 이 글에서 실행하지 않았다</div>
+</div></body></html>

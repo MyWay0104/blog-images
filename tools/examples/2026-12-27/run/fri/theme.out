@@ -1,0 +1,22 @@
+[light]
+  Base          9.06  tweakcn  9.06  통과
+  Card          9.98  tweakcn  9.98  통과
+  Popover       9.98  tweakcn  9.98  통과
+  Muted         4.08  tweakcn  4.08  미달
+  Primary       3.73  tweakcn  3.73  미달
+  Secondary     5.73  tweakcn  5.73  통과
+  Accent        6.16  tweakcn  6.16  통과
+  Destructive   5.26  tweakcn  5.26  통과
+  tweakcn 표시값과 같은 쌍: 8/8
+  4.5:1에 못 미치는 쌍: Muted, Primary
+[dark]
+  Base         11.88  tweakcn 11.88  통과
+  Card         10.02  tweakcn 10.02  통과
+  Popover      10.02  tweakcn 10.02  통과
+  Muted         7.42  tweakcn  7.42  통과
+  Primary       6.08  tweakcn  6.08  통과
+  Secondary     8.05  tweakcn  8.05  통과
+  Accent        6.85  tweakcn  6.85  통과
+  Destructive   5.26  tweakcn  5.26  통과
+  tweakcn 표시값과 같은 쌍: 8/8
+  4.5:1에 못 미치는 쌍: 없음

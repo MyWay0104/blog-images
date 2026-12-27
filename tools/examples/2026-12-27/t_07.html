@@ -1,0 +1,29 @@
+<html><head><meta charset="utf-8"><style>*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace}
+#card{width:1080px;background:#fff;padding:0}
+.win{background:#1e1e1e;color:#d4d4d4;border-radius:14px;overflow:hidden;margin-bottom:16px}
+.win:last-child{margin-bottom:0}
+.bar{height:42px;background:#2d2d2d;display:flex;align-items:center;padding:0 18px;gap:10px;font-family:'Noto Sans CJK KR';font-size:17px;color:#b5b5b5}
+.bar i{width:13px;height:13px;border-radius:50%;display:inline-block}
+.body{padding:20px 26px 22px;line-height:1.62;white-space:pre}
+.p{color:#4ec9b0}.c{color:#dcdcaa}.g{color:#808080}
+.hl{background:#4a3f12;color:#ffe066;display:inline-block;border-radius:4px;padding:0 6px;margin-left:-6px}
+.ok{background:#173a22;color:#8ce99a;display:inline-block;border-radius:4px;padding:0 6px;margin-left:-6px}
+.bad{background:#4a1c1c;color:#ffa8a8;display:inline-block;border-radius:4px;padding:0 6px;margin-left:-6px}
+.blue{background:#12324a;color:#a5d8ff;display:inline-block;border-radius:4px;padding:0 6px;margin-left:-6px}
+</style></head><body><div id="card"><div class="win"><div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:8px">계산 과정을 단계마다 출력한다 · steps.py</span></div><div class="body" style="font-size:20px"><span class="p">$</span> <span class="c">python steps.py &quot;#a67c52&quot; &quot;#ffffff&quot;</span>
+#a67c52
+  R: 166 / 255 = 0.650980 -&gt; 선형 0.381326  (가중치 0.2126)
+  G: 124 / 255 = 0.486275 -&gt; 선형 0.201556  (가중치 0.7152)
+  B:  82 / 255 = 0.321569 -&gt; 선형 0.084376  (가중치 0.0722)
+<span class="hl">  상대 휘도 L = 0.231315</span>
+#ffffff
+  R: 255 / 255 = 1.000000 -&gt; 선형 1.000000  (가중치 0.2126)
+  G: 255 / 255 = 1.000000 -&gt; 선형 1.000000  (가중치 0.7152)
+  B: 255 / 255 = 1.000000 -&gt; 선형 1.000000  (가중치 0.0722)
+<span class="hl">  상대 휘도 L = 1.000000</span>
+<span class="ok">명암비 = (1.000000 + 0.05) / (0.231315 + 0.05) = 3.732472</span>
+보여 줄 때는 3.73:1</div></div><div class="win"><div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:8px">두 색의 명암비와 판정 · contrast.py</span></div><div class="body" style="font-size:20px"><span class="p">$</span> <span class="c">python contrast.py &quot;#a67c52&quot; &quot;#ffffff&quot;</span>
+#a67c52 위의 #ffffff: 3.73:1 (반올림 전 3.732472)
+<span class="bad">  일반 글자 4.5:1: 미달</span>
+<span class="ok">  큰 글자 3:1: 통과</span></div></div></div></body></html>

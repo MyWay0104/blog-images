@@ -1,0 +1,26 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="dia.css"><style>:root{--bg:#0f0a1a;--fg:#f3f0ff;--ac:#b197fc}
+table{width:100%;border-collapse:separate;border-spacing:0 10px}
+th{font-size:20px;color:#fff;text-align:left;padding:10px 18px;font-weight:900}
+th.a{background:#2a1c52;border:3px solid var(--ac);border-radius:14px}
+th.b{background:#1a1230;border:3px solid #5f3dc4;border-radius:14px}
+th span{display:block;font-size:14.5px;font-weight:500;color:#d0bfff;margin-top:2px;font-family:'DejaVu Sans Mono',monospace}
+td{background:#1a1230;padding:13px 18px;font-size:17px;color:#f3f0ff;border-top:3px solid #3b2a6b;border-bottom:3px solid #3b2a6b;word-break:keep-all;line-height:1.45;vertical-align:middle}
+td:first-child{border-left:3px solid #3b2a6b;border-radius:16px 0 0 16px;font-weight:900;color:#d0bfff;width:150px;font-size:18px}
+td:nth-child(2){width:405px;border-right:2px dashed #3b2a6b}
+td:last-child{border-right:3px solid #3b2a6b;border-radius:0 16px 16px 0}
+.m{font-family:'DejaVu Sans Mono',monospace;font-size:.9em;color:#ffe066}
+.note{margin-top:8px;font-size:18px;color:#d0bfff;text-align:center;word-break:keep-all;line-height:1.55}
+.note b{color:#fff}
+</style></head><body><div id="card">
+<div class="k">Claude Code 공식 문서 기준</div><h1>훅과 deny 규칙, 무엇이 다른가</h1>
+<table>
+<tr><th></th><th class="a">PreToolUse 훅<span>settings.json의 hooks</span></th><th class="b">deny 규칙<span>settings.json의 permissions.deny</span></th></tr>
+<tr><td>적는 것</td><td>실행할 스크립트</td><td>규칙 문자열 <span class="m">Edit(/components/ui/**)</span></td></tr>
+<tr><td>판단 기준</td><td>스크립트가 입력 JSON을 읽고 정한다. 경로, 내용, 명령 무엇이든 볼 수 있다</td><td>도구 이름과 경로·명령 패턴</td></tr>
+<tr><td>막을 때</td><td>내가 쓴 이유가 Claude에게 간다</td><td>규칙에 이유를 적는 자리가 없다</td></tr>
+<tr><td>순서</td><td>권한 규칙보다 먼저 돈다</td><td>deny → ask → allow 중 첫째</td></tr>
+<tr><td>서로의 관계</td><td>훅이 막으면 allow 규칙이 있어도 막힌다</td><td>훅이 허용을 내도 deny 규칙은 그대로 적용된다</td></tr>
+<tr><td>빈틈</td><td><span class="m">Edit|Write</span>에만 걸면 셸 명령으로 고치는 것은 보지 못한다</td><td>파일을 직접 여는 스크립트까지는 막지 못한다</td></tr>
+</table>
+<div class="note"><b>막는 쪽이 이긴다.</b> 그래서 둘을 함께 걸어 두어도 서로 풀어 주지 않는다</div>
+</div></body></html>

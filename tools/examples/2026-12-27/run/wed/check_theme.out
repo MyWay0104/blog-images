@@ -1,0 +1,22 @@
+Chromium 158.0.8127.36
+[기존] dist/before.html
+  버튼 배경색: oklch(0.205 0 0)
+  카드 모서리: 10px
+  본문 줄 간격: 30.4px
+  인용문 왼쪽 선: 4px
+  소제목 이동 여백: 80px
+  글꼴: -apple-system (맨 앞의 글꼴 이름)
+[통째로 덮어씀] dist/overwritten.html
+  버튼 배경색: oklch(0.618 0.0778 65.5444)
+  카드 모서리: 4px
+  본문 줄 간격: 24px
+  인용문 왼쪽 선: 0px
+  소제목 이동 여백: 0px
+  글꼴: "Libre Baskerville" (맨 앞의 글꼴 이름)
+[색 토큰만 병합] dist/merged.html
+  버튼 배경색: oklch(0.618 0.0778 65.5444)
+  카드 모서리: 10px
+  본문 줄 간격: 30.4px
+  인용문 왼쪽 선: 4px
+  소제목 이동 여백: 80px
+  글꼴: -apple-system (맨 앞의 글꼴 이름)

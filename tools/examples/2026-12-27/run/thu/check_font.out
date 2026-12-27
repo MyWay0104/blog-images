@@ -1,0 +1,13 @@
+Chromium 158.0.8127.36
+[:root에 값이 있고 자기 이름으로 연결]
+  제목에서 본 --font-sans 값: Lora, serif
+  계산된 font-family의 맨 앞: Lora
+  실제로 쓰인 글꼴: Lora
+[값은 다른 이름에 있는데 자기 이름으로 연결]
+  제목에서 본 --font-sans 값: (값 없음)
+  계산된 font-family의 맨 앞: -apple-system
+  실제로 쓰인 글꼴: Inter
+[값이 있는 원본 변수로 연결]
+  제목에서 본 --font-sans 값: (값 없음)
+  계산된 font-family의 맨 앞: Lora
+  실제로 쓰인 글꼴: Lora
