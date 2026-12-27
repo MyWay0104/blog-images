@@ -8,7 +8,7 @@
 | 목 | Tailwind CSS v4 @theme inline이란? --primary가 bg-primary가 되는 과정 | build_thu9.py | th_thu9.py | dia_thu9.py, mk_thu9_dia.sh, mk_thu9_term.py | s_*.html |
 | 금 | WCAG 명암비 4.5:1 계산 방법: 테마 색 대비를 숫자로 확인하기 | build_fri9.py | th_fri9.py | dia_fri9.py, mk_fri9_dia.sh, mk_fri9_term.py | t_*.html |
 
-- 금요일 글은 게시일이 2027-01-01이다. 2027년 게시분의 이미지는 연도별 새 저장소에 올리기로 했고, 이 문서를 쓰는 시점에는 그 저장소가 아직 없다. 그래서 이 저장소에는 금요일 글의 이미지 폴더가 없고 스크립트만 있다
+- 금요일 글은 게시일이 2027-01-01이다. 2027년 게시분의 이미지는 연도별 새 저장소에 올리기로 했지만 그 저장소가 아직 없어서, 이 글 하나는 이 저장소의 `2027-01-01_fri/`에 올렸다
 - `run/` : 글에 실은 실제 실행 스크립트와 입력, 출력 기록(*.out)
   - `mon/` 문장 몇 개로 "다음 단어 표"를 만들어 한 단어씩 이어 쓰는 next_word.py
   - `tue/` numpy로 만든 작은 self-attention에 causal mask를 씌웠다 벗겼다 하며 비교하는 mask_demo.py, 그림에 쓴 가중치 mask.json
